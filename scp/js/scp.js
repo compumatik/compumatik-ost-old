@@ -32,10 +32,9 @@ function setCannedResponse(xmlreply,fObj,target)
         // plain-text canned responses: keep their line breaks
         var html = /<[a-z][\s\S]*>/i.test(resp) ? resp
                  : resp.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>');
-        if (append && ed.getContent()) ed.setContent(ed.getContent() + '<p></p>' + html);
-        else ed.setContent(html);
-        ed.save();
-        ed.focus();
+        ed.value = (append && ed.value) ? ed.value + '<p></p>' + html : html;
+        ed.synchronizeValues && ed.synchronizeValues();
+        ed.focus && ed.focus();
     } else if (iObj) {
         iObj.value = append ? trim(iObj.value+"\n\n"+resp) : trim(resp)+"\n\n";
     } else {
