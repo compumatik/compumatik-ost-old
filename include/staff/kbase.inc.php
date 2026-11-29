@@ -146,7 +146,7 @@ if($_REQUEST['a']=='edit' && $_REQUEST['id']){
 			$where = ' WHERE (name LIKE "%'.db_real_escape($_REQUEST['query']).'%" OR description LIKE "%'.db_real_escape($_REQUEST['query']).'%" ';
 			
 			$query_categories = db_query('SELECT id FROM '.KBASE_CATEGORIES_TABLE.' WHERE title LIKE "%'.db_real_escape($_REQUEST['query']).'%"');
-			if($query_categories && db_num_rows($query_categories)) while ($row_categories = db_fetch_array($query_categories)) $where .= ' OR categories_id RLIKE "[[:<:]]'.$row_categories['id'].'[[:>:]]" ';
+			if($query_categories && db_num_rows($query_categories)) while ($row_categories = db_fetch_array($query_categories)) $where .= ' OR categories_id RLIKE "(^|[^0-9])'.(int)$row_categories['id'].'([^0-9]|$)" ';
 			$where .= ') ';
 				 
     	}

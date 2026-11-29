@@ -520,7 +520,7 @@ function isInContract($account=0, $reason=0, $assistance=0) {
 	$contracts = getAccountContract($account);
 	if(!strlen($contracts)) return false; 
 	$matrix = array();
-	$query = 'SELECT contract_id, contract_assistance, contract_reason FROM '.SERVICE_PLANS_TABLE.' WHERE contract_id IN ("'.str_replace(',', '","',$contracts).'") AND contract_assistance REGEXP "[[:<:]]'.$assistance.'[[:>:]]" AND contract_reason REGEXP "[[:<:]]'.$reason.'[[:>:]]"';
+	$query = 'SELECT contract_id, contract_assistance, contract_reason FROM '.SERVICE_PLANS_TABLE.' WHERE contract_id IN ("'.str_replace(',', '","',$contracts).'") AND contract_assistance REGEXP "(^|[^0-9])'.(int)$assistance.'([^0-9]|$)" AND contract_reason REGEXP "(^|[^0-9])'.(int)$reason.'([^0-9]|$)"';
 	$res = db_query($query);
 	while(list($contract_id, $contract_assistance, $contract_reason)=db_fetch_row($res)) if($contract_id>0) return true;
 	return false;
