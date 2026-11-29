@@ -14,7 +14,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <link rel="stylesheet" href="css/tabs.css" type="text/css">
 <link rel="stylesheet" href="css/autosuggest_inquisitor.css" type="text/css" media="screen" charset="utf-8" />
 <script type="text/javascript" src="js/ajax.js"></script>
-<script type="text/javascript" src="js/scp.js"></script>
+<script type="text/javascript" src="js/scp.js?v=20261129"></script>
 <script type="text/javascript" src="js/tabber.js"></script>
 <script type="text/javascript" src="js/calendar.js"></script>
 <script type="text/javascript" src="js/bsn.AutoSuggest_2.1.3.js" charset="utf-8"></script>

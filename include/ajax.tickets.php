@@ -21,7 +21,7 @@ include_once(INCLUDE_DIR.'class.ticket.php');
 
 class TicketsAjaxAPI{
    
-    function searchbyemail($params) {
+    static function searchbyemail($params) {
 	
         $input = db_input(strtolower($params['input']),false);
         $len = strlen($input);
@@ -39,7 +39,7 @@ class TicketsAjaxAPI{
         return $result;
     }
 
-    function search($params) {
+    static function search($params) {
 
         $input = db_input(strtolower($params['input']),false);
         $len = strlen($input);
@@ -98,7 +98,7 @@ class TicketsAjaxAPI{
         return '{"id":0, "retry":true}'; //Client should watch for possible loop on retries. Max attempts?
     }
 
-    function renewLock($params) {
+    static function renewLock($params) {
         global $thisuser;
 
         if(!$params['id'] or !is_numeric($params['id']))
@@ -118,7 +118,7 @@ class TicketsAjaxAPI{
         return '{"id":'.$lock->getId().', "time":'.$lock->getTime().'}';
     }
 
-    function releaseLock($params) {
+    static function releaseLock($params) {
         global $thisuser;
 
         if($params['id'] && is_numeric($params['id'])){ //Lock Id provided!

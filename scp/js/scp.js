@@ -16,31 +16,30 @@ function getCannedResponse(idx,fObj,target)
 
 function setCannedResponse(xmlreply,fObj,target)
 {
-    if (xmlreply.status == Http.Status.OK)
-    {
-        var resp=xmlreply.responseText;
-		
-		//olfakalert(resp);
-		//tinymce.get(target).getBody().innerHTML = resp;
-		//$('#'+target).froalaEditor('html.set', resp);
-		nicEditors.findEditor( target ).setContent( resp );
-
-		
-        iObj=fObj.elements[target];
-        if(resp){
-			document.getElementById(target).innerHTML = (fObj.append && fObj.append.checked)?trim(iObj.value+"\n\n"+resp):trim(resp)+"\n\n";
-        }
-        /*if(resp){
-			document.getElementById("tinymce").innerHTML = (fObj.append && fObj.append.checked)?trim(iObj.value+"\n\n"+resp):trim(resp)+"\n\n";
-        }
-		if(iObj && resp){
-            iObj.value=(fObj.append && fObj.append.checked)?trim(iObj.value+"\n\n"+resp):trim(resp)+"\n\n";
-        }*/else {
-            alert("Invalid form or tag");
-        } 
-    }
-    else{
+    if (xmlreply.status != Http.Status.OK) {
         alert("Cannot handle the AJAX call. Error#"+ xmlreply.status);
+        return;
+    }
+    var resp = xmlreply.responseText;
+    if (!resp) { alert("Invalid form or tag"); return; }
+
+    var iObj = fObj.elements[target] || document.getElementById(target);
+    if (iObj && iObj.length && !iObj.tagName) iObj = iObj[0];
+    var append = (fObj.append && fObj.append.checked);
+    var ed = (typeof ostEditorFor == 'function') ? ostEditorFor(iObj) : null;
+
+    if (ed) {
+        // plain-text canned responses: keep their line breaks
+        var html = /<[a-z][\s\S]*>/i.test(resp) ? resp
+                 : resp.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r?\n/g,'<br>');
+        if (append && ed.getContent()) ed.setContent(ed.getContent() + '<p></p>' + html);
+        else ed.setContent(html);
+        ed.save();
+        ed.focus();
+    } else if (iObj) {
+        iObj.value = append ? trim(iObj.value+"\n\n"+resp) : trim(resp)+"\n\n";
+    } else {
+        alert("Invalid form or tag");
     }
 }
 

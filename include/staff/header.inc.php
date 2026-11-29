@@ -50,7 +50,7 @@ $(document).ready(function() {
 
 
 <script type="text/javascript" src="js/ajax.js"></script>
-<script type="text/javascript" src="js/scp.js?date=20180927"></script>
+<script type="text/javascript" src="js/scp.js?v=20261129"></script>
 <script type="text/javascript" src="js/tabber.js"></script>
 <script type="text/javascript" src="js/calendar.js"></script>
 <script type="text/javascript" src="js/bsn.AutoSuggest_2.1.3.js" charset="utf-8"></script>

@@ -4,43 +4,45 @@
   
 
 
-<script type="text/javascript" src="nicEdit/nicEdit.js"></script> 
+<script type="text/javascript" src="js/tinymce/tinymce.min.js"></script>
 <script type="text/javascript">
-bkLib.onDomLoaded(function() {
-	
-	if (document.getElementById('response')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('response');
-	
-    if (document.getElementById('description')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('description');
-	
-	if (document.getElementById('issue')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('issue');
-	
-    if (document.getElementById('answer')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('answer');
-	
-    if (document.getElementById('_temp_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_temp_container');
-	
-    if (document.getElementById('_office_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_office_container');
-	
-    if (document.getElementById('_servers_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_servers_container');
-	
-    if (document.getElementById('_internet_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_internet_container');
-	
-    if (document.getElementById('_voip_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_voip_container');
-	
-    if (document.getElementById('_contacts_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_contacts_container');
-	
-    if (document.getElementById('_passwords_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_passwords_container');
-	
-    if (document.getElementById('_procedures_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_procedures_container');
-	
-    if (document.getElementById('_backup_container')) new nicEditor({fullPanel : true, iconsPath : 'nicEdit/nicEditorIcons.gif'}).panelInstance('_backup_container');
-	
-});
+/* Rich-text editor (TinyMCE 6, MIT, hosted locally) on the reply / ticket / KB boxes */
+(function(){
+    var ids = ['response','description','issue','answer','_temp_container','_office_container',
+               '_servers_container','_internet_container','_voip_container','_contacts_container',
+               '_passwords_container','_procedures_container','_backup_container'];
+    var seen = {};
+    document.querySelectorAll('textarea').forEach(function(t){
+        if (ids.indexOf(t.id) < 0) return;
+        if (seen[t.id]) t.id = t.id + '_' + (++seen[t.id]);   // duplicate ids (ticket view)
+        else seen[t.id] = 1;
+        t.classList.add('ost-rte');
+    });
+    if (!document.querySelector('textarea.ost-rte')) return;
+    tinymce.init({
+        selector: 'textarea.ost-rte',
+        promotion: false, branding: false, menubar: false,
+        plugins: 'lists advlist autolink link table code charmap searchreplace fullscreen autoresize',
+        toolbar: 'undo redo | blocks fontsize | bold italic underline strikethrough | forecolor backcolor | ' +
+                 'alignleft aligncenter alignright | bullist numlist outdent indent | link table | ' +
+                 'removeformat code fullscreen',
+        min_height: 220, max_height: 600, autoresize_bottom_margin: 10,
+        width: '100%',
+        entity_encoding: 'raw',          // keep accents as-is (no &eacute;)
+        convert_urls: false,
+        browser_spellcheck: true, contextmenu: false,   // browser spell-check on right click
+        paste_data_images: false,        // no huge base64 screenshots in emails
+        content_style: 'body{font-family:Verdana,Arial,sans-serif;font-size:13px;margin:8px}',
+        setup: function(ed){
+            ed.on('change input undo redo SetContent', function(){ ed.save(); });
+        }
+    });
+})();
 
-$(window).load(function() {
-    $('.nicEdit-panelContain').parent().attr('style', 'width: 100% !important;');
-    $('.nicEdit-main').parent().attr('style', 'width: 100% !important; border: 1px solid #CCC;');
-    $('.nicEdit-main').attr('style', 'width: 99%; margin: 4px; min-height: 95px; overflow: hidden;');
-});
+/* Used by canned responses (scp.js) */
+function ostEditorFor(textarea){
+    return (textarea && window.tinymce) ? tinymce.get(textarea.id) : null;
+}
 </script>
 <script type="text/javascript" src="js/tabber.js"></script>
 <?php /**/ ?>
