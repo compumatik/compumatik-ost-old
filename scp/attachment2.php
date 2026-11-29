@@ -42,7 +42,7 @@ if(!file_exists($file))
     $file=rtrim($cfg->getUploadDir(),'/')."/$key".'_'.$filename;
 
 if(!file_exists($file)) die('No such file');
-$url = str_replace($cfg->getUploadDir(), 'https://os.compumatik.com/uploads', $file);
+$url = str_replace($cfg->getUploadDir(), OST_URL.'/uploads', $file);
 
 //echo $file.' '.$fileurl; echo '<img src="'.$fileurl.'" />'; exit;//olfak
 

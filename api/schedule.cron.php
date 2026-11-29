@@ -116,7 +116,7 @@ while($ligne = mysqli_fetch_array($reminder)){
 
 <p>Subject: <strong>'.$ticket->getSubject().'</strong></p>
 
-<p><a href="http://os.compumatik.com/scp/tickets.php?id='.$ligne['ticket_id'].'" target="_blank">http://os.compumatik.com/scp/tickets.php?id='.$ligne['ticket_id'].'</a></p>
+<p><a href="'.OST_URL.'/scp/tickets.php?id='.$ligne['ticket_id'].'" target="_blank">'.OST_URL.'/scp/tickets.php?id='.$ligne['ticket_id'].'</a></p>
 
 <p>To view/respond to the ticket, please login to the support ticket system.</p>
 

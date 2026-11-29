@@ -35,18 +35,18 @@ class RSS
 					xmlns:atom="http://www.w3.org/2005/Atom">
 					<channel>
 						<title><![CDATA[COMPUMATIK | osTicket Feed'.$tech.']]></title>
-						<link>http://os.compumatik.com/scp</link>
+						<link>'.OST_URL.'/scp</link>
 						<description><![CDATA[FOR PERSONAL USE ONLY]]></description>
 						<language>en-us</language>
 						<pubDate>'.date("D, d M Y H:i:s O").'</pubDate>
 						<lastBuildDate>'.date("D, d M Y H:i:s O").'</lastBuildDate>
-						<atom:link href="http://os.compumatik.com/rss/feed/'.$this->feedKey.'" rel="self" type="application/rss+xml" />
+						<atom:link href="'.OST_URL.'/rss/feed/'.$this->feedKey.'" rel="self" type="application/rss+xml" />
     					<copyright><![CDATA[Copyright: (C) Compumatik.]]></copyright>
 						<ttl>5</ttl>
 						<image>
 							<title><![CDATA[COMPUMATIK | osTicket Feed'.$tech.']]></title>
-							<url>http://os.compumatik.com/scp/images/logo-support.gif</url>
-							<link>http://os.compumatik.com/scp</link>
+							<url>'.OST_URL.'/scp/images/logo-support.gif</url>
+							<link>'.OST_URL.'/scp</link>
 							<width>144</width>
 							<height>55</height>
 						</image>
@@ -126,7 +126,7 @@ class RSS
 				''.($action?'<br />'.$action.'<br />':'').
 			 	'<hr /><br />'.
 				$content .']]></description>
-				<link>http://os.compumatik.com/scp/tickets.php?id='. $ligne["ticket_id"] .'</link>
+				<link>'.OST_URL.'/scp/tickets.php?id='. $ligne["ticket_id"] .'</link>
 				';
 			
 			if($ligne["type"]=='ticket' && (preg_match("/Ticket created by staff/i", $ligne["content"]) || !$ligne["creator_email"])) $items .= '<title><![CDATA[New ticket - Ticket#'. $ligne["ticketID"] . ($ligne["subject"]?': '.$ligne["subject"]:'') . ']]></title>

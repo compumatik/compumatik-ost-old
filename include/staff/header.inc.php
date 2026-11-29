@@ -26,96 +26,9 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
 
 
-
-
-<?php /*<script src="https://tinymce.cachefly.net/4.1/tinymce.min.js"></script>
-<script src='//cdn.tinymce.com/4/tinymce.min.js'></script>
-<script>
-tinymce.init({
-    //selector: "#response, #description, #description1, #description2, #description3, #description4, #description5, #description6, #description7, #description8, #description9, #description10, #issue, #answer, #_internet, #_office, #_contacts, #_passwords, #_procedures, #_temp, #_servers, #_voip, #_backup",
-    selector: "#description1, #description2, #description3, #description4, #description5, #description6, #description7, #description8, #description9, #description10",
-	external_plugins: {"nanospell": "https://os.compumatik.com/scp/tinymce/plugins/nanospell/plugin.js"},
-	nanospell_server: "php", // choose "php" "asp" "asp.net" or "java" 
-	nanospell_dictionary: "en,fr",//nanospell_olfak 
-	//nanospell_olfak spellchecker_language: 'English=en,French=fr_FR',//spellchecker_olfak 
-	//nanospell_olfak spellchecker_rpc_url: 'https://os.compumatik.com/scp/tinymce/plugins/spellchecker/spellchecker.php',//spellchecker_olfak 
-	//browser_spellcheck : true,
-	//contextmenu: false,
-    theme: "modern",
-    plugins: [
-        "advlist autolink lists link image charmap print preview hr anchor pagebreak",
-        "searchreplace wordcount visualblocks visualchars code fullscreen",
-        "insertdatetime media nonbreaking save table directionality",
-        "emoticons template paste textcolor colorpicker textpattern nanospell"
-    ],
-	height : 250,
-    //toolbar1: "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist indent | link image | forecolor backcolor | emoticons | nanospell",
-    toolbar1: "insertfile undo redo | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist indent | link image | forecolor backcolor | emoticons | nanospell",
-	font_formats: 'Arial=arial,helvetica,sans-serif;Courier New=courier new,courier,monospace',
-	font_formats: 'Arial=arial,helvetica,sans-serif;Courier New=courier new,courier,monospace',
-    image_advtab: true,
-    forced_root_block : 'p',
-  	templates: [
-    	{ title: 'Test template 1', content: 'Test 1' },
-    	{ title: 'Test template 2', content: 'Test 2' }
-  	],
-  	content_css: [
-    	//"https://fast.fonts.net/cssapi/e6dc9b99-64fe-4292-ad98-6974f93cd2a2.css",
-    	//"//www.tinymce.com/css/codepen.min.css",
-		"https://os.compumatik.com/scp/css/mytinymce.css", 
-  	],
-});
-</script>
-*/ ?>
-
-
-
-<?php /*
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.25.0/codemirror.min.css">
-<!-- Include Editor style. -->
-<link href="https://os.compumatik.com/scp/froala/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-<link href="https://os.compumatik.com/scp/froala/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css" />
-<link href="https://os.compumatik.com/scp/froala/css/froala_style.min.css" rel="stylesheet" type="text/css" />
-<!-- Include external JS libs. -->
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.25.0/codemirror.min.js"></script>
- <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.25.0/mode/xml/xml.min.js"></script>
-<!-- Include Editor JS files. -->
-<script type="text/javascript" src="https://os.compumatik.com/scp/froala/js/froala_editor.pkgd.min.js"></script>
-<!-- CSS rules for styling the element inside the editor such as p, h1, h2, etc. -->
-<link href="https://os.compumatik.com/scp/froala/css/froala_style.min.css" rel="stylesheet" type="text/css" />
-<!-- Include the language file. -->
-<script src='https://os.compumatik.com/scp/froala/js/languages/en_ca.js'></script>
-<script src='https://os.compumatik.com/scp/froala/js/languages/fr.js'></script>
-<!-- Initialize the editor. -->
-<script> 
-$(function() {
-    $('#response, #description, #issue, #answer, #_temp_container, #_office_container, #_servers_container, #_internet_container, #_voip_container, #_contacts_container, #_passwords_container, #_procedures_container, #_backup_container').froalaEditor({
-      height: 300,
-	  language: 'en_ca,fr',
-	  toolbarSticky: false,
-	  imageUploadURL: 'https://os.compumatik.com/scp/froala/upload_image.php',
-	  //fontFamily: { 
-        //"Roboto,sans-serif": 'Roboto',
-        //"Oswald,sans-serif": 'Oswald',
-        //"Montserrat,sans-serif": 'Montserrat',
-        //"'Open Sans Condensed',sans-serif": 'Open Sans Condensed'
-      //},
-      //fontFamilySelection: true
-    })
-});
-</script>
-*/?>
-
-
-
-
 <?php /* 
 
 */ ?>
-
-
-
 
 
 <script> 
@@ -136,16 +49,11 @@ $(document).ready(function() {
 </script>
 
 
-
-
 <script type="text/javascript" src="js/ajax.js"></script>
 <script type="text/javascript" src="js/scp.js?date=20180927"></script>
 <script type="text/javascript" src="js/tabber.js"></script>
 <script type="text/javascript" src="js/calendar.js"></script>
 <script type="text/javascript" src="js/bsn.AutoSuggest_2.1.3.js" charset="utf-8"></script>
-
-
-
 
 
 <!-- Dark Mode JavaScript -->

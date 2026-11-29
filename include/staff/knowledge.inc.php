@@ -238,7 +238,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 				$old = rtrim($cfg->getUploadDir(),'/').'/notes/'.$_GET['id'].'_'.$file_key.'_'.$file_name;
 				$new = rtrim($cfg->getUploadDir(),'/').'/notes/'.$_GET['id'].'_'.$file_key.'_'.str_replace($ext, '_150'.$ext, $file_name);
 				if(!file_exists($new)) resize_crop_image(150, 150, $old, $new);
-				echo '<div style="padding:10px 5px; width: calc(20% - 20px); max-width: calc(20% - 20px); float:left; display:block; text-align:center"><a href="http://os.compumatik.com/uploads/notes/'.$_GET['id'].'_'.$file_key.'_'.$file_name.'" target="_blank"><img src="http://os.compumatik.com/uploads/notes/'.$_GET['id'].'_'.$file_key.'_'.str_replace($ext, '_150'.$ext, $file_name).'" style="width: 100%;" /></a>
+				echo '<div style="padding:10px 5px; width: calc(20% - 20px); max-width: calc(20% - 20px); float:left; display:block; text-align:center"><a href="'.OST_URL.'/uploads/notes/'.$_GET['id'].'_'.$file_key.'_'.$file_name.'" target="_blank"><img src="'.OST_URL.'/uploads/notes/'.$_GET['id'].'_'.$file_key.'_'.str_replace($ext, '_150'.$ext, $file_name).'" style="width: 100%;" /></a>
 				<br /><span>Delete <input type="checkbox" name="pictures['.$attach_id.']" value="'.$old.'|'.$new.'" /></span></div>';
 				if($i%5==0) echo '<div style="clear:both; float:none; height:1px;"></div>';
 			}
@@ -255,7 +255,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 			$i = 0;
 			if(($resp=db_query($sql)) && db_num_rows($resp)) while(list($attach_id, $file_key, $file_name)=db_fetch_row($resp)){
 				$i++;
-				echo '<div style="padding:20px 5px; width: calc(33% - 20px); max-width: calc(33% - 20px); float:left; display:block; text-align:center"><a style="word-break: break-all; margin: 0px 30px;" href="http://os.compumatik.com/uploads/notes_files/'.$_GET['id'].'_'.$file_key.'_'.$file_name.'" target="_blank">'.$file_name.'</a>
+				echo '<div style="padding:20px 5px; width: calc(33% - 20px); max-width: calc(33% - 20px); float:left; display:block; text-align:center"><a style="word-break: break-all; margin: 0px 30px;" href="'.OST_URL.'/uploads/notes_files/'.$_GET['id'].'_'.$file_key.'_'.$file_name.'" target="_blank">'.$file_name.'</a>
 				<br /><span>Delete <input type="checkbox" name="pictures2['.$attach_id.']" value="'.$old.'|'.$new.'" /></span></div>';
 				if($i%5==0) echo '<div style="clear:both; float:none; height:1px;"></div>';
 			}

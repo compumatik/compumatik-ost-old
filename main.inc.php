@@ -186,6 +186,8 @@ if ($_SERVER['REMOTE_ADDR'] == "45.129.136.33" || $_SERVER['REMOTE_ADDR'] == "14
     }
     //Init
     $cfg->init();
+    // Base URL of this help desk (from Admin > Settings > Helpdesk URL); used instead of hard-coded links
+    if(!defined('OST_URL')) define('OST_URL', rtrim($cfg->getBaseUrl(),'/'));
     //Set default timezone...staff will overwrite it.
     $_SESSION['TZ_OFFSET']=$cfg->getTZoffset();
     $_SESSION['daylight']=$cfg->observeDaylightSaving();

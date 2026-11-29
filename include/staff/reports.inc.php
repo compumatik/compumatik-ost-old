@@ -772,7 +772,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 			$j=0;
 			while($ligne = mysqli_fetch_array($res)){
 				$j++;
-				echo '<tr bgcolor="'.($j%2?'#F4FAFF':'').'"><td><a target="_blank" href="http://os.compumatik.com/scp/tickets.php?id='.$ligne['ticket_id'].'">Ticket #'.$ligne['ticketID'].'</a></td>';
+				echo '<tr bgcolor="'.($j%2?'#F4FAFF':'').'"><td><a target="_blank" href="'.OST_URL.'/scp/tickets.php?id='.$ligne['ticket_id'].'">Ticket #'.$ligne['ticketID'].'</a></td>';
 				echo '<td align="right">'.getAccountName($ligne["client_id"]).'</td>';
 				echo '<td align="right">'.getStaffFullName($ligne['staff_id']).'</td>';
 				echo '<td align="right">'.$depts[$ligne['dept_id']].'</td>';

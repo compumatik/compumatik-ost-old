@@ -1346,7 +1346,7 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
             		<td style="text-align:left; display:none;"><nobr><strong>'.strtoupper($ligne['invoice_number_log']).'</strong></nobr></td>
 
-            		<td valign="top"><nobr><strong><a href="http://os.compumatik.com/view.php?id='.$ticket->getExtId().'" target="_blank">Ticket # '.$ticket->getExtId().'</a></strong></nobr></td>
+            		<td valign="top"><nobr><strong><a href="'.OST_URL.'/view.php?id='.$ticket->getExtId().'" target="_blank">Ticket # '.$ticket->getExtId().'</a></strong></nobr></td>
 
             		<td style="text-align:center;">'.substr($duration_start?$duration_start:$ligne['created'], 0, 10).'</td>
 
@@ -1438,7 +1438,7 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
             				<td style="text-align:left; display:none;"><nobr><strong>'.strtoupper($invoice_number_part_array[$io]).'</strong></nobr></td>
 
-            				<td valign="top"><nobr><strong><a href="http://os.compumatik.com/view.php?id='.$ticket->getExtId().'" target="_blank">Ticket # '.$ticket->getExtId().'</a></strong></nobr></td>
+            				<td valign="top"><nobr><strong><a href="'.OST_URL.'/view.php?id='.$ticket->getExtId().'" target="_blank">Ticket # '.$ticket->getExtId().'</a></strong></nobr></td>
 
             				<td style="text-align:center;">'.substr($ligne['created'], 0, 10).'</td>
 
@@ -1731,9 +1731,9 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
             	<tr><th colspan="4" align="center" style="background: #666; color:#000; border:1px solid #000; border-bottom:0;">COMMENT VÉRIFIER LES BILLETS / HOW TO REVIEW YOUR TICKETS</th></tr>
 
-                <tr><td colspan="4" style=" border:1px solid #000;">Vous pouvez vérifier les billets dans ce rapport. Cliquez sur le numéro du billet, ou visitez <a href="http://os.compumatik.com" target="_blank">http://os.compumatik.com</a>, et entrez le numéro du billet avec une adresse courriel associée au billet (ou votre adresse courriel administrateur).</td></tr>
+                <tr><td colspan="4" style=" border:1px solid #000;">Vous pouvez vérifier les billets dans ce rapport. Cliquez sur le numéro du billet, ou visitez <a href="<?=OST_URL?>" target="_blank"><?=OST_URL?></a>, et entrez le numéro du billet avec une adresse courriel associée au billet (ou votre adresse courriel administrateur).</td></tr>
 
-                <tr><td colspan="4" style=" border:1px solid #000;">You can review any of the tickets in this report. Click on the Ticket # or visit <a href="http://os.compumatik.com" target="_blank">http://os.compumatik.com</a>, and enter the ticket # along with an email address associated with that ticket (or your administrator email address).</td></tr>
+                <tr><td colspan="4" style=" border:1px solid #000;">You can review any of the tickets in this report. Click on the Ticket # or visit <a href="<?=OST_URL?>" target="_blank"><?=OST_URL?></a>, and enter the ticket # along with an email address associated with that ticket (or your administrator email address).</td></tr>
 
             </table>
 
@@ -3018,7 +3018,7 @@ elseif($_REQUEST['a']=='verification'){
 
             		<td style="text-align:left;">'.$parts_count.($parts_count?' ('.implode(';', $parts).')':'').'</td>
 
-            		<td style="text-align:center;"><nobr><strong><a href="https://os.compumatik.com/scp/admin.php?t=invoicing&a=edit&invoice='.$ligne['invoice_number_log'].'&client_id='.$ligne['client_id'].'&submit=SHOW" target="_blank">Edit '.$ligne['invoice_number_log'].'</a></strong></nobr></td>
+            		<td style="text-align:center;"><nobr><strong><a href="'.OST_URL.'/scp/admin.php?t=invoicing&a=edit&invoice='.$ligne['invoice_number_log'].'&client_id='.$ligne['client_id'].'&submit=SHOW" target="_blank">Edit '.$ligne['invoice_number_log'].'</a></strong></nobr></td>
 
         		</tr>';
 
