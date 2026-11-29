@@ -224,7 +224,6 @@ class Ticket{
 
             $this->working_status =$row['working_status'];
 
-            $this->gfi_device =$row['gfi_device'];
 
             $this->summary =$row['ticket_summary'];
 
@@ -372,11 +371,6 @@ class Ticket{
 
 	
 
-    function getGfiDevice() { 
-
-		return $this->gfi_device;
-
-    }
 
 	
 

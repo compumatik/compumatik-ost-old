@@ -604,7 +604,7 @@ if(($_REQUEST['a']=='new' || !$_REQUEST['a']) && $_REQUEST['client_id']){  ?>
 
 		}
 
-		$client = $_REQUEST['client_id'] != "all" ? " AND ticket.client_id='".$_REQUEST['client_id']."'" : "";
+		$client = $_REQUEST['client_id'] != "all" ? " AND ticket.client_id=".db_input($_REQUEST['client_id']) : "";
 
 		/*$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.flatrate, ticket.flatprice, ticket.client_id, timelog.id, timelog.timein, timelog.timeout, timelog.staff_id, timelog.reason, timelog.assistance, timelog.description, timelog.trip, timelog.part1_name, timelog.part1_price, timelog.part1_description, timelog.part2_name, timelog.part2_price, timelog.part2_description, timelog.part3_name, timelog.part3_price, timelog.part3_description, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id ".$client.$from.$to." 
 
@@ -1474,19 +1474,6 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
                 <? $atera_id = getAteraId($_REQUEST['client_id']);
 
-				/*if($gfi_id){ $summary = getGfiCounts($gfi_id); ?>
-
-                <tr>
-
-                	<th colspan="2" valign="top" style="border:1px solid #CCC;">G</th>
-
-                	<th colspan="2" valign="top" style="border:1px solid #CCC;">Server(s): <strong><?=$summary['server']?$summary['server']:0?></strong></th>
-
-                    <th colspan="2" style="border:1px solid #CCC;">Workstation(s): <strong><?=$summary['workstation']?$summary['workstation']:0?></strong></th>
-
-                </tr>
-
-                <? }*/
 
 				if($atera_id){ 
 
@@ -2232,35 +2219,11 @@ elseif($_REQUEST['a']=='to_invoice'){
 
 	}
 
-	$client = $_REQUEST['client_id'] != "all" ? " AND ticket.client_id='".$_REQUEST['client_id']."'" : "";
+	$client = $_REQUEST['client_id'] != "all" ? " AND ticket.client_id=".db_input($_REQUEST['client_id']) : "";
 
-	$client2 = $_REQUEST['client_id'] != "all" ? " AND client_id='".$_REQUEST['client_id']."'" : "";
 
-	$query = "SELECT COUNT(timelog.id) AS total, client.client_id, client.account_id, client.gfi_id, client.account_name 
 
-	 FROM ".CLIENT_TABLE." ".TIME_LOG_TABLE." timelog, ".TICKET_TABLE." ticket, client WHERE timelog.ticket_id=ticket.ticket_id AND ticket.client_id=client.client_id ".$from.$to.$client."
-
-		AND (
-
-			   (timelog.invoice_number_log <> '' AND timelog.timein<>timelog.timeout)
-
-			OR (timelog.invoice_number_part1 <> '' AND timelog.part1_name <> '')
-
-			OR (timelog.invoice_number_part2 <> '' AND timelog.part2_name <> '')
-
-			OR (timelog.invoice_number_part3 <> '' AND timelog.part3_name <> '')
-
-			OR (timelog.invoice_number_part4 <> '' AND timelog.part4_name <> '')
-
-			OR (timelog.invoice_number_part5 <> '' AND timelog.part5_name <> '')
-
-			OR (timelog.invoice_number_part6 <> '' AND timelog.part6_name <> '')
-
-			OR (timelog.invoice_number_log <> '' AND ticket.flatrate <> '')
-
-		) GROUP BY client.client_id ORDER BY client.account_name ASC";
-
-	$query = "SELECT COUNT(timelog.id) AS total, client.client_id, client.account_id, client.gfi_id, client.account_name FROM ".TIME_LOG_TABLE." timelog, ".TICKET_TABLE." ticket, ".CLIENT_TABLE." client WHERE timelog.ticket_id=ticket.ticket_id AND ticket.client_id=client.client_id AND client.gfi_id = '' ".$from.$to.$client."
+	$query = "SELECT COUNT(timelog.id) AS total, client.client_id, client.account_id, client.account_name FROM ".TIME_LOG_TABLE." timelog, ".TICKET_TABLE." ticket, ".CLIENT_TABLE." client WHERE timelog.ticket_id=ticket.ticket_id AND ticket.client_id=client.client_id ".$from.$to.$client."
 
 		AND (
 
@@ -2282,7 +2245,6 @@ elseif($_REQUEST['a']=='to_invoice'){
 
 		) GROUP BY client.client_id 
 
-		UNION SELECT client_id AS total, client_id, account_id, gfi_id, account_name FROM ".CLIENT_TABLE." WHERE gfi_id <> '' AND status<>'2' AND status<>'3'	 ".$client2." 
 
 		ORDER BY account_name ASC";
 
@@ -2322,7 +2284,7 @@ elseif($_REQUEST['a']=='to_invoice'){
 
 					<td><a href="admin.php?t=clients&a=manager&id='.$ligne["client_id"].'" target="_blank">'.$ligne["account_id"].'</a></td>
 
-					<td><nobr><strong><a href="admin.php?t=invoicing&a=browse&client_id='.$ligne["client_id"].'&from='.$_REQUEST['from'].'&to='.$_REQUEST['to'].'&submit=SHOW" target="_blank">'.$ligne["account_name"].' '.($ligne["gfi_id"]?'<span style="font-weight:100;">[GFI #'.$ligne["gfi_id"].']</span>':'').'</a></strong></nobr></td>
+					<td><nobr><strong><a href="admin.php?t=invoicing&a=browse&client_id='.$ligne["client_id"].'&from='.$_REQUEST['from'].'&to='.$_REQUEST['to'].'&submit=SHOW" target="_blank">'.$ligne["account_name"].'</a></strong></nobr></td>
 
 					<td align="center"><a href="admin.php?t=invoicing&a=browse&client_id='.$ligne["client_id"].'&from='.$_REQUEST['from'].'&to='.$_REQUEST['to'].'&submit=SHOW" target="_blank">Report</a></td>
 

@@ -728,7 +728,6 @@ if($_POST && $_REQUEST['t'] && !$errors):
 				if(!$errors) {
 					if($_POST['client_id']) $sql= 'UPDATE '.CLIENT_TABLE.' SET account_id='.db_input($_POST['account_id']).
                     	',account_name='.db_input($_POST['account_name']). 
-                    	',gfi_id='.db_input($_POST['gfi_id']). 
                     	',atera_id='.db_input($_POST['atera_id']). 
                     	',address='.db_input(strtoupper(trim($_POST['address']))).
                     	',phone1='.db_input($_POST['phone1']).
@@ -747,8 +746,7 @@ if($_POST && $_REQUEST['t'] && !$errors):
                     	',voip='.db_input($_POST['voip']).
                     	',storage='.db_input($_POST['storage']).
                     	' WHERE client_id="'.$_POST['client_id'].'"';
-					else $sql= 'INSERT INTO '.CLIENT_TABLE.' (account_id, gfi_id, atera_id, account_name, address, phone1, phone2, fax, web, email, referral, status, default_techs, trip, contract_id, contract, goal, guardz, voip, storage) VALUES ('.db_input($_POST['account_id']).
-                    	', '.db_input($_POST['gfi_id']). 
+					else $sql= 'INSERT INTO '.CLIENT_TABLE.' (account_id, atera_id, account_name, address, phone1, phone2, fax, web, email, referral, status, default_techs, trip, contract_id, contract, goal, guardz, voip, storage) VALUES ('.db_input($_POST['account_id']).
                     	', '.db_input($_POST['atera_id']). 
                     	', '.db_input($_POST['account_name']). 
                     	', '.db_input(strtoupper(trim($_POST['address']))). 

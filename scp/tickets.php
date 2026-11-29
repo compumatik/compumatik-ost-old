@@ -296,7 +296,7 @@ if($_POST && !$errors):
 
 				$timein = date("Y-m-d H:i:s", $timestamp1);
 
-				$log = 'INSERT INTO '.TIME_LOG_TABLE.'(staff_id, outsource, ticket_id, timein, timeout, reason, assistance, description, trip, timelogged, part1_name, part1_qty, part1_unitprice, part1_price, part1_cost, part1_description, part2_name, part2_qty, part2_unitprice, part2_price, part2_cost, part2_description, part3_name, part3_qty, part3_unitprice, part3_price, part3_cost, part3_description, part4_name, part4_qty, part4_unitprice, part4_price, part4_cost, part4_description, part5_name, part5_qty, part5_unitprice, part5_price, part5_cost, part5_description, part6_name, part6_qty, part6_unitprice, part6_price, part6_cost, part6_description, creation, gfi_device, confidential) VALUES (
+				$log = 'INSERT INTO '.TIME_LOG_TABLE.'(staff_id, outsource, ticket_id, timein, timeout, reason, assistance, description, trip, timelogged, part1_name, part1_qty, part1_unitprice, part1_price, part1_cost, part1_description, part2_name, part2_qty, part2_unitprice, part2_price, part2_cost, part2_description, part3_name, part3_qty, part3_unitprice, part3_price, part3_cost, part3_description, part4_name, part4_qty, part4_unitprice, part4_price, part4_cost, part4_description, part5_name, part5_qty, part5_unitprice, part5_price, part5_cost, part5_description, part6_name, part6_qty, part6_unitprice, part6_price, part6_cost, part6_description, creation, confidential) VALUES (
 
 				"'.db_input($_POST['staff_id']).'",
 
@@ -404,8 +404,6 @@ if($_POST && !$errors):
 
 				"'.db_real_escape($_POST['timeout2']).'",
 
-				"'.db_real_escape($_POST['gfi_device']).'",
-
 				"'.db_real_escape($_POST['ticket_confidential']).'")';
 
 				if(db_query($log)) {
@@ -466,9 +464,7 @@ if($_POST && !$errors):
 
 					if($duedate) db_query('UPDATE '.TICKET_TABLE.' SET updated=NOW(), isoverdue=0, duedate='.db_input(date('Y-m-d H:i',strtotime($_POST['duedate'].' '.$_POST['time']))).' WHERE ticket_id='.db_input($_POST['ticket_id']));
 
-					//Gfi Device
-
-					db_query('UPDATE '.TICKET_TABLE.' SET updated=NOW(), gfi_device='.db_input($_POST['gfi_device']).' WHERE ticket_id='.db_input($_POST['ticket_id']));
+					db_query('UPDATE '.TICKET_TABLE.' SET updated=NOW() WHERE ticket_id='.db_input($_POST['ticket_id']));
 
 					header("location:tickets.php?id=".$_POST['ticket_id']."&msg=Time Log Posted#".strtolower($_POST['a']));
 
@@ -666,7 +662,7 @@ if($_POST && !$errors):
 
 				$timein = date("Y-m-d H:i:s", $timestamp1);
 
-				$log = 'INSERT INTO '.TIME_LOG_TABLE.'(staff_id, ticket_id, timein, timeout, reason, assistance, description, trip, timelogged, part1_name, part1_price, part1_description, part2_name, part2_price, part2_description, part3_name, part3_price, part3_description, part4_name, part4_price, part4_description, part5_name, part5_price, part5_description, part6_name, part6_price, part6_description, creation, gfi_device, confidential) VALUES (
+				$log = 'INSERT INTO '.TIME_LOG_TABLE.'(staff_id, ticket_id, timein, timeout, reason, assistance, description, trip, timelogged, part1_name, part1_price, part1_description, part2_name, part2_price, part2_description, part3_name, part3_price, part3_description, part4_name, part4_price, part4_description, part5_name, part5_price, part5_description, part6_name, part6_price, part6_description, creation, confidential) VALUES (
 
 				"'.db_input($_POST['staff_id']).'",
 
@@ -732,8 +728,6 @@ if($_POST && !$errors):
 
 				"'.db_real_escape($_POST['timeout2']).'",
 
-				"'.db_real_escape($_POST['gfi_device']).'",
-
 				"'.db_real_escape($_POST['ticket_confidential']).'")';
 
 				db_query($log);
@@ -758,11 +752,7 @@ if($_POST && !$errors):
 
 				
 
-				//Gfi Device
-
-				#if($_POST['gfi_device']) db_query('UPDATE '.TICKET_TABLE.' SET gfi_device='.db_input($_POST['gfi_device']).' WHERE ticket_id='.db_input($_POST['ticket_id']));
-
-				db_query('UPDATE '.TICKET_TABLE.' SET updated=NOW(), gfi_device='.db_input($_POST['gfi_device']).' WHERE ticket_id='.db_input($_POST['ticket_id']));
+				db_query('UPDATE '.TICKET_TABLE.' SET updated=NOW() WHERE ticket_id='.db_input($_POST['ticket_id']));
 
 				
 
