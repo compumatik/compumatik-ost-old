@@ -717,21 +717,6 @@ if($_POST && $_REQUEST['t'] && !$errors):
     case 'clients':
 		$do=strtolower($_POST['do']);
         switch($do){
-            case 'gfi':
-				//if(!$_POST['email']) $errors['err'].='Email is required<br />';
-				if(!$_POST['start']) $errors['err'].='Start delimiter is required<br />';
-				if(!$_POST['end']) $errors['err'].='End delimiter is required<br />';
-				if(!$errors) {
-					$sql= 'UPDATE '.CLIENT_GFI.' SET email='.db_input(trim($_POST['email'])).
-                    	',email2='.db_input(trim($_POST['email2'])). 
-                    	',email3='.db_input(trim($_POST['email3'])). 
-                    	',start='.db_input(trim($_POST['start'])). 
-                    	',end='.db_input(trim($_POST['end'])).
-                    	' WHERE id="1"';
-					if(db_query($sql)) $msg='Parser parameters updated successfully';
-					else  $errors['err']='Insertion/Update error!';
-				}
-                break;
             case 'manager':
 				if(!$_POST['account_id']) $errors['err'].='Account ID is required<br />';
 				if(!$_POST['account_name']) $errors['err'].='Account Name is required<br />';
@@ -1122,7 +1107,6 @@ switch($thistab){
         $nav->addSubMenu(array('desc'=>'Add New Client','href'=>'admin.php?t=clients&a=new','iconclass'=>'newDepartment'));
         $nav->addSubMenu(array('desc'=>'Client Manager','href'=>'admin.php?t=clients&a=manager','iconclass'=>'preferences'));
         $nav->addSubMenu(array('desc'=>'Service Plans','href'=>'admin.php?t=clients&a=plans','iconclass'=>'users'));
-        //$nav->addSubMenu(array('desc'=>'GFI Parser','href'=>'admin.php?t=clients&a=gfi','iconclass'=>'preferences'));
         break;
     case 'reports':
         $clients=null;

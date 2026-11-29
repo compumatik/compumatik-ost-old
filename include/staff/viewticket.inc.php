@@ -2238,7 +2238,6 @@ function maria() {
 
                         
 
-                        <?php echo getGfiMenu($ticket->getAccountId(), $_POST['gfi_device']?$_POST['gfi_device']:$ticket->getGfiDevice());?>
 
 
 
@@ -2846,7 +2845,6 @@ function timingb() {
 
 								
 
-                           	<? echo getGfiMenu($ticket->getAccountId(), $ticket->getGfiDevice()); ?>
 
 							   
 
@@ -2902,7 +2900,6 @@ function timingb() {
 
 						   ?>
 
-                           <? echo getGfiMenu($ticket->getAccountId(), $ticket->getGfiDevice()); ?>
 
                            </td></tr>
 
@@ -3348,7 +3345,6 @@ function timingb() {
 
 						   ?>
 
-                           <? echo getGfiMenu($ticket->getAccountId(), $ticket->getGfiDevice()); ?>
 
                            </td></tr>
 

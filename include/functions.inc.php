@@ -297,12 +297,6 @@ function getClientAlert($id=0){
 	list($name)=db_fetch_row($res);
 	return $name;
 }
-function getClientGfiId($id=0){ 
-	if(!$id) return;
-	$res=db_query('SELECT gfi_id FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-	list($gfi)=db_fetch_row($res);
-	return $gfi;
-}
 function getReasonName($id=0) { 
 	if(!$id) return;
 	$res=db_query('SELECT reason_name FROM '.LOG_REASON_TABLE.' WHERE reason_id="'.$id.'" ');
@@ -668,112 +662,8 @@ function oldest($date1, $date2){
 
 
 
-function getGfiApi(){
-	return defined('GFI_API_KEY') ? GFI_API_KEY : ''; // set in include/ost-config.php
-}
-function getGfiClients(){
-	$key = getGfiApi();
-	$url = 'https://www.systemmonitor.us/api/?apikey='.$key.'&service=list_clients';
-	$contents = file_get_contents($url);
-	$result = xml2array($contents,0);
-	return $result;
-}	
-function getGfiCounts($id){
-	if(!$id) return;
-	$clients = getGfiClients();
-	foreach($clients['result']['items']['client'] as $value) 
-		if($value['clientid']==$id) return array('server' => $value['server_count'], 'workstation' => $value['workstation_count']);
-	return $result;
-}	
-function getGfiSites($id){
-	if(!$id) return;
-	$key = getGfiApi();
-	$url = 'https://www.systemmonitor.us/api/?apikey='.$key.'&service=list_sites&clientid='.$id;
-	$contents = file_get_contents($url);
-	$result = xml2array($contents,0);
-	return $result;
-}
-function getGfiServers($id){
-	if(!$id) return;
-	$key = getGfiApi();
-	$url = 'https://www.systemmonitor.us/api/?apikey='.$key.'&service=list_servers&siteid='.$id;
-	$contents = file_get_contents($url);
-	$result = xml2array($contents,0);
-	return $result;
-}
-function getGfiWorkstations($id){
-	if(!$id) return;
-	$key = getGfiApi();
-	$url = 'https://www.systemmonitor.us/api/?apikey='.$key.'&service=list_workstations&siteid='.$id;
-	$contents = file_get_contents($url);
-	$result = xml2array($contents,0);
-	return $result;
-}
-function getGfiSummary($id){
-	if(!$id) return;
-	$summary = array();
-	/*$sites = getGfiSites($id);
-	if($sites['result']['items']['site']) 
-		foreach($sites['result']['items']['site'] as $site){
-			$name = $site['name'];
-			$servers = getGfiServers($site['siteid']);
-			$workstations = getGfiWorkstations($site['siteid']);
-			if($servers['result']['items']['server']) 
-				foreach($servers['result']['items']['server'] as $server){
-					if($server['name']) array_push($summary, array('site'=>$name, 'type'=>'server', 'name'=>$server['name']));
-				}
-			if($workstations['result']['items']['workstation']) 
-				foreach($workstations['result']['items']['workstation'] as $workstation){
-					if($workstation['name']) array_push($summary, array('site'=>$name, 'type'=>'workstation', 'name'=>$workstation['name']));
-				}
-		}*/
-	$list_sites = array();
-	$sites = getGfiSites($id);
-	foreach($sites['result']['items']['site'] as $site){ 
-		if(is_array($site)) if($site['siteid']) $list_sites[$site['siteid']] = $site['name'];
-		else if($sites['result']['items']['site']['siteid']) {$list_sites[$sites['result']['items']['site']['siteid']] = $sites['result']['items']['site']['name']; break;}
-	}
 	
-	foreach($list_sites as $site=>$name){
-		$list_workstations = array();
-		$workstations = getGfiWorkstations($site);
-		foreach($workstations['result']['items']['workstation'] as $workstation){
-			if(is_array($workstation)) if($workstation['name']) array_push($summary, array('site'=>$name, 'type'=>'workstation', 'name'=>$workstation['name']));
-			else if($workstations['result']['items']['workstation']['name']) {array_push($summary, array('site'=>$name, 'type'=>'workstation', 'name'=>$workstations['result']['items']['workstation']['name'])); break;}
-		}
-		
-		$list_servers = array();
-		$servers = getGfiServers($site);
-		foreach($servers['result']['items']['server'] as $server){
-			if(is_array($server)) if($server['name']) array_push($summary, array('site'=>$name, 'type'=>'server', 'name'=>$server['name']));
-			else if($servers['result']['items']['server']['name']) {array_push($summary, array('site'=>$name, 'type'=>'server', 'name'=>$servers['result']['items']['server']['name'])); break;}
-		}
-	}
 	
-	return $summary	;
-}
-function getGfiId($client_id){
-	$display = "";
-	if(!$client_id) return $display;
-	$query = db_query('SELECT gfi_id FROM '.CLIENT_TABLE.' WHERE client_id = "'.$client_id.'" ');
-	$ligne = mysqli_fetch_array($query);
-	return $ligne['gfi_id'];
-}
-function getGfiMenu($client_id, $selected=''){
-	//return;
-	if(!$client_id) return;
-	$id = getGfiId($client_id);
-	if(!$id) return;
-	$summary = getGfiSummary($id);
-	$content = '';
-	$temp = array();
-	//foreach($summary as $value) $content .= '<option value="'.strtolower($value['site']).'||'.strtolower($value['type']).'||'.strtolower($value['name']).'" '.(strtolower($selected)==strtolower($value['site']).'||'.strtolower($value['type']).'||'.strtolower($value['name']) ?'selected':'').' />'.ucfirst($value['site']).' / '.ucfirst($value['type']).' / '.strtolower($value['name']).'</option>';
-	foreach($summary as $value) array_push($temp, ucfirst($value['site']).' / '.ucfirst($value['type']).' / '.strtolower($value['name']));
-	sort($temp);
-	foreach($temp as $value) $content .= '<option value="'.strtolower(str_replace(' / ', '||', $value)).'" '.($selected==strtolower(str_replace(' / ', '||', $value))?'selected':'').' />'.$value.'</option>';
-	if(strlen(trim($content))) return '<div style="margin-top:15px; height:15px; clear:both;"><b>Device (if applicable):</b> <select name="gfi_device"><option value="" />None</option>'.$content.'</select></div>';
-	return $content;
-}
 function getStaffStatusMenu(){
 	$content = '';
 	$query = db_query('SELECT id, description FROM '.STATUS_TABLE.' ORDER BY priority ASC ');

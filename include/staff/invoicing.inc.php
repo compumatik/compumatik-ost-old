@@ -438,7 +438,7 @@ if (window.matchMedia) {
 
     </table></form>
 
-	<?php }elseif($_REQUEST['a']=='gfi'){}elseif($_REQUEST['a']=='list'){  ?>
+	<?php }elseif($_REQUEST['a']=='list'){  ?>
 
 		 <form name="preclient" action="admin.php" method="get"><input type="hidden" name="t" value="invoicing" /><input type="hidden" name="a" value="list" /><table width="100%" cellpadding="2" cellspacing="0" border="0">
 
@@ -1472,7 +1472,7 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
             	<tr><th colspan="6" style="border:1px solid #CCC; font-weight:bold;"><?=getAccountName($_REQUEST['client_id'])?> - Invoice Report  <?=($_REQUEST['from'] ? date( 'F', mktime( 0, 0, 0, $_REQUEST['from'] + 1, 0, 0) ) : '').($_REQUEST['to'] ? ' '.$_REQUEST['to'] : '')?></th></tr>
 
-                <? $gfi_id = getGfiId($_REQUEST['client_id']); $atera_id = getAteraId($_REQUEST['client_id']);
+                <? $atera_id = getAteraId($_REQUEST['client_id']);
 
 				/*if($gfi_id){ $summary = getGfiCounts($gfi_id); ?>
 
@@ -2345,64 +2345,6 @@ elseif($_REQUEST['a']=='to_invoice'){
 <?php 
 
 	}
-
-}
-
-elseif($_REQUEST['a']=='gfi'){
-
-	?>
-
-    <table width="100%" cellpadding="2" cellspacing="0" border="0">
-
-		<tr><td align="right" colspan="2">&nbsp;<a href="#"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');"  onClick="SmartPrint('print')" style="color:#FFF;">Print the ticket</a><img src="../images/imprimante.png" alt="Print" width="32" height="32" border="0"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');" onClick="SmartPrint('print')" /></td></tr>
-
-    </table>
-
-    <table width="100%" cellpadding="2" cellspacing="0" border="0" id="print"><tr><td>
-
-<?php 
-
-	//$gfis = getGfiCountsAll();
-
-	$gfis = getGfiClients(); $gfis = $gfis['result']['items']['client']; $gficlients = array(); foreach($gfis as $cle=>$value) if($value['clientid']) array_push($gficlients, $value['clientid']);
-
-	//echo '<pre>'; print_r($gfis); echo '</pre>'; 
-
-	$query = db_query('SELECT gfi_id, account_name FROM '.CLIENT_TABLE.' WHERE gfi_id <> "" AND status<>"2" AND status<>"3" ORDER BY account_name ASC');
-
-	while($ligne = mysqli_fetch_array($query)){
-
-		if(!$ligne['gfi_id']) continue;
-
-		if(!in_array($ligne['gfi_id'], $gficlients)) continue;
-
-		$gficount = getGfiCounts($ligne['gfi_id']);
-
-	?>
-
-        	<table border="0" class="tform" cellpadding="5" width="100%"  style="border:1px solid #CCC; padding:0; margin:0;">
-
-            	<tr><th colspan="2" style="border:1px solid #CCC; font-weight:bold;"><?=$ligne['account_name'].$ligne['gfi_id']?></th></tr>
-
-                <tr><th valign="top" style="border:1px solid #CCC;">Server(s): <strong><?=$gficount['server']?></strong></th><th style="border:1px solid #CCC;">Workstation(s): <strong><?=$gficount['workstation']?></strong></th></tr>
-
-            </table><br />
-
-     <?php   
-
-	 } 
-
-	?> 
-
-    </td></tr></table>
-
-    <table width="100%" cellpadding="2" cellspacing="0" border="0">
-
-		<tr><td align="right" colspan="2">&nbsp;<a href="#"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');"  onClick="SmartPrint('print')" style="color:#FFF;">Print the ticket</a><img src="../images/imprimante.png" alt="Print" width="32" height="32" border="0"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');" onClick="SmartPrint('print')" /></td></tr>
-
-    </table>
-
-<?php  
 
 }
 

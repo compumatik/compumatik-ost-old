@@ -4,10 +4,7 @@ if(!defined('OSTADMININC') || !$thisuser->isadmin()) die('Access Denied');
 
 $info=null;
 
-if($_REQUEST['a']=='gfi'){ 
-    $title='GFI Parser';
-    $action='gfi';
-}elseif($_REQUEST['a']=='manager'){ 
+if($_REQUEST['a']=='manager'){ 
     $title='Client Manager';
     $action='update';
 }elseif($_REQUEST['a']=='new'){ 
@@ -36,47 +33,7 @@ if($_REQUEST['a']=='gfi'){
 
 <br /><div class="msg"><?=$title?></div><br />
 
-<?php if($_REQUEST['a']=='gfi'){  ?>
-
-
-
-<table width="100%" border="0" cellspacing=0 cellpadding=0>
-	<form action="admin.php?t=clients&a=<?=$_REQUEST['a']?>&id=<?=$_REQUEST['id']?>" method="POST" name="dept">
-		<input type="hidden" name="do" value="<?=$action?>">
-		<input type="hidden" name="a" value="<?=Format::htmlchars($_REQUEST['a'])?>">
-		<input type="hidden" name="t" value="clients">
-        
-        
-				<?php
-                $temp4 = db_query('SELECT * FROM '.CLIENT_GFI.' WHERE id = "1"');
-				$ligne4 = mysqli_fetch_array($temp4);
-				?>
-                
-		<tr><td><table width="100%">
-        
-        	<tr><td width="50%" valign="top" align="left" style="position:relative;"><strong>From Email Address</strong></td><td width="50%" valign="top" align="left"><input name="email" type="text" value="<?=$ligne4['email']?>" /></td></tr>
-        
-        	<tr><td width="50%" valign="top" align="left" style="position:relative;"><strong>From Email Address (2)</strong></td><td width="50%" valign="top" align="left"><input name="email2" type="text" value="<?=$ligne4['email2']?>" /></td></tr>
-        
-        	<tr><td width="50%" valign="top" align="left" style="position:relative;"><strong>From Email Address (3)</strong></td><td width="50%" valign="top" align="left"><input name="email3" type="text" value="<?=$ligne4['email3']?>" /></td></tr>
-        
-        	<tr><td width="50%" valign="top" align="left" style="position:relative;"><strong>Start Delimiter</strong> <span style="color:#F00;">*</span></td><td width="50%" valign="top" align="left"><input name="start" type="text" value="<?=$ligne4['start']?>" /></td></tr>
-        
-        	<tr><td width="50%" valign="top" align="left" style="position:relative;"><strong>End Delimiter</strong> <span style="color:#F00;">*</span></td><td width="50%" valign="top" align="left"><input name="end" type="text" value="<?=$ligne4['end']?>" /></td></tr>
-        
-        	<tr><td colspan="2" valign="top" align="left" style="font-style:italic; padding:0 0 0 20px; line-height: 17px;"><br /><u>Email with subject</u>: Server Backup Fail <?=$ligne4['start']?>COMPUMATIK<?=$ligne4['end']?><br /><u>Sent from</u>: <?=$ligne4['email']?><br /><u>Will be assigned to client</u>: COMPUMATIK<br /><br /></td></tr>
-            
-        </table></td></tr>
-        
-    	<tr><td style="padding:10px 0 10px 200px;">
-        	<input class="button" type="submit" name="submit" value="Submit">
-        	<input class="button" type="button" name="cancel" value="Cancel" onClick='window.location.href="admin.php?t=clients"'>
-    	</td></tr>        
-	</form>
- </table>
-
-
-<?php }elseif($_REQUEST['a']=='manager'){  ?>
+<?php if($_REQUEST['a']=='manager'){  ?>
 
 
 
@@ -130,8 +87,7 @@ function display_new(override){
     		<table width="100%" border="0" cellspacing=0 cellpadding=8 class="tform2">
         		<tr class="header" id="general"><td colspan=8>General</td></tr>
         		<tr><th colspan=2>Account ID:</th><td colspan=6><input type="text" name="account_id" size=32 value="<?=$ligne2['account_id']?>">&nbsp;<font class="error">*&nbsp;</font> </td></tr>
-        		<?php /* ?><tr><th colspan=2>GFI Client ID:</th><td colspan=6><input type="text" name="gfi_id" size=32 value="<?=$ligne2['gfi_id']?>">&nbsp;<font class="error">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="./../fantversion.php" target="_blank">Find GFI ID</a></font></td></tr><?php */ ?>
-        		<tr><th colspan=2>ATERA Client ID:</th><td colspan=6><input type="text" name="atera_id" size=32 value="<?=$ligne2['atera_id']?>">&nbsp;<font class="error">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="./../fantversion2.php" target="_blank">Find ATERA ID</a></font></td></tr>
+        		<tr><th colspan=2>ATERA Client ID:</th><td colspan=6><input type="text" name="atera_id" size=32 value="<?=$ligne2['atera_id']?>">&nbsp;<font class="error">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="atera_ids.php" target="_blank">Find ATERA ID</a></font></td></tr>
         		<tr><th colspan=2>Account Name:</th><td colspan=6><input type="text" name="account_name" size=32 value="<?=$ligne2['account_name']?>">&nbsp;<font class="error">*&nbsp;</font> </td></tr>
         		<tr><th colspan=2>Status:</th><td colspan=5><input type="radio" name="status" value="" <?=$ligne2['status']!="0"?'checked="checked"':''?>>&nbsp;Active<br/><input type="radio" name="status" value="0" <?=$ligne2['status']!="0"?'':'checked="checked"'?>>&nbsp;Inactive</td></tr><? /* ?><? */ ?>
         		<tr><th colspan=2>Address:</th><td colspan=6><textarea name="address" rows="3" cols="35"><?=$ligne2['address']?></textarea>&nbsp;<font class="error">*&nbsp;</font> </td></tr>

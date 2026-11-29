@@ -1112,8 +1112,6 @@ $title = 'Client Statistics Solo' . $client_name . ' (' . date('d/m/Y', strtotim
             $dept_stats[$row['dept_name']] = $row['count'];
         }
 
-        // Get GFI stats
-        $gfi_counts = getGfiCounts($client_details['gfi_id']);
         ?>
 
         <div class="stats-grid">
@@ -1141,16 +1139,6 @@ $title = 'Client Statistics Solo' . $client_name . ' (' . date('d/m/Y', strtotim
                 <h3>Total On-Site Visits</h3>
                 <div class="stats-number"><?php echo array_sum($trips); ?></div>
             </div>
-            <?php if ($gfi_counts) { ?>
-            <div class="stats-card">
-                <h3>Servers Monitored</h3>
-                <div class="stats-number"><?php echo $gfi_counts['server']; ?></div>
-            </div>
-            <div class="stats-card">
-                <h3>Workstations Monitored</h3>
-                <div class="stats-number"><?php echo $gfi_counts['workstation']; ?></div>
-            </div>
-            <?php } ?>
         </div>
 
         <div class="chart-container line-chart">
