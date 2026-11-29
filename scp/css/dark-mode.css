@@ -1,0 +1,840 @@
+/* Dark Mode Styles for OSTicket */
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+  --primary: #3b82f6;
+  --secondary: #8b5cf6;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  
+  /* Background Colors */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-card: #1e293b;
+  --bg-input: #334155;
+  
+  /* Text Colors - AMÉLIORÉS pour meilleur contraste */
+  --text-primary: #ffffff;
+  --text-secondary: #f1f5f9;
+  --text-muted: #e2e8f0;
+  --text-inverse: #0f172a;
+  
+  /* Border Colors */
+  --border-primary: #475569;
+  --border-secondary: #64748b;
+  --border-light: #334155;
+  
+  /* Shadow */
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+}
+
+/* Dark Mode Body */
+[data-theme="dark"] body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Header */
+[data-theme="dark"] .header-wrapper {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] .user-welcome {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .user-welcome strong {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .nav-links a {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .nav-links a:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+/* Dark Mode Navigation */
+[data-theme="dark"] .main-nav-wrapper {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] #main_nav li a {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] #main_nav li a:hover {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] #main_nav li a.active {
+  color: var(--primary);
+  background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] #sub_nav {
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] #sub_nav li a {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] #sub_nav li a:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+/* Dark Mode Content */
+[data-theme="dark"] #content {
+  background: var(--bg-primary);
+}
+
+[data-theme="dark"] .form-container {
+  background: var(--bg-card);
+}
+
+/* Remplacer tous les fonds blancs par des gris plus agréables */
+[data-theme="dark"] * {
+  background-color: var(--bg-card) !important;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] #container,
+[data-theme="dark"] #content {
+  background: var(--bg-primary) !important;
+}
+
+[data-theme="dark"] .header-wrapper,
+[data-theme="dark"] .main-nav-wrapper {
+  background: var(--bg-secondary) !important;
+}
+
+[data-theme="dark"] table,
+[data-theme="dark"] .tform,
+[data-theme="dark"] .tform2,
+[data-theme="dark"] .dashboard,
+[data-theme="dark"] .form-container,
+[data-theme="dark"] .quick-actions {
+  background: var(--bg-card) !important;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--bg-input) !important;
+}
+
+/* Dark Mode Tables */
+[data-theme="dark"] table.list {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] table.list th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] table.list td {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] table.list tr:hover td {
+  background: var(--bg-tertiary);
+}
+
+/* Dark Mode Form Elements */
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="email"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] input[type="text"]:focus,
+[data-theme="dark"] input[type="email"]:focus,
+[data-theme="dark"] input[type="password"]:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Dark Mode Buttons */
+[data-theme="dark"] .button,
+[data-theme="dark"] input[type="submit"] {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+[data-theme="dark"] .button:hover,
+[data-theme="dark"] input[type="submit"]:hover {
+  background: var(--secondary);
+}
+
+/* Dark Mode Quick Actions */
+[data-theme="dark"] .quick-actions {
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .quick-actions a {
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .quick-actions a:hover {
+  background: var(--bg-secondary);
+  color: var(--primary);
+}
+
+[data-theme="dark"] .quick-actions a.active {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+/* Dark Mode Footer */
+[data-theme="dark"] #footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+}
+
+/* Dark Mode System Notice */
+[data-theme="dark"] #system_notice {
+  background: var(--bg-tertiary);
+  border-left: 4px solid var(--warning);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Status Colors */
+[data-theme="dark"] .Status.open {
+  background: var(--success);
+  color: var(--text-inverse);
+}
+
+[data-theme="dark"] .Status.closed {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .Status.overdue {
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+/* Dark Mode Department Colors */
+[data-theme="dark"] td.CompuCARE {
+  background: rgba(245, 158, 11, 0.2) !important;
+}
+
+[data-theme="dark"] td.Support {
+  background: rgba(16, 185, 129, 0.2) !important;
+}
+
+[data-theme="dark"] td.Projects {
+  background: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Dark Mode Links */
+[data-theme="dark"] a {
+  color: var(--primary);
+}
+
+[data-theme="dark"] a:hover {
+  color: var(--secondary);
+}
+
+/* Dark Mode Strong Text */
+[data-theme="dark"] strong {
+  color: var(--text-primary);
+}
+
+/* AMÉLIORATION DU CONTRASTE POUR TOUS LES ÉLÉMENTS DE TEXTE */
+
+/* Titres et textes principaux */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Textes dans les tableaux */
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+  color: #f8fafc !important;
+}
+
+/* Textes dans les spans et labels */
+[data-theme="dark"] span,
+[data-theme="dark"] label {
+  color: #f1f5f9 !important;
+}
+
+/* Textes dans les paragraphes */
+[data-theme="dark"] p {
+  color: #e2e8f0 !important;
+}
+
+/* Textes dans les divs et sections */
+[data-theme="dark"] div {
+  color: #f1f5f9 !important;
+}
+
+/* Textes dans les formulaires */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  color: #ffffff !important;
+}
+
+/* Textes dans les boutons */
+[data-theme="dark"] button {
+  color: #ffffff !important;
+}
+
+/* Textes dans les liens */
+[data-theme="dark"] a {
+  color: #60a5fa !important;
+}
+
+[data-theme="dark"] a:hover {
+  color: #93c5fd !important;
+}
+
+/* Textes dans les messages et notifications */
+[data-theme="dark"] .msg,
+[data-theme="dark"] .error,
+[data-theme="dark"] #infomessage,
+[data-theme="dark"] #errormessage,
+[data-theme="dark"] #warnmessage {
+  color: #ffffff !important;
+}
+
+/* Textes dans les tableaux de données */
+[data-theme="dark"] table.list td,
+[data-theme="dark"] table.list th {
+  color: #f8fafc !important;
+}
+
+/* Textes dans les statuts */
+[data-theme="dark"] .Status {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Textes dans les priorités */
+[data-theme="dark"] .Priority {
+  color: #f8fafc !important;
+  font-weight: 500;
+}
+
+/* Textes dans les départements */
+[data-theme="dark"] td.CompuCARE,
+[data-theme="dark"] td.Support,
+[data-theme="dark"] td.Projects {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Textes dans les messages d'avertissement */
+[data-theme="dark"] .staff-message {
+  color: #ffffff !important;
+  background: rgba(245, 158, 11, 0.2) !important;
+}
+
+/* Textes dans les compteurs et statistiques */
+[data-theme="dark"] .card-count,
+[data-theme="dark"] .open-count {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Textes dans les métadonnées */
+[data-theme="dark"] .ticket-meta,
+[data-theme="dark"] .timelog-details {
+  color: #e2e8f0 !important;
+}
+
+/* Textes dans les sujets de tickets */
+[data-theme="dark"] .ticket-subject {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Textes dans les noms de staff */
+[data-theme="dark"] .staff-name {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Textes dans les durées */
+[data-theme="dark"] .timelog-duration {
+  color: #60a5fa !important;
+  font-weight: 600;
+}
+
+/* Textes dans les numéros de tickets */
+[data-theme="dark"] .ticket-number {
+  color: #60a5fa !important;
+  font-weight: 600;
+}
+
+/* Textes dans les filtres et recherche */
+[data-theme="dark"] #query {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .search-container {
+  color: #f1f5f9 !important;
+}
+
+/* Textes dans les messages système */
+[data-theme="dark"] #system_notice {
+  color: #ffffff !important;
+}
+
+/* Textes dans les breadcrumbs et navigation */
+[data-theme="dark"] .breadcrumb,
+[data-theme="dark"] .nav-breadcrumb {
+  color: #e2e8f0 !important;
+}
+
+/* Textes dans les tooltips */
+[data-theme="dark"] [title],
+[data-theme="dark"] [data-tooltip] {
+  color: #ffffff !important;
+}
+
+/* Textes dans les placeholders */
+[data-theme="dark"] ::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* Textes dans les options de select */
+[data-theme="dark"] option {
+  color: #ffffff !important;
+  background: var(--bg-input) !important;
+}
+
+/* STYLES SPÉCIFIQUES POUR LES ÉLÉMENTS VISIBLES DANS LA CAPTURE */
+
+/* Textes dans le Technical Dashboard */
+[data-theme="dark"] .dashboard th,
+[data-theme="dark"] .dashboard td {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Textes dans les messages d'avertissement du dashboard */
+[data-theme="dark"] .staff-message,
+[data-theme="dark"] .warning-message {
+  color: #ffffff !important;
+  background: rgba(245, 158, 11, 0.3) !important;
+  border: 1px solid rgba(245, 158, 11, 0.5) !important;
+}
+
+/* Textes dans les compteurs de tickets */
+[data-theme="dark"] .ticket-count,
+[data-theme="dark"] .overdue-count {
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+/* Textes dans les filtres de date */
+[data-theme="dark"] input[type="date"],
+[data-theme="dark"] .date-range {
+  color: #ffffff !important;
+  background: var(--bg-input) !important;
+}
+
+/* Textes dans les menus déroulants */
+[data-theme="dark"] select option {
+  color: #ffffff !important;
+  background: var(--bg-input) !important;
+}
+
+/* Textes dans les boutons de filtre */
+[data-theme="dark"] .filter-button,
+[data-theme="dark"] .reset-button {
+  color: #ffffff !important;
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border-primary) !important;
+}
+
+/* Textes dans les liens "Advanced" */
+[data-theme="dark"] .advanced-link {
+  color: #60a5fa !important;
+  text-decoration: underline;
+}
+
+/* Textes dans les messages de statut */
+[data-theme="dark"] .status-message {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Textes dans les en-têtes de colonnes de tableau */
+[data-theme="dark"] table.list thead th {
+  color: #ffffff !important;
+  font-weight: 600;
+  background: var(--bg-tertiary) !important;
+}
+
+/* Textes dans les cellules de données */
+[data-theme="dark"] table.list tbody td {
+  color: #f8fafc !important;
+  font-weight: 400;
+}
+
+/* Textes dans les liens de tickets */
+[data-theme="dark"] table.list tbody td a {
+  color: #60a5fa !important;
+  font-weight: 500;
+}
+
+/* Textes dans les statuts de travail */
+[data-theme="dark"] .work-status {
+  color: #ffffff !important;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Textes dans les priorités */
+[data-theme="dark"] .priority-text {
+  color: #f8fafc !important;
+  font-weight: 500;
+}
+
+/* Textes dans les départements */
+[data-theme="dark"] .department-text {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+/* Textes dans les temps totaux */
+[data-theme="dark"] .total-time {
+  color: #60a5fa !important;
+  font-weight: 600;
+}
+
+/* Textes dans les noms de staff assigné */
+[data-theme="dark"] .assigned-staff {
+  color: #f8fafc !important;
+  font-weight: 500;
+}
+
+/* Textes dans les sujets de tickets */
+[data-theme="dark"] .ticket-subject-text {
+  color: #ffffff !important;
+  font-weight: 400;
+}
+
+/* Textes dans les dates */
+[data-theme="dark"] .date-text {
+  color: #e2e8f0 !important;
+  font-weight: 400;
+}
+
+/* Dark Mode Table Rows */
+[data-theme="dark"] .row1 td {
+  background-color: var(--bg-card);
+}
+
+[data-theme="dark"] .row2 td {
+  background-color: var(--bg-secondary);
+}
+
+/* Dark Mode Search */
+[data-theme="dark"] #query {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 2px solid var(--border-primary);
+}
+
+/* Dark Mode Messages */
+[data-theme="dark"] .error,
+[data-theme="dark"] .msg {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] #infomessage {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+[data-theme="dark"] #errormessage {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+[data-theme="dark"] #warnmessage {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--warning);
+  color: var(--warning);
+}
+
+/* Dark Mode Icons */
+[data-theme="dark"] .Icon {
+  color: var(--text-secondary);
+}
+
+/* Dark Mode Tabs */
+[data-theme="dark"] .tform,
+[data-theme="dark"] .tform2 {
+  background: var(--bg-card);
+}
+
+[data-theme="dark"] .tform th,
+[data-theme="dark"] .tform2 th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .tform td,
+[data-theme="dark"] .tform2 td {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Ticket Thread */
+[data-theme="dark"] #ticketthread table.message,
+[data-theme="dark"] #ticketthread table.response,
+[data-theme="dark"] #ticketthread table.note {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] table.message th,
+[data-theme="dark"] table.response th,
+[data-theme="dark"] table.note th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] table.message td,
+[data-theme="dark"] table.response td,
+[data-theme="dark"] table.note td {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Dashboard */
+[data-theme="dark"] .dashboard {
+  background: var(--bg-card);
+}
+
+[data-theme="dark"] .dashboard th,
+[data-theme="dark"] .dashboard td {
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Calendar */
+[data-theme="dark"] table tr th[class*="00-"] {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border-primary);
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--gray-50);
+  color: var(--gray-600);
+  border: 1px solid var(--gray-200);
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  min-width: auto;
+  height: auto;
+}
+
+.dark-mode-toggle:hover {
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+[data-theme="dark"] .dark-mode-toggle {
+    background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+}
+
+[data-theme="dark"] .dark-mode-toggle:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dark-mode-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s;
+}
+
+.dark-mode-toggle:hover svg {
+  transform: rotate(180deg);
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* AMÉLIORATIONS AVANCÉES POUR UN SUPER DARK MODE */
+
+/* Effet de profondeur avec des ombres subtiles */
+[data-theme="dark"] .dashboard-card,
+[data-theme="dark"] .form-container,
+[data-theme="dark"] table.list {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-primary);
+}
+
+/* Effet de hover amélioré */
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] #main_nav li a:hover,
+[data-theme="dark"] #sub_nav li a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Boutons avec effet de gradient */
+[data-theme="dark"] .button,
+[data-theme="dark"] input[type="submit"] {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .button:hover,
+[data-theme="dark"] input[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Statuts avec effet de brillance */
+[data-theme="dark"] .Status.open,
+[data-theme="dark"] .Status.overdue {
+  background: linear-gradient(135deg, var(--success), #059669);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="dark"] .Status.overdue {
+  background: linear-gradient(135deg, var(--danger), #dc2626);
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+/* Effet de focus amélioré */
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 0 0 1px var(--primary);
+  transform: scale(1.02);
+}
+
+/* Animation pour les changements de statut */
+[data-theme="dark"] .Status {
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Effet de glassmorphism pour les cartes */
+[data-theme="dark"] .dashboard-card {
+  background: rgba(30, 41, 59, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Amélioration des tableaux */
+[data-theme="dark"] table.list tr:nth-child(even) td {
+  background: rgba(51, 65, 85, 0.5) !important;
+}
+
+[data-theme="dark"] table.list tr:nth-child(odd) td {
+  background: rgba(30, 41, 59, 0.8) !important;
+}
+
+/* Effet de sélection amélioré */
+[data-theme="dark"] ::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* Amélioration des scrollbars */
+[data-theme="dark"] ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--border-primary), var(--border-secondary));
+  border-radius: 6px;
+  border: 2px solid var(--bg-secondary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--border-secondary), var(--primary));
+}
+
+/* Dark Mode Scrollbar */
+[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--border-secondary);
+} 
