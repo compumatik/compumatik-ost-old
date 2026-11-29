@@ -1,8 +1,6 @@
 # Real config holds DB password, SECRET_SALT and API keys -> never commit
 include/ost-config.php
 *.orig
-# Old DB backup script containing the cPanel DB password (pending deletion)
-api/bin.php
 # runtime / data
 uploads/
 attachments/
