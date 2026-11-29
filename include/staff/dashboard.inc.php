@@ -495,7 +495,7 @@ function MM_jumpMenu4_2(){
 					$order_by = ' ORDER BY timelog.id DESC';
 				}
 				$sql = 'SELECT ticket.ticket_id, ticket.ticketID, ticket.client_id, ticket.status, timelog.id, timelog.staff_id, timelog.timein, timelog.timeout, timelog.timelogged, timelog.description, timelog.part1_name, timelog.part2_name, timelog.part3_name, timelog.part4_name, timelog.part5_name, timelog.part6_name, timelog.trip, timelog.reason, timelog.assistance, timelog.outsource'.
-     			' FROM '.TICKET_TABLE.' ticket, '.TIME_LOG_TABLE.' timelog WHERE ticket.ticket_id=timelog.ticket_id '.($_GET['client_id']?'AND ticket.client_id="'.$_GET['client_id'].'"':'') . ($_GET['staff_id']?'AND timelog.staff_id="'.$_GET['staff_id'].'"':'' ) . ($_GET['ticket_id']?'AND ticket.ticketID="'.$_GET['ticket_id'].'"':'' ) .' '. $order_by.' LIMIT '.($pagination*(($_GET['page']?$_GET['page']:1)-1)).', '.$pagination.'';
+     			' FROM '.TICKET_TABLE.' ticket, '.TIME_LOG_TABLE.' timelog WHERE ticket.ticket_id=timelog.ticket_id '.($_GET['client_id']?'AND ticket.client_id="'.db_real_escape($_GET['client_id']).'"':'') . ($_GET['staff_id']?'AND timelog.staff_id="'.db_real_escape($_GET['staff_id']).'"':'' ) . ($_GET['ticket_id']?'AND ticket.ticketID="'.db_real_escape($_GET['ticket_id']).'"':'' ) .' '. $order_by.' LIMIT '.($pagination*(($_GET['page']?$_GET['page']:1)-1)).', '.$pagination.'';
                 $tickets = db_query($sql);
 				if(!mysqli_num_rows($tickets)) echo '<tr><td colspan="12" align="center" style="color:#F00; font-weight:bold;"><br /><br />No Records Found<br /><br /></td></tr>';
 				while($ligne = mysqli_fetch_array($tickets)){
@@ -531,7 +531,7 @@ function MM_jumpMenu4_2(){
 
 
 <?php }elseif($_REQUEST['a']=='works' && $_REQUEST['id']){ 
-	$logs = db_query('SELECT timelog.*, ticket.ticketID FROM '.TIME_LOG_TABLE.' timelog, '.TICKET_TABLE.' ticket WHERE timelog.id = "'.$_REQUEST['id'].'" AND ticket.ticket_id=timelog.ticket_id ');
+	$logs = db_query('SELECT timelog.*, ticket.ticketID FROM '.TIME_LOG_TABLE.' timelog, '.TICKET_TABLE.' ticket WHERE timelog.id = "'.db_real_escape($_REQUEST['id']).'" AND ticket.ticket_id=timelog.ticket_id ');
 	$row = mysqli_num_rows($logs);
 	$ligne = mysqli_fetch_array($logs);
 	if($row==1){	
@@ -773,7 +773,7 @@ function MM_jumpMenu3(targ,selObj,restore){ //v3.0
 					$order_by = ' ORDER BY ticket.ticket_id '.($_GET['order']=='ASC'?'ASC':'DESC');
 				}
 				$sql = 'SELECT ticket.ticket_id, ticket.ticketID, ticket.staff_id, ticket.client_id, ticket.created, ticket.email, ticket.subject, ticket.status '.
-     			' FROM '.TICKET_TABLE.' ticket  '.($_GET['staff_id']&&$_GET['client_id']?'WHERE ticket.staff_id="'.$_GET['staff_id'].'" AND ticket.client_id="'.$_GET['client_id'].'"':  ($_GET['staff_id']?'WHERE ticket.staff_id="'.$_GET['staff_id'].'"':  ($_GET['client_id']?'WHERE ticket.client_id="'.$_GET['client_id'].'"':'')  )  ).' '.$order_by.' LIMIT '.($pagination*(($_GET['page']?$_GET['page']:1)-1)).', '.$pagination.'';
+     			' FROM '.TICKET_TABLE.' ticket  '.($_GET['staff_id']&&$_GET['client_id']?'WHERE ticket.staff_id="'.db_real_escape($_GET['staff_id']).'" AND ticket.client_id="'.db_real_escape($_GET['client_id']).'"':  ($_GET['staff_id']?'WHERE ticket.staff_id="'.db_real_escape($_GET['staff_id']).'"':  ($_GET['client_id']?'WHERE ticket.client_id="'.db_real_escape($_GET['client_id']).'"':'')  )  ).' '.$order_by.' LIMIT '.($pagination*(($_GET['page']?$_GET['page']:1)-1)).', '.$pagination.'';
                 $tickets = db_query($sql);
 				if(!mysqli_num_rows($tickets)) echo '<tr><td colspan="9" align="center" style="color:#F00; font-weight:bold;"><br /><br />No Records Found<br /><br /></td></tr>';
 				while($ligne = mysqli_fetch_array($tickets)){

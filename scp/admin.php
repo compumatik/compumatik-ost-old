@@ -655,7 +655,7 @@ if($_POST && $_REQUEST['t'] && !$errors):
 							
                     	($_POST['new_ticket_id']!=$_POST['current_ticket_id']&&$_POST['current_ticket_id']&&$_POST['new_ticket_id']?', ticket_id="'.db_real_escape($_POST['new_ticket_id']).'" ':'').
                     	($_POST['new_ticket_id']!=$_POST['current_ticket_id']&&$_POST['current_ticket_id']&&$_POST['new_ticket_id']?', ticket_id_old="'.db_real_escape($_POST['current_ticket_id']).'" ':'').
-                    	' WHERE id="'.$_POST['log_id'].'"';
+                    	' WHERE id="'.db_real_escape($_POST['log_id']).'"';
                     	
 						$sql2 = 'UPDATE '.TICKET_RESPONSE_TABLE.' SET response='.db_input(Format::striptags($_POST['description'])).' WHERE log_id = '.db_input($_POST['log_id']);
 						if($_POST['new_ticket_id']!=$_POST['current_ticket_id']&&$_POST['current_ticket_id']&&$_POST['new_ticket_id']) $sql2 = 'UPDATE '.TICKET_RESPONSE_TABLE.' SET response='.db_input(Format::striptags($_POST['description'])).', msg_id='.db_input(Format::striptags($id_msg)).', ticket_id='.db_input(Format::striptags($_POST['new_ticket_id'])).', ticket_id_old='.db_input(Format::striptags($_POST['current_ticket_id'])).' WHERE log_id = '.db_input($_POST['log_id']);
@@ -745,7 +745,7 @@ if($_POST && $_REQUEST['t'] && !$errors):
                     	',guardz='.db_input($_POST['guardz']).
                     	',voip='.db_input($_POST['voip']).
                     	',storage='.db_input($_POST['storage']).
-                    	' WHERE client_id="'.$_POST['client_id'].'"';
+                    	' WHERE client_id="'.db_real_escape($_POST['client_id']).'"';
 					else $sql= 'INSERT INTO '.CLIENT_TABLE.' (account_id, atera_id, account_name, address, phone1, phone2, fax, web, email, referral, status, default_techs, trip, contract_id, contract, goal, guardz, voip, storage) VALUES ('.db_input($_POST['account_id']).
                     	', '.db_input($_POST['atera_id']). 
                     	', '.db_input($_POST['account_name']). 
@@ -772,10 +772,10 @@ if($_POST && $_REQUEST['t'] && !$errors):
 						else $client_id = $_POST['client_id'];
 						#foreach($_POST as $c=>$v) echo $c.' '.$v.'<br/>';
 						for($j=1; $j<30; $j++) {//echo $_POST['contact_status'.$j];
-							//if($_POST["del".$j]) db_query('DELETE FROM '.CONTACT_TABLE.' WHERE contact_id="'.$_POST["del".$j].'"');
-							if($_POST["del".$j]) db_query('UPDATE '.CONTACT_TABLE.' SET contact_status = "3" WHERE contact_id="'.$_POST["del".$j].'"');
-							elseif($_POST["contact_first".$j] && $_POST["contact_last".$j] && $_POST["contact_email".$j] && $_POST["contact_id".$j]) db_query('UPDATE '.CONTACT_TABLE.' SET contact_first='.db_input($_POST['contact_first'.$j]).', contact_last='.db_input($_POST['contact_last'.$j]).', contact_title='.db_input($_POST['contact_title'.$j]).', contact_email='.db_input($_POST['contact_email'.$j]).', contact_phone='.db_input($_POST['contact_phone'.$j]).', contact_status="'.$_POST['contact_status'.$j].'", contact_level="'.$_POST['contact_level'.$j].'" WHERE contact_id = "'. $_POST["contact_id".$j].'" ');
-							elseif($_POST["contact_first".$j] && $_POST["contact_last".$j] && $_POST["contact_email".$j]) db_query('INSERT INTO '.CONTACT_TABLE.' (contact_first, contact_last, contact_title, contact_email, contact_phone, client_id, contact_status, contact_level) VALUES ('.db_input($_POST['contact_first'.$j]). ', '.db_input($_POST['contact_last'.$j]). ', '.db_input($_POST['contact_title'.$j]). ', '.db_input($_POST['contact_email'.$j]). ', '.db_input($_POST['contact_phone'.$j]). ', '.db_input($client_id). ', "'.$_POST['contact_status'.$j].'", "'.$_POST['contact_level'.$j].'")');
+							//if($_POST["del".$j]) db_query('DELETE FROM '.CONTACT_TABLE.' WHERE contact_id="'.db_real_escape($_POST["del".$j]).'"');
+							if($_POST["del".$j]) db_query('UPDATE '.CONTACT_TABLE.' SET contact_status = "3" WHERE contact_id="'.db_real_escape($_POST["del".$j]).'"');
+							elseif($_POST["contact_first".$j] && $_POST["contact_last".$j] && $_POST["contact_email".$j] && $_POST["contact_id".$j]) db_query('UPDATE '.CONTACT_TABLE.' SET contact_first='.db_input($_POST['contact_first'.$j]).', contact_last='.db_input($_POST['contact_last'.$j]).', contact_title='.db_input($_POST['contact_title'.$j]).', contact_email='.db_input($_POST['contact_email'.$j]).', contact_phone='.db_input($_POST['contact_phone'.$j]).', contact_status="'.db_real_escape($_POST['contact_status'.$j]).'", contact_level="'.db_real_escape($_POST['contact_level'.$j]).'" WHERE contact_id = "'. db_real_escape($_POST["contact_id".$j]).'" ');
+							elseif($_POST["contact_first".$j] && $_POST["contact_last".$j] && $_POST["contact_email".$j]) db_query('INSERT INTO '.CONTACT_TABLE.' (contact_first, contact_last, contact_title, contact_email, contact_phone, client_id, contact_status, contact_level) VALUES ('.db_input($_POST['contact_first'.$j]). ', '.db_input($_POST['contact_last'.$j]). ', '.db_input($_POST['contact_title'.$j]). ', '.db_input($_POST['contact_email'.$j]). ', '.db_input($_POST['contact_phone'.$j]). ', '.db_input($client_id). ', "'.db_real_escape($_POST['contact_status'.$j]).'", "'.db_real_escape($_POST['contact_level'.$j]).'")');
 						}
 						if($_POST['client_id']) $msg='Account '.strtoupper($_POST['account_name']).' updated successfully';
 						else $msg='Account '.strtoupper($_POST['account_name']).' created successfully';
@@ -795,7 +795,7 @@ if($_POST && $_REQUEST['t'] && !$errors):
                     	', contract_reason='.db_input($contract_reason).
                     	', contract_hours='.db_input($_POST['contract_hours']).
                     	', contract_description='.db_input($_POST['contract_description']).
-                    	' WHERE contract_id="'.$_POST['contract_id'].'"';
+                    	' WHERE contract_id="'.db_real_escape($_POST['contract_id']).'"';
 					else $sql= 'INSERT INTO '.SERVICE_PLANS_TABLE.' (contract_name, contract_nicename, contract_assistance, contract_reason, contract_hours, contract_description) VALUES (
 						'.db_input($_POST['contract_name']).','
                     	.db_input($_POST['contract_nicename']).','
@@ -823,7 +823,7 @@ if($_POST && $_REQUEST['t'] && !$errors):
                     	',overtime_remote_price='.db_input($_POST['overtime_remote_price']).
                     	',regular_onsite_price='.db_input($_POST['regular_onsite_price']).
                     	',overtime_onsite_price='.db_input($_POST['overtime_onsite_price']).
-                    	' WHERE contract_id="'.$_POST['contract_id'].'"';
+                    	' WHERE contract_id="'.db_real_escape($_POST['contract_id']).'"';
 					else $sql= 'INSERT INTO '.SERVICE_PLANS_TABLE.' (contract_name, included_onsite, included_remote, regular_remote_price, overtime_remote_price, regular_onsite_price, overtime_onsite_price) VALUES ('.db_input($_POST['contract_name']).
                     	', '.db_input($_POST['included_onsite']). 
                     	', '.db_input($_POST['included_remote']). 

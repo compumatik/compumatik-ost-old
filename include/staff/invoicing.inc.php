@@ -596,9 +596,9 @@ if(($_REQUEST['a']=='new' || !$_REQUEST['a']) && $_REQUEST['client_id']){  ?>
 
 			if($_REQUEST['from'] && $_REQUEST['to']){
 
-				$from = " AND timelog.timein>='".$_REQUEST['to']."-".$_REQUEST['from']."-01 00:00:00'";
+				$from = " AND timelog.timein>='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-01 00:00:00'";
 
-				$to = " AND timelog.timein<='".$_REQUEST['to']."-".$_REQUEST['from']."-31 23:59:59'";
+				$to = " AND timelog.timein<='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-31 23:59:59'";
 
 			}
 
@@ -1074,9 +1074,9 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
 		if($_REQUEST['from'] && $_REQUEST['to']){
 
-			//$from = " AND timelog.timein>='".$_REQUEST['to']."-".$_REQUEST['from']."-01 00:00:00'";
+			//$from = " AND timelog.timein>='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-01 00:00:00'";
 
-			//$to = " AND timelog.timein<='".$_REQUEST['to']."-".$_REQUEST['from']."-31 23:59:59'";
+			//$to = " AND timelog.timein<='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-31 23:59:59'";
 
 		}
 
@@ -1084,19 +1084,19 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
 		timelog.invoice_number_log = '".$_REQUEST['invoice']."' 
 
-		OR (timelog.invoice_number_part1 = '".$_REQUEST['invoice']."' AND timelog.part1_name <> '')
+		OR (timelog.invoice_number_part1 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part1_name <> '')
 
-		OR (timelog.invoice_number_part2 = '".$_REQUEST['invoice']."' AND timelog.part2_name <> '')
+		OR (timelog.invoice_number_part2 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part2_name <> '')
 
-		OR (timelog.invoice_number_part3 = '".$_REQUEST['invoice']."' AND timelog.part3_name <> '')
+		OR (timelog.invoice_number_part3 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part3_name <> '')
 
-		OR (timelog.invoice_number_part4 = '".$_REQUEST['invoice']."' AND timelog.part4_name <> '')
+		OR (timelog.invoice_number_part4 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part4_name <> '')
 
-		OR (timelog.invoice_number_part5 = '".$_REQUEST['invoice']."' AND timelog.part5_name <> '')
+		OR (timelog.invoice_number_part5 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part5_name <> '')
 
-		OR (timelog.invoice_number_part6 = '".$_REQUEST['invoice']."' AND timelog.part6_name <> '')
+		OR (timelog.invoice_number_part6 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part6_name <> '')
 
-		OR (timelog.invoice_number_trip = '".$_REQUEST['invoice']."' AND timelog.trip<>'0') 
+		OR (timelog.invoice_number_trip = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.trip<>'0') 
 
 		)";
 
@@ -1236,7 +1236,7 @@ elseif($_REQUEST['a']=='browse' && $_REQUEST['client_id']){
 
 		timelog.creation, timelog.staff_id, timelog.description 
 
-		FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND ticket.client_id='".$_REQUEST['client_id']."' ".$from.$to.$invoice." 
+		FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND ticket.client_id='".db_real_escape($_REQUEST['client_id'])."' ".$from.$to.$invoice." 
 
 		GROUP BY ticket.ticket_id, timelog.reason, timelog.assistance 
 
@@ -1861,19 +1861,19 @@ function equalizer(path,choice){
 
 		timelog.invoice_number_log = '".$_REQUEST['invoice']."' 
 
-		OR (timelog.invoice_number_part1 = '".$_REQUEST['invoice']."' AND timelog.part1_name <> '')
+		OR (timelog.invoice_number_part1 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part1_name <> '')
 
-		OR (timelog.invoice_number_part2 = '".$_REQUEST['invoice']."' AND timelog.part2_name <> '')
+		OR (timelog.invoice_number_part2 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part2_name <> '')
 
-		OR (timelog.invoice_number_part3 = '".$_REQUEST['invoice']."' AND timelog.part3_name <> '')
+		OR (timelog.invoice_number_part3 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part3_name <> '')
 
-		OR (timelog.invoice_number_part4 = '".$_REQUEST['invoice']."' AND timelog.part4_name <> '')
+		OR (timelog.invoice_number_part4 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part4_name <> '')
 
-		OR (timelog.invoice_number_part5 = '".$_REQUEST['invoice']."' AND timelog.part5_name <> '')
+		OR (timelog.invoice_number_part5 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part5_name <> '')
 
-		OR (timelog.invoice_number_part6 = '".$_REQUEST['invoice']."' AND timelog.part6_name <> '')
+		OR (timelog.invoice_number_part6 = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.part6_name <> '')
 
-		OR (timelog.invoice_number_trip = '".$_REQUEST['invoice']."' AND timelog.trip<>'0') 
+		OR (timelog.invoice_number_trip = '".db_real_escape($_REQUEST['invoice'])."' AND timelog.trip<>'0') 
 
 		) ORDER BY ticket.ticket_id ASC, timelog.id ASC";
 
@@ -2213,9 +2213,9 @@ elseif($_REQUEST['a']=='to_invoice'){
 
 	if($_REQUEST['from'] && $_REQUEST['to']){
 
-		$from = " AND timelog.timein>='".$_REQUEST['to']."-".$_REQUEST['from']."-01 00:00:00'";
+		$from = " AND timelog.timein>='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-01 00:00:00'";
 
-		$to = " AND timelog.timein<='".$_REQUEST['to']."-".$_REQUEST['from']."-31 23:59:59'";
+		$to = " AND timelog.timein<='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-31 23:59:59'";
 
 	}
 
@@ -2898,7 +2898,7 @@ elseif($_REQUEST['a']=='verification'){
 
 		
 
-		$from_to = " AND timelog.timein>='".$_REQUEST['to']."-".$_REQUEST['from']."-01 00:00:00' AND timelog.timein<='".$_REQUEST['to']."-".$_REQUEST['from']."-31 23:59:59' AND timelog.invoice_number_log<>'' AND timelog.invoice_number_log NOT LIKE '".$_REQUEST['to'].$_REQUEST['from']."-%' AND timelog.invoice_number_log NOT LIKE 'noinvoice%'";
+		$from_to = " AND timelog.timein>='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-01 00:00:00' AND timelog.timein<='".db_real_escape($_REQUEST['to'])."-".db_real_escape($_REQUEST['from'])."-31 23:59:59' AND timelog.invoice_number_log<>'' AND timelog.invoice_number_log NOT LIKE '".db_real_escape($_REQUEST['to'].$_REQUEST['from'])."-%' AND timelog.invoice_number_log NOT LIKE 'noinvoice%'";
 
 		$query = "SELECT ticket.ticket_id, ticket.ticketID, ticket.flatrate, ticket.flatprice, ticket.flatcomment, ticket.subject, ticket.created, ticket.client_id, 
 

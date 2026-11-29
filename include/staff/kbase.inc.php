@@ -15,7 +15,7 @@ $msg = $_GET['msg'] ? $_GET['msg'] : $msg;
 <?php
 if($_REQUEST['a']=='edit' && $_REQUEST['id']){  
 
-	$query_note = db_query('SELECT id, name, description, categories_id, updated FROM '.KBASE_TABLE.' WHERE id="'.$_REQUEST['id'].'" ');
+	$query_note = db_query('SELECT id, name, description, categories_id, updated FROM '.KBASE_TABLE.' WHERE id="'.db_real_escape($_REQUEST['id']).'" ');
 	if(db_num_rows($query_note)){
 		$note = db_fetch_array($query_note);
 ?>

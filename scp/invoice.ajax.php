@@ -3,7 +3,7 @@
 require('staff.inc.php');
 
 if($_POST['client']){
-		if($_POST['client']!='all') $client = ' AND (invoice_number_log LIKE "%-'.$_POST['client'].'" OR invoice_number_trip LIKE "%-'.$_POST['client'].'" OR invoice_number_part1 LIKE "%-'.$_POST['client'].'" OR invoice_number_part2 LIKE "%-'.$_POST['client'].'" OR invoice_number_part3 LIKE "%-'.$_POST['client'].'")';
+		if($_POST['client']!='all') $client = ' AND (invoice_number_log LIKE "%-'.db_real_escape($_POST['client']).'" OR invoice_number_trip LIKE "%-'.db_real_escape($_POST['client']).'" OR invoice_number_part1 LIKE "%-'.db_real_escape($_POST['client']).'" OR invoice_number_part2 LIKE "%-'.db_real_escape($_POST['client']).'" OR invoice_number_part3 LIKE "%-'.db_real_escape($_POST['client']).'")';
 		else $client = '';
         $query = db_query('SELECT invoice_number_log, invoice_number_trip, invoice_number_part1, invoice_number_part2, invoice_number_part3 FROM ' . TIME_LOG_TABLE . ' WHERE (invoice_number_log <> "" OR invoice_number_trip <> "" OR invoice_number_part1 <> "" OR invoice_number_part2 <> "" OR invoice_number_part3 <> "") '.$client);
 		$invoices = array();

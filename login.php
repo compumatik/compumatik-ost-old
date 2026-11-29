@@ -52,12 +52,12 @@ if($_POST && (!empty($_POST['lemail']) && !empty($_POST['lticket']))):
 		
 		//olfak
 		$olfak_client_id = $ticket->client_id;
-		$olfak_clients=db_query('SELECT status FROM '.CLIENT_TABLE.' WHERE client_id = "'.$olfak_client_id.'" ');
+		$olfak_clients=db_query('SELECT status FROM '.CLIENT_TABLE.' WHERE client_id = '.db_input($olfak_client_id));
 		$olfak_clients_ligne = mysqli_fetch_array($olfak_clients);
 		$olfak_client_status = $olfak_clients_ligne['status'];
 		
 		//olfak
-		$olfak_email_status=db_query('SELECT contact_status FROM '.CONTACT_TABLE.' WHERE contact_email = "'.$email.'" ');
+		$olfak_email_status=db_query('SELECT contact_status FROM '.CONTACT_TABLE.' WHERE contact_email = '.db_input($email));
 		$olfak_email_status_ligne = mysqli_fetch_array($olfak_email_status);
 		$olfak_client_email_status = $olfak_email_status_ligne['contact_status'];
 

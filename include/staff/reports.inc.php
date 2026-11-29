@@ -110,7 +110,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 			$_to = $pieces[2].'-'.$pieces[0].'-'.$pieces[1];
 			$to = " AND timelog.timein<='".$_to." 23:59:59'";
 		}
-		$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.flatrate, ticket.flatprice, ticket.flatcomment, ticket.client_id, timelog.timein, timelog.timeout, timelog.staff_id, timelog.outsource, timelog.reason, timelog.assistance, timelog.description, timelog.trip, timelog.part1_name, timelog.part1_price, timelog.part1_description, timelog.part2_name, timelog.part2_price, timelog.part2_description, timelog.part3_name, timelog.part3_price, timelog.part3_description, timelog.part4_name, timelog.part4_price, timelog.part4_description, timelog.part5_name, timelog.part5_price, timelog.part5_description, timelog.part6_name, timelog.part6_price, timelog.part6_description, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND ticket.client_id='".$_REQUEST['client_id']."' ".$from.$to." ORDER BY ticket.ticket_id ASC, timelog.id ASC");
+		$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.flatrate, ticket.flatprice, ticket.flatcomment, ticket.client_id, timelog.timein, timelog.timeout, timelog.staff_id, timelog.outsource, timelog.reason, timelog.assistance, timelog.description, timelog.trip, timelog.part1_name, timelog.part1_price, timelog.part1_description, timelog.part2_name, timelog.part2_price, timelog.part2_description, timelog.part3_name, timelog.part3_price, timelog.part3_description, timelog.part4_name, timelog.part4_price, timelog.part4_description, timelog.part5_name, timelog.part5_price, timelog.part5_description, timelog.part6_name, timelog.part6_price, timelog.part6_description, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND ticket.client_id='".db_real_escape($_REQUEST['client_id'])."' ".$from.$to." ORDER BY ticket.ticket_id ASC, timelog.id ASC");
 		$rows = mysqli_num_rows($res);
 		
 	?> 
@@ -169,9 +169,9 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 			$_to = $pieces[2].'-'.$pieces[0].'-'.$pieces[1];
 			$to = " AND timelog.timein<='".$_to." 23:59:59'";
 		}
-		#if($_REQUEST['from']) $from = " AND timelog.timein>='".$_REQUEST['from']." 00:00:00'";
-		#if($_REQUEST['to']) $to = " AND timelog.timein<='".$_REQUEST['to']." 23:59:59'";
-		$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.flatrate, ticket.client_id, timelog.timein, timelog.timeout, timelog.timelogged, timelog.staff_id, timelog.outsource, timelog.reason, timelog.assistance, timelog.description, timelog.trip, timelog.part1_name, timelog.part1_price, timelog.part1_description, timelog.part2_name, timelog.part2_price, timelog.part2_description, timelog.part3_name, timelog.part3_price, timelog.part3_description, timelog.part4_name, timelog.part4_price, timelog.part4_description, timelog.part5_name, timelog.part5_price, timelog.part5_description, timelog.part6_name, timelog.part6_price, timelog.part6_description, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND timelog.staff_id='".$_REQUEST['staff_id']."' ".$from.$to." ORDER BY ticket.ticket_id ASC, timelog.id ASC");
+		#if($_REQUEST['from']) $from = " AND timelog.timein>='".db_real_escape($_REQUEST['from'])." 00:00:00'";
+		#if($_REQUEST['to']) $to = " AND timelog.timein<='".db_real_escape($_REQUEST['to'])." 23:59:59'";
+		$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.flatrate, ticket.client_id, timelog.timein, timelog.timeout, timelog.timelogged, timelog.staff_id, timelog.outsource, timelog.reason, timelog.assistance, timelog.description, timelog.trip, timelog.part1_name, timelog.part1_price, timelog.part1_description, timelog.part2_name, timelog.part2_price, timelog.part2_description, timelog.part3_name, timelog.part3_price, timelog.part3_description, timelog.part4_name, timelog.part4_price, timelog.part4_description, timelog.part5_name, timelog.part5_price, timelog.part5_description, timelog.part6_name, timelog.part6_price, timelog.part6_description, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND timelog.staff_id='".db_real_escape($_REQUEST['staff_id'])."' ".$from.$to." ORDER BY ticket.ticket_id ASC, timelog.id ASC");
 		$rows = mysqli_num_rows($res);
 		$dashboard = array();
 	?> 
@@ -312,7 +312,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
     	<?php
 		$total = '';
 		$thisuserId = $_REQUEST['staff_id'];
-		$res2 = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.client_id, timelog.timein, timelog.timeout, timelog.timelogged, timelog.staff_id, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND timelog.staff_id='".$_REQUEST['staff_id']."' ".$from.$to." ORDER BY timelog.timein ASC");
+		$res2 = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.client_id, timelog.timein, timelog.timeout, timelog.timelogged, timelog.staff_id, timelog.creation FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id AND timelog.staff_id='".db_real_escape($_REQUEST['staff_id'])."' ".$from.$to." ORDER BY timelog.timein ASC");
 		$dashboard = array();
 		while($ligne2 = mysqli_fetch_array($res2)) array_push($dashboard, $ligne2);
 		$_date_temp = '';
@@ -444,8 +444,8 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 			$_to = $pieces[2].'-'.$pieces[0].'-'.$pieces[1];
 			$to = " AND timelog.timein<='".$_to." 23:59:59'";
 	}
-	#if($_REQUEST['from']) $from = " AND timelog.timein>='".$_REQUEST['from']." 00:00:00' ";
-	#if($_REQUEST['to']) $to = " AND timelog.timein<='".$_REQUEST['to']." 23:59:59' ";
+	#if($_REQUEST['from']) $from = " AND timelog.timein>='".db_real_escape($_REQUEST['from'])." 00:00:00' ";
+	#if($_REQUEST['to']) $to = " AND timelog.timein<='".db_real_escape($_REQUEST['to'])." 23:59:59' ";
 	if($_REQUEST['root']=="alerts"){
 		$res=db_query('SELECT * FROM '.CLIENT_TABLE.' WHERE status<>"0" AND status<>"2" AND status<>"3" AND referral<>"" ORDER BY account_name ASC');
 		if(mysqli_num_rows($res)){
@@ -664,8 +664,8 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
 			$_to = $pieces[2].'-'.$pieces[0].'-'.$pieces[1];
 			$to2 = " AND created<='".$_to." 23:59:59'";
 		}
-		#if($_REQUEST['from']) $from2 = " AND created>='".$_REQUEST['from']." 00:00:00' ";
-		#if($_REQUEST['to']) $to2 = " AND created<='".$_REQUEST['to']." 23:59:59' ";
+		#if($_REQUEST['from']) $from2 = " AND created>='".db_real_escape($_REQUEST['from'])." 00:00:00' ";
+		#if($_REQUEST['to']) $to2 = " AND created<='".db_real_escape($_REQUEST['to'])." 23:59:59' ";
 		$res = db_query("SELECT ticket_id, ticketID, client_id,staff_id, created, subject, flatprice FROM ".TICKET_TABLE." WHERE flatrate='1' ".$from2.$to2." ORDER BY ticket_id ASC");
 		if(mysqli_num_rows($res)){
 			$i++;
@@ -753,8 +753,8 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
      &nbsp;&nbsp;<select name="id" id="jumpMenu2" onchange='MM_jumpMenu2("parent",this,0)'><option value="">All Clients</option><?php echo getAccountList($_REQUEST['id']); ?></select><br /><br />
     
     <?php
-		//$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.dept_id, ticket.staff_id, ticket.client_id, ticket.closed, ticket.created, group_concat(timelog.timein separator ',') as timesin, group_concat(timelog.timeout separator ',') as timesout FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id ".($_REQUEST['id']?"AND ticket.client_id='".$_REQUEST['id']."' ":"")."AND ticket.status = 'closed' ".str_replace(array('timelog.timein','timelog.timeout'), 'ticket.created', $from.$to)." GROUP BY ticket.ticket_id ORDER BY ticket.closed DESC");
-		$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.dept_id, ticket.staff_id, ticket.client_id, ticket.closed, ticket.created, group_concat(timelog.timein separator ',') as timesin, group_concat(timelog.timeout separator ',') as timesout FROM ".TICKET_TABLE." ticket LEFT JOIN ".TIME_LOG_TABLE." timelog ON timelog.ticket_id = ticket.ticket_id WHERE ticket.status = 'closed' ".($_REQUEST['id']?"AND ticket.client_id='".$_REQUEST['id']."' ":"")." ".str_replace(array('timelog.timein','timelog.timeout'), 'ticket.created', $from.$to)." GROUP BY ticket.ticket_id ORDER BY ticket.closed DESC");
+		//$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.dept_id, ticket.staff_id, ticket.client_id, ticket.closed, ticket.created, group_concat(timelog.timein separator ',') as timesin, group_concat(timelog.timeout separator ',') as timesout FROM ".TICKET_TABLE." ticket, ".TIME_LOG_TABLE." timelog WHERE timelog.ticket_id = ticket.ticket_id ".($_REQUEST['id']?"AND ticket.client_id='".db_real_escape($_REQUEST['id'])."' ":"")."AND ticket.status = 'closed' ".str_replace(array('timelog.timein','timelog.timeout'), 'ticket.created', $from.$to)." GROUP BY ticket.ticket_id ORDER BY ticket.closed DESC");
+		$res = db_query("SELECT ticket.ticket_id, ticket.ticketID, ticket.dept_id, ticket.staff_id, ticket.client_id, ticket.closed, ticket.created, group_concat(timelog.timein separator ',') as timesin, group_concat(timelog.timeout separator ',') as timesout FROM ".TICKET_TABLE." ticket LEFT JOIN ".TIME_LOG_TABLE." timelog ON timelog.ticket_id = ticket.ticket_id WHERE ticket.status = 'closed' ".($_REQUEST['id']?"AND ticket.client_id='".db_real_escape($_REQUEST['id'])."' ":"")." ".str_replace(array('timelog.timein','timelog.timeout'), 'ticket.created', $from.$to)." GROUP BY ticket.ticket_id ORDER BY ticket.closed DESC");
 		$rows = mysqli_num_rows($res);
 		if($rows){
 			$depts = array();

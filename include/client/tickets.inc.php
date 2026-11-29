@@ -25,7 +25,7 @@ else $qwhere = ' WHERE email='.db_input($thisclient->getEmail());
 
 //olfak
 if($_REQUEST['query']) {
-	$queryterm = $_REQUEST['query'];
+	$queryterm = db_real_escape(trim($_REQUEST['query'])); // was raw: SQL injection from the client search box
 	/*
                             " OR note.title LIKE '%$queryterm%'".
 
@@ -74,7 +74,7 @@ $order_by=$order_by?$order_by:'ticket.created';
 //$order_by=$order_by?$order_by:'ticket.status';
 //$order=$order?$order:'DESC';
 $order=($order?$order:'DESC');
-$pagelimit=$_GET['limit']?$_GET['limit']:PAGE_LIMIT;
+$pagelimit=(isset($_GET['limit']) && (int)$_GET['limit']>0)?min((int)$_GET['limit'],200):PAGE_LIMIT;
 $page=($_GET['p'] && is_numeric($_GET['p']))?$_GET['p']:1;
 
 $qselect = 'SELECT ticket.ticket_id,ticket.ticketID,ticket.dept_id,isanswered,ispublic,subject,name,email '.
@@ -86,8 +86,8 @@ $pageNav=new Pagenate($total,$page,$pagelimit);
 $pageNav->setURL('view.php',$qstr.'&sort='.urlencode($_REQUEST['sort']).'&order='.urlencode($_REQUEST['order']));
 
 //olfak
-if(getStaffLevel($thisclient->getEmail()) && $home) $pageNav->setURL('index.php',$qstr.'&sort='.urlencode($_REQUEST['sort']).'&order='.urlencode($_REQUEST['order']).'&company='.$_GET['company']);
-elseif($_GET['company']) $pageNav->setURL('tickets.php',$qstr.'&sort='.urlencode($_REQUEST['sort']).'&order='.urlencode($_REQUEST['order']).'&company='.$_GET['company']);
+if(getStaffLevel($thisclient->getEmail()) && $home) $pageNav->setURL('index.php',$qstr.'&sort='.urlencode($_REQUEST['sort']).'&order='.urlencode($_REQUEST['order']).'&company='.urlencode($_GET['company']));
+elseif($_GET['company']) $pageNav->setURL('tickets.php',$qstr.'&sort='.urlencode($_REQUEST['sort']).'&order='.urlencode($_REQUEST['order']).'&company='.urlencode($_GET['company']));
 else $pageNav->setURL('tickets.php',$qstr.'&sort='.urlencode($_REQUEST['sort']).'&order='.urlencode($_REQUEST['order']));
 
 //Ok..lets roll...create the actual query
@@ -114,7 +114,7 @@ $negorder=$order=='DESC'?'ASC':'DESC'; //Negate the sorting..
 
     <form action="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>" method="get">
     <input type="hidden" name="a" value="search">
-    <input type="hidden" name="company" value="<?=$_GET['company']?>">
+    <input type="hidden" name="company" value="<?=htmlspecialchars($_GET['company'] ?? '')?>">
     <table>
         <tr>
             <td>Query: </td>
@@ -128,8 +128,8 @@ $negorder=$order=='DESC'?'ASC':'DESC'; //Negate the sorting..
     <tr>
         <td width="60%" class="msg"><?=$showing?>&nbsp;&nbsp;<?=$results_type?></td>
         <td nowrap >
-            <a href="view.php?status=open&company=<?=$_GET['company']?>"><img src="images/view_open_btn.gif" alt="View Open" border=0></a>            
-            <a href="view.php?status=closed&company=<?=$_GET['company']?>"><img src="images/view_closed_btn.gif" alt="View Closed" border=0></a>            
+            <a href="view.php?status=open&company=<?=urlencode($_GET['company'] ?? '')?>"><img src="images/view_open_btn.gif" alt="View Open" border=0></a>            
+            <a href="view.php?status=closed&company=<?=urlencode($_GET['company'] ?? '')?>"><img src="images/view_closed_btn.gif" alt="View Closed" border=0></a>            
             <a href=""><img src="images/refresh_btn.gif" alt="Refresh" border=0></a>
         </td>
     </tr>
@@ -138,10 +138,10 @@ $negorder=$order=='DESC'?'ASC':'DESC'; //Negate the sorting..
     <tr><td>
      <table width="100%" border="0" cellspacing=0 cellpadding=2 class="tgrid" align="center">
         <tr>
-	        <th width="70" nowrap><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=ID&order=<?=$negorder?><?=$qstr?>&company=<?=$_GET['company']?>" title="Sort By Ticket ID <?=$negorder?>">Ticket #</a>
+	        <th width="70" nowrap><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=ID&order=<?=$negorder?><?=$qstr?>&company=<?=urlencode($_GET['company'] ?? '')?>" title="Sort By Ticket ID <?=$negorder?>">Ticket #</a>
                 <? /*olfak ?><a href="view.php?sort=ID&order=<?=$negorder?><?=$qstr?>" title="Sort By Ticket ID <?=$negorder?>">Ticket #</a><? */ ?>
             </th>
-	        <th width="100"><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=date&order=<?=$negorder?><?=$qstr?>&company=<?=$_GET['company']?>" title="Sort By Date <?=$negorder?>">Create Date</a>
+	        <th width="100"><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=date&order=<?=$negorder?><?=$qstr?>&company=<?=urlencode($_GET['company'] ?? '')?>" title="Sort By Date <?=$negorder?>">Create Date</a>
                 <? /*olfak ?><a href="view.php?sort=date&order=<?=$negorder?><?=$qstr?>" title="Sort By Date <?=$negorder?>">Create Date</a><? */ ?>
             </th>
 	        <th width="100">Department</th>

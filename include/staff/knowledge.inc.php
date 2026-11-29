@@ -229,7 +229,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
         <div id="_backup" style="display:none;"><textarea id="_backup_container" name="description9" cols="80" rows="40" wrap="soft"><?=$info['description9']?></textarea></div>
         <div id="_photos" style="display:none; border: 1px solid rgb(169, 169, 169); padding: 10px;">
         	<?php
-			$sql = "SELECT attach_id, file_key, file_name FROM ".NOTE_ATTACHMENT_TABLE." WHERE client_id = '".$_GET['id']."'";
+			$sql = "SELECT attach_id, file_key, file_name FROM ".NOTE_ATTACHMENT_TABLE." WHERE client_id = '".db_real_escape($_GET['id'])."'";
 			$i = 0;
 			if(($resp=db_query($sql)) && db_num_rows($resp)) while(list($attach_id, $file_key, $file_name)=db_fetch_row($resp)){
 				$i++;
@@ -251,7 +251,7 @@ function MM_jumpMenu(targ,selObj,restore){ //v3.0
         </div>
         <div id="_files" style="display:none; border: 1px solid rgb(169, 169, 169); padding: 10px;">
         	<?php
-			$sql = "SELECT attach_id, file_key, file_name FROM ".NOTE_FILE_TABLE." WHERE client_id = '".$_GET['id']."'";
+			$sql = "SELECT attach_id, file_key, file_name FROM ".NOTE_FILE_TABLE." WHERE client_id = '".db_real_escape($_GET['id'])."'";
 			$i = 0;
 			if(($resp=db_query($sql)) && db_num_rows($resp)) while(list($attach_id, $file_key, $file_name)=db_fetch_row($resp)){
 				$i++;
