@@ -12,7 +12,7 @@ $sql='SELECT staff.staff_id, staff.group_id,staff.dept_id, firstname,lastname, u
 
      ' FROM '.STAFF_TABLE.' staff '.
 
-     ' LEFT JOIN '.GROUP_TABLE.' groups ON staff.group_id=groups.group_id'.
+     ' LEFT JOIN '.GROUP_TABLE.' grp ON staff.group_id=grp.group_id'.
 
      ' LEFT JOIN '.DEPT_TABLE.' dept ON staff.dept_id=dept.dept_id';
 

@@ -59,15 +59,20 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
     }
        
 	// execute sql query
+	/* The old code ran str_ireplace("SELECT","SELECT DISTINCT") on EVERY query,
+	   which also rewrote words inside saved text ("selected" -> "SELECT DISTINCTed").
+	   Keep the de-duplication, but only on the statement's own leading SELECT. */
+	function db_add_distinct($query) {
+		return preg_replace('/^(\s*\(?\s*)SELECT\b(?!\s+DISTINCT\b)/i', '$1SELECT DISTINCT', $query, 1);
+	}
+
 	function db_query($query, $database="",$conn=""){
         global $cfg; 
 		global $dblink;
 		
 		if(!$query) return; 
 		
-		if (!preg_match("/\bDISTINCT\b/i", $query)) {
-    		$query = str_ireplace("SELECT", "SELECT DISTINCT", $query);
-		}
+		$query = db_add_distinct($query);
 		
 		if($conn){ /* connection is provided*/
             //olfak$response=($database)?mysql_db_query($database,$query,$conn):mysqli_query($conn, $query);
@@ -94,9 +99,7 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
 		
 		if(!$query) return; 
 		
-		if (!preg_match("/\bDISTINCT\b/i", $query)) {
-    		$query = str_ireplace("SELECT", "SELECT DISTINCT", $query);
-		}
+		$query = db_add_distinct($query);
 		
 		$dblink2 = mysqli_connect(DBHOST,DBUSER,DBPASS);
         mysqli_select_db($dblink2, DBNAME);
