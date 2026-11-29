@@ -75,7 +75,24 @@ class Staff {
 
     /*compares user password*/
     function check_passwd($password){
-        return (strlen($this->passwd) && strcmp($this->passwd, MD5($password))==0)?(TRUE):(FALSE);
+        if(!strlen($this->passwd) || !strlen((string)$password)) return false;
+        // Modern hash (bcrypt/argon2)
+        if(strpos($this->passwd, '$') === 0) {
+            if(!password_verify($password, $this->passwd)) return false;
+            if(password_needs_rehash($this->passwd, PASSWORD_DEFAULT)) $this->setPasswordHash($password);
+            return true;
+        }
+        // Legacy unsalted MD5: accept once, then upgrade the stored hash
+        if(!hash_equals(strtolower($this->passwd), md5($password))) return false;
+        $this->setPasswordHash($password);
+        return true;
+    }
+
+    /* store a modern hash for this staff member (used for transparent MD5 upgrade) */
+    function setPasswordHash($password){
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        if(db_query('UPDATE '.STAFF_TABLE.' SET passwd='.db_input($hash).' WHERE staff_id='.db_input($this->getId())))
+            $this->passwd = $hash;
     }
      
 	//olfak   
@@ -351,7 +368,7 @@ class Staff {
                  ',signature='.db_input(Format::striptags($vars['signature']));
 
             if($vars['npassword'])
-                $sql.=',passwd='.db_input(md5($vars['npassword']));
+                $sql.=',passwd='.db_input(password_hash($vars['npassword'], PASSWORD_DEFAULT));
                 
             if(isset($vars['resetpasswd']))
                 $sql.=',change_passwd=1';

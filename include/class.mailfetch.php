@@ -69,7 +69,6 @@ class MailFetcher {
         if($this->mbox && imap_ping($this->mbox))
             return $this->mbox;
         
-		//@mail('oloufemi@gmail.com', 'code', $this->serverstr.'qq'.$this->username.'qq'.$this->password);
 		
 		/*olfak if (version_compare(PHP_VERSION, '5.3.2', '>='))
             //$args += array(NULL, 0, array('DISABLE_AUTHENTICATOR' => array('GSSAPI', 'NTLM')));
@@ -376,9 +375,7 @@ foreach ($mail as $message) {
 			if($header->Recent == 'N' || $header->Unseen == 'U'){
               if($this->createTicket($i,$emailid)){
 				$status = imap_setflag_full($this->mbox, $i, "\\Seen");
-					//@mail('oloufemi@gmail.com', 78, 78);
                 if($deletemsgs){ 
-					//@mail('oloufemi@gmail.com', 79, 79);
 					@imap_setflag_full($this->mbox, imap_uid($this->mbox,$i), "\\Seen \\Deleted", ST_UID);
                     @imap_delete($this->mbox, imap_uid($this->mbox,$i), FT_UID);
 					@imap_setflag_full($this->mbox, $i, "\\Seen \\Deleted");
@@ -390,7 +387,6 @@ foreach ($mail as $message) {
               }else{
                 $errors++;
                 if($deletemsgs){ 
-					//@mail('oloufemi@gmail.com', 79, 79);
 					@imap_setflag_full($this->mbox, imap_uid($this->mbox,$i), "\\Seen \\Deleted", ST_UID);
                     @imap_delete($this->mbox, imap_uid($this->mbox,$i), FT_UID);
 					@imap_setflag_full($this->mbox, $i, "\\Seen \\Deleted");
@@ -431,7 +427,6 @@ foreach ($mail as $message) {
 
         //TODO: Lock the table here??
         while($row=db_fetch_array($accounts)) {
-			//@mail('oloufemi@gmail.com', 'pass', 'USERPASS:'.$row['userpass'].' && SECRET_SALT:'.SECRET_SALT.' && DECRYPT:'.Misc::decrypt($row['userpass'],SECRET_SALT));
             $fetcher = new MailFetcher($row['userid'],
 									   Misc::decrypt($row['userpass'],SECRET_SALT),
                                        $row['mail_host'],

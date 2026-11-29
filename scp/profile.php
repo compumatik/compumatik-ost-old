@@ -66,7 +66,7 @@ if(!$errors && $_POST) { //Handle post
         }
         if(!$errors) {       
             $sql='UPDATE '.STAFF_TABLE.' SET updated=NOW() '.
-                ',change_passwd=0, passwd='.db_input(MD5($_POST['npassword'])).
+                ',change_passwd=0, passwd='.db_input(password_hash($_POST['npassword'], PASSWORD_DEFAULT)).
                 ' WHERE staff_id='.db_input($thisuser->getId()); 
             if(db_query($sql) && db_affected_rows()){
                 $msg='Password Changed Successfully';

@@ -610,7 +610,6 @@ if($_POST && !$errors):
 
 				
 
-			//if($errors) @mail('oloufemi@gmail.com', 'errors', strip_tags(implode(', ', $errors)));
 
 			
 
@@ -1896,7 +1895,6 @@ require_once(STAFFINC_DIR.$inc);
 
 require_once(STAFFINC_DIR.'footer.inc.php');
 
-//@mail('oloufemi@gmail.com', 'test', 'test'); echo 'email';
 
 ?>
 

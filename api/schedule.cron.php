@@ -5,7 +5,11 @@
 //preg_match("/\b-1\b/i", $ligne['minutes'])
 **********************************************************************/
 
-#if(basename($_SERVER['SCRIPT_NAME'])==basename(__FILE__)) die('Kwaheri rafiki!'); //Say hi to our friend..
+// Run from cron on the command line only:  php /path/api/schedule.cron.php
+// (was reachable by anyone over the web and created tickets / sent mail)
+if(PHP_SAPI !== 'cli') { header('HTTP/1.1 403 Forbidden'); exit('Forbidden'); }
+// Change to this directory so the relative includes below work under cron
+chdir(__DIR__);
 
 if(!file_exists('../main.inc.php')) die('Fatal error..get tech support');
 define('ROOT_PATH','../'); //Path to the root dir.
@@ -35,7 +39,6 @@ $headers .= 'From: <support@compumatik.com>' . "\r\n";
 
 //Working Status
 db_query('UPDATE '.TICKET_TABLE.' SET working_status=0, updated=NOW() WHERE working_status>0 AND updated<"'.date("Y-m-d H:i:s", strtotime("-7 day")).'"');
-//@mail('oloufemi@compumatik.com','Working Status', 'UPDATE '.TICKET_TABLE.' SET working_status=0, updated=NOW() WHERE working_status>0 AND updated>"'.date("Y-m-d H:i:s", strtotime("-7 day")).'"', $headers);
 
 
 
@@ -89,7 +92,6 @@ while($ligne = mysqli_fetch_array($schedule)){
 			 	$temp = "";
 				foreach($errors as $value) $temp .= $value.'<br />';
                 $msg .= '<div>Error for scheduled Ticket '.$ligne['ticket_id'].': '.$temp.'</div>';
-				mail('therenegade01@hotmail.com', 'cron ticket', $msg, $headers); 
              }
 			echo $msg;
 		}
@@ -122,8 +124,12 @@ while($ligne = mysqli_fetch_array($reminder)){
 
 <p>Your friendly Customer Support System - Powered by COMPUMATIK.</p>
 </body></html>';
-				//if($staff->getEmail()) mail('oloufemi@compumatik.com', $subject.$staff->getEmail(), $body, $headers);
-				if($staff->getEmail()) mail($staff->getEmail(), $subject, $body, $headers);
+				if($staff->getEmail()) {
+					if(defined('MAIL_SANDBOX') && MAIL_SANDBOX)  // test server: capture instead of sending
+						@file_put_contents(MAIL_SANDBOX_LOG, sprintf("==== %s\nTO: %s\nSUBJECT: %s\n\n%s\n\n", date('c'), $staff->getEmail(), $subject, $body), FILE_APPEND|LOCK_EX);
+					else
+						mail($staff->getEmail(), $subject, $body, $headers);
+				}
 				
 			}
 		}

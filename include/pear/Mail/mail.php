@@ -255,18 +255,12 @@ class Mail_mail extends Mail {
             $result = mail($recipients, $subject, $body, $text_headers);
 			
 			//olfak
-			//@mail('liohn@compumatik.com', $subject, $body, $text_headers);
-			#@mail('david@compumatik.com', $subject, $body, $text_headers);
-			//@mail('oloufemi@gmail.com', 'LIOHN - '.$subject, $body, $text_headers);
 
         } else {
 
             $result = mail($recipients, $subject, $body, $text_headers, $this->_params);
 			
 			//olfak
-			//@mail('liohn@compumatik.com', $subject, $body, $text_headers, $this->_params);
-			#@mail('david@compumatik.com', $subject, $body, $text_headers, $this->_params);
-			//@mail('oloufemi@gmail.com', 'LIOHN - '.$subject, $body, $text_headers, $this->_params);
 
         }
 

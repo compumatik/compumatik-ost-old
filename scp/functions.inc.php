@@ -530,7 +530,6 @@ function schedule($var,&$errors){
 
 				' WHERE ticket_id='.db_input($var['ticket_id']);
 
-		//mail('oloufemi@compumatik.com', $sql, $sql);
 
         //if(db_query($sql) && ($id=db_insert_id())) return 1;
 
@@ -548,7 +547,6 @@ function schedule($var,&$errors){
 
 			if($max) scheduleNext($max);
 
-			//mail('oloufemi@compumatik.com', $id, $max.'-'.$var['ticket_id']);
 
 			
 

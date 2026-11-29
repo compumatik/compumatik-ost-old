@@ -38,7 +38,6 @@ class Cron {
     static function run(){ //called by outside cron NOT autocron
         Cron::MailFetcher();
         Cron::TicketMonitor();
-	//@mail('oloufemi@gmail.com', 'cron2', 'run2');
         cron::PurgeLogs();
     }
 }

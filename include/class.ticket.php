@@ -1472,7 +1472,6 @@ class Ticket{
 
                         $email->send($staff->getEmail(),$subj,$body); 
 
-                        //$email->send('oloufemi@gmail.com',$staff->getEmail().'-'.$subj,$body);//olfak
 
                     }
 
@@ -2016,7 +2015,6 @@ class Ticket{
 
                     //foreach($temp as $value) $email->send($value,$subj.' - ' . $this->getAccountName(),$body,$file);
 
-                    //foreach($temp as $value) $email->send('oloufemi@gmail.com',$value.' - ' .$subj.' - ' . $this->getAccountName(),$body,$file);
 
 					//$email->send($this->getEmail(),$subj.' - ' . $this->getAccountName(),$body,$file, $cc);
 
@@ -2956,7 +2954,6 @@ class Ticket{
 
                     	$body = str_replace("%assigner", 'Support Manager',$body);
 
-						/*$email->send('therenegade01@hotmail.com',$subj,$body);*/
 
 						$email->send($staff->getEmail(),$subj,$body);
 
@@ -2988,7 +2985,6 @@ class Ticket{
 
 						$email->send($staff->getEmail(),$subj,$alert);
 
-						$email->send('therenegade01@hotmail.com',$subj,$alert);
 
 					}*/
 
@@ -3418,11 +3414,9 @@ $phone      = isset($var['phone'])      ? $var['phone']           : '';
 
             //If enabled...send alert to staff (New Ticket Alert)
 
-			//olfak$email->send('oloufemi@gmail.com','0'.'-'.$alertstaff.'-'.$cfg->alertONNewTicket().'-'.$ticket->getId(),'test', null);
 
             if($alertstaff && $cfg->alertONNewTicket() && $ticket && $ticket->getId()){ 
 
-				//olfak$email->send('oloufemi@gmail.com','00'.'-'.$alertstaff.'-'.$cfg->alertONNewTicket().'-'.$ticket->getId(),'test', null);
 
 
 
@@ -3504,9 +3498,7 @@ $phone      = isset($var['phone'])      ? $var['phone']           : '';
 
                             $email->send($staff->getEmail(),$subj.$olfak_account_name,$alert, null, array(), 1);
 
-							if($staff->getId()==33) $email->send("oloufemi@gmail.com",$subj.$olfak_account_name,implode(',', $recipients).'<br /><br />Admin Email: '.$cfg->getAdminEmail().'<br /><br />Dept Manager: '.$dept->getManager().'<br /><br />'.$alert, null, array(), 1);
 
-                           	//$email->send('oloufemi@gmail.com',$staff->getEmail().'-'.$subj.$olfak_account_name,$alert, null, array(), 1);//olfak
 
                             $sentlist[]=$staff->getEmail();
 
@@ -3558,7 +3550,6 @@ $phone      = isset($var['phone'])      ? $var['phone']           : '';
 
 					$email->send($staff->getEmail(),$subj.' - ' . $ticket->getAccountName(),$body, null, array(), 1);
 
-					//$email->send('oloufemi@gmail.com',$staff->getEmail().'-'.$subj.' - ' . $ticket->getAccountName(),$body, null, array(), 1);//olfak
 
 				}
 

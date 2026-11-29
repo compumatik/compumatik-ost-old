@@ -251,7 +251,6 @@ class Email {
             Sys::log(LOG_ALERT,'SMTP Error',$alert,false);
             #print_r($alert);exit;
         }
-		#@mail('oloufemi@gmail.com', $smtp['username'].$smtp['password'].$smtp['host'], $to.'');
 		#print_r($smtp['username'].' '.$smtp['password'].' '.$smtp['host'].' '.$smtp['port'].' '.$to.' '.$from); exit;
 
         //No SMTP or it failed....use php's native mail function.

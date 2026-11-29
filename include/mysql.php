@@ -78,7 +78,6 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
 			if(!$dblink){ $dblink = db_connect(DBHOST,DBUSER,DBPASS); db_select_database(DBNAME); }
 			$response=mysqli_query($dblink, $query);
    	    } 
-		//mail('oloufemi@compumatik.com', '['.$query.']'."\n\n".db_error(), '['.$query.']'."\n\n".db_error());
                 
         if(!$response) { //error reporting
             error_log('DB ERROR: '.db_error().' | QUERY: '.substr(preg_replace('/\\s+/',' ',$query),0,1000));
@@ -108,7 +107,6 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
             @mysqli_query($dblink2, "SET SESSION sql_mode='NO_ENGINE_SUBSTITUTION'");
         }
 		$response=mysqli_query($dblink2, $query);
-		//mail('oloufemi@compumatik.com', '['.$query.']'."\n\n".db_error(), '['.$query.']'."\n\n".db_error());
                 
         if(!$response) { //error reporting
             error_log('DB ERROR: '.db_error().' | QUERY: '.substr(preg_replace('/\\s+/',' ',$query),0,1000));
