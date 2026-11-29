@@ -61,15 +61,6 @@ if(!class_exists('Dept')) if(!class_exists('Dept')) require_once(INCLUDE_DIR.'cl
 if(!class_exists('Email')) require_once(INCLUDE_DIR.'class.email.php');
 if(!class_exists('Mailfetch')) require_once(INCLUDE_DIR.'class.mailfetch.php');
 
-//Affichage des prints/echo éventuels (ex: debug SQL depuis calendar.php)
-if (ob_get_length()) {
-    $debug = ob_get_clean();
-    if (trim($debug)) {
-        echo '<div style="background:#222;color:#0f0;padding:10px;font-size:14px;"><b>DEBUG SQL AJAX :</b><br><pre style="color:#0f0;">'.htmlspecialchars($debug).'</pre></div>';
-    }
-    ob_start();
-}
-
 //Handle a POST.
 if($_POST && $_REQUEST['t'] && !$errors):
     //print_r($_POST);

@@ -62,6 +62,13 @@ if ($_SERVER['REMOTE_ADDR'] == "45.129.136.33" || $_SERVER['REMOTE_ADDR'] == "14
     //Start the session
     session_start();
 
+    #CSRF protection for every POST (forms get the token added automatically)
+    if(basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) !== 'api') {
+        require_once(dirname(__FILE__).'/include/class.csrf.php');
+        Csrf::enforce();
+        Csrf::start();
+    }
+
     #Set Dir constants
     if(!defined('ROOT_PATH')) define('ROOT_PATH','./'); //root path. Damn directories
     define('ROOT_DIR',str_replace('\\\\', '/', realpath(dirname(__FILE__))).'/'); #Get real path for root dir ---linux and windows
