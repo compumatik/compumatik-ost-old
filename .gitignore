@@ -7,3 +7,5 @@ attachments/
 *.log
 *.sql
 *.sql.gz
+# schema/data migrations for cutover ARE tracked
+!db/migrations/*.sql
