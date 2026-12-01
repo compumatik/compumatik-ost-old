@@ -404,7 +404,7 @@ if($_POST && !$errors):
 
 				"'.db_real_escape($_POST['timeout2']).'",
 
-				"'.db_real_escape($_POST['ticket_confidential']).'")';
+				"0")'; // confidential: option removed 2026-12-02 (old entries keep their flag)
 
 				if(db_query($log)) {
 
@@ -727,7 +727,7 @@ if($_POST && !$errors):
 
 				"'.db_real_escape($_POST['timeout2']).'",
 
-				"'.db_real_escape($_POST['ticket_confidential']).'")';
+				"0")'; // confidential: option removed 2026-12-02 (old entries keep their flag)
 
 				db_query($log);
 
