@@ -3188,9 +3188,16 @@ function timingb() {
 
                            <tr class="header"><td colspan=7>New Time Entry</td></tr>
 
+<?php if(!$__modern){ ?>
                            <tr><th style="display: block; width: 85px;">Outsourced Tech or Company Name</th><td colspan="6"><input type="hidden" name="staff_id" value="<?=$thisuser->getId()?>"><input type="text" name="outsource_name" value="">&nbsp;</td></tr>
 
                            <tr><th>Invoice Number</th><td colspan="6"><input type="text" name="outsource_invoice" value="">&nbsp;</td></tr>
+<?php } else { ?>
+                           <tr><th>&nbsp;</th><td colspan="6"><input type="hidden" name="staff_id" value="<?=$thisuser->getId()?>"><div class="ost-fields-row">
+                               <label><b>Outsourced Tech or Company Name</b><input type="text" name="outsource_name" value=""></label>
+                               <label><b>Invoice Number</b><input type="text" name="outsource_invoice" value=""></label>
+                           </div></td></tr>
+<?php } ?>
 
                            <tr><th>Time Log&nbsp;</th><td colspan="6">
 
@@ -3324,6 +3331,7 @@ function timingb() {
 
                            </table></td></tr>
 
+<?php if(!$__modern){ ?>
                            <tr><th width="100px">Assistance Mode&nbsp;</th><td colspan="6"><div style="float:left; width:550px;"><?
 
                              $reasons=db_query('SELECT * FROM '.LOG_REASON_TABLE.' WHERE type="assistance" ORDER BY reason_id ASC');
@@ -3370,6 +3378,29 @@ function timingb() {
 						   ?> 
 
                            </td></tr>
+<?php } else { ?>
+                           <tr><th>&nbsp;</th><td colspan="6"><div class="ost-required-row">
+                             <div><b>Assistance Mode:</b><select name="assistance" onchange="radiobSel(this.value)"><option value=""></option><?php
+                               $res=db_query('SELECT * FROM '.LOG_REASON_TABLE.' WHERE type="assistance" ORDER BY reason_id ASC');
+                               while($r = mysqli_fetch_array($res)) if($r['reason_name']) echo '<option value="'.$r['reason_id'].'"'.($r['reason_id']==($_POST['assistance'] ?? '')?' selected':'').'>'.Format::htmlchars($r['reason_name']).'</option>';
+                             ?></select></div>
+                             <div id="trip1b" style="display:<?=(($_POST['assistance'] ?? '')=='12' || ($_POST['assistance'] ?? '')=='16')?'block':'none'?>;"><b>Trip:</b><select name="trip"><?php
+                               $res=db_query('SELECT * FROM '.LOG_REASON_TABLE.' WHERE type="trip" ORDER BY reason_id ASC');
+                               while($r = mysqli_fetch_array($res)) if($r['reason_name']) echo '<option value="'.$r['reason_id'].'"'.(($r['reason_id']==($_POST['trip'] ?? '') || (!$_POST && $r['reason_id']==13))?' selected':'').'>'.Format::htmlchars($r['reason_name']).'</option>';
+                             ?></select></div>
+                             <div><b>Log Reason:</b><select name="reason"><option value=""></option><?php
+                               $res=db_query('SELECT * FROM '.LOG_REASON_TABLE.' WHERE type="reason" ORDER BY priority ASC');
+                               while($r = mysqli_fetch_array($res)) if($r['reason_name']) echo '<option value="'.$r['reason_id'].'"'.($r['reason_id']==($_POST['reason'] ?? '')?' selected':'').'>'.Format::htmlchars($r['reason_name']).'</option>';
+                             ?></select></div>
+                             <div><b>Ticket Status:</b><select name="working_status"><option value=""></option><?php
+                               $res=db_query('SELECT * FROM '.STATUS_TABLE.' ORDER BY description ASC');
+                               while($r = mysqli_fetch_array($res)) if($r['id']) echo '<option value="'.$r['id'].'"'.($r['id']==($_POST['working_status'] ?? '')?' selected':'').'>'.Format::htmlchars($r['description']).'</option>';
+                             ?></select></div>
+                           </div>
+                           <label id="maria2b" style="display:<?=in_array(($_POST['assistance'] ?? ''), array('11','12','16'))?'block':'none'?>; margin-top:6px;"><input type="checkbox" name="ticket_parts_status" id="l_ticket_parts_status" value="1" <?=$checked?> > No parts used or delivered onsite</label>
+                           <script>function radiobSel(v){ document.getElementById('trip1b').style.display=(v=='12'||v=='16')?'block':'none'; document.getElementById('maria2b').style.display=(v=='11'||v=='12'||v=='16')?'block':'none'; }</script>
+                           </td></tr>
+<?php } ?>
 
                            <tr><th>Work Performed&nbsp;</th><td colspan="6" align="right"><textarea id="description" name="description" rows="6" cols="70"><?=$_POST['description']?></textarea></td></tr>
 
