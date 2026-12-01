@@ -190,9 +190,9 @@ class Ticket{
 
             $this->closed   =$row['closed'];
 
-            $this->lastmsgdate  =$row['lastmessagedate'];
+            $this->lastmsgdate  =$row['lastmessagedate'] ?? null;
 
-            $this->lastrespdate  =$row['lastresponsedate'];
+            $this->lastrespdate  =$row['lastresponsedate'] ?? null;
 
             $this->lock_id  =$row['lock_id'];
 

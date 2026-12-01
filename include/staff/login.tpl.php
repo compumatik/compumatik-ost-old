@@ -22,7 +22,7 @@
 	<div class="demo-wrap" style="display:block"><h1 id="logo"><a href="index.php">osTicket Staff Control Panel</a></h1><?php if(defined('DEMO_LABEL')){ ?><style>.demo-wrap{position:relative;display:inline-block}.demo-badge{position:absolute;top:6px;right:-10px;background:#dc2626;color:#fff;font:700 13px/1 Arial,sans-serif;letter-spacing:2px;padding:5px 9px;border-radius:4px;transform:rotate(8deg);box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none;z-index:50}</style><span class="demo-badge"><?php echo DEMO_LABEL; ?></span><?php } ?></div>
 	<h3><?php echo Format::htmlchars($msg); ?></h3>
 	
-	<?php if($_SESSION['_staff']['auth']['mfa_pending']) { ?>
+	<?php if(!empty($_SESSION['_staff']['auth']['mfa_pending'])) { ?>
 	<div class="mfa-form">
 		<form action="login.php" method="post">
 			<input type="hidden" name="do" value="mfa">
@@ -48,7 +48,7 @@
 			<fieldset>
 				<input type="text" name="username" id="name" value="" placeholder="username" autocomplete="off" autofocus>
 				<input type="password" name="passwd" id="pass" placeholder="password" autocomplete="off">
-				<?php if($errors['err']) { ?>
+				<?php if(!empty($errors['err'])) { ?>
 					<font class="error">&nbsp;<?php echo $errors['err']; ?></font>
 				<?php } ?>
 			</fieldset>

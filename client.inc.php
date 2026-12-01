@@ -48,7 +48,7 @@ $errors=array();
 $msg='';
 $thisclient=null;
 //Make sure the user is valid..before doing anything else.
-if($_SESSION['_client']['userID'] && $_SESSION['_client']['key'])
+if(!empty($_SESSION['_client']['userID']) && !empty($_SESSION['_client']['key']))
     $thisclient = new ClientSession($_SESSION['_client']['userID'],$_SESSION['_client']['key']);
 
 //print_r($_SESSION);

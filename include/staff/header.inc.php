@@ -181,8 +181,8 @@ function ajax_account(onbehalfof){
 	if(document.getElementById('client_id')) var client = document.getElementById('client_id').options[document.getElementById('client_id').selectedIndex].value;
 	xhr.open("POST","account.ajax.php",true);
 	xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-	//alert("<?=$errors['onbehalfof']?>");
-	xhr.send("client="+client+"&default="+onbehalfof+"&errors=<?=$errors['onbehalfof']?>");
+	//alert("<?=$errors['onbehalfof'] ?? ''?>");
+	xhr.send("client="+client+"&default="+onbehalfof+"&errors=<?=urlencode($errors['onbehalfof'] ?? '')?>");
 }
 function ajax_working(ticketid, staff_id, start){
 	var xhr = getXhr();
@@ -280,7 +280,7 @@ if($sysnotice){?>
             <?
             if(($tabs=$nav->getTabs()) && is_array($tabs)){
              foreach($tabs as $tab) { ?>
-                <li><a <?=$tab['active']?'class="active"':''?> href="<?=$tab['href']?>" title="<?=$tab['title']?>"><?=$tab['desc']?></a></li>
+                <li><a <?=!empty($tab['active'])?'class="active"':''?> href="<?=$tab['href']?>" title="<?=$tab['title'] ?? ''?>"><?=$tab['desc']?></a></li>
             <?}
             }else{ //?? ?>
                 <li><a href="profile.php" title="My Preference">My Account</a></li>
@@ -290,7 +290,7 @@ if($sysnotice){?>
             <?php
             if(($subnav=$nav->getSubMenu()) && is_array($subnav)){
               foreach($subnav as $item) { ?>
-                <li><a class="<?=$item['iconclass']?>" href="<?=$item['href']?>" title="<?=$item['title']?>"><?=$item['desc']?></a></li>
+                <li><a class="<?=$item['iconclass']?>" href="<?=$item['href']?>" title="<?=$item['title'] ?? ''?>"><?=$item['desc']?></a></li>
               <?}
             }?>
         </ul>
