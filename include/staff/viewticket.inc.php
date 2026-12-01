@@ -63,8 +63,8 @@ if(!function_exists('ost_inline_log_opts')) {
         $close = isset($info['ticket_status']) ? ' checked' : '';
         $val   = $ticket->isOpen() ? 'Close' : 'Reopen';
         echo '<span class="ost-inline-opts">'
-            .'<span class="ost-opt"><b>Confidential?</b> <label><input type="checkbox" name="ticket_confidential" value="1"'.$conf.'> Yes</label></span>'
-            .'<span class="ost-opt"><b>Close Ticket?</b> <label><input type="checkbox" name="ticket_status" value="'.$val.'"'.$close.'> '.$val.' on Reply</label></span>'
+            .'<label class="ost-opt"><input type="checkbox" name="ticket_confidential" value="1"'.$conf.'> Confidential</label>'
+            .'<label class="ost-opt"><input type="checkbox" name="ticket_status" value="'.$val.'"'.$close.'> '.($val=='Close' ? 'Close ticket' : 'Reopen ticket').'</label>'
             .'</span>';
     }
 }
