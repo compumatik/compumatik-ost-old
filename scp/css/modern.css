@@ -132,6 +132,58 @@ body {
 .ost-modern .tabberlive .tabbertab { background: #FFFFFF; border: 1px solid var(--ost-line) !important; border-top: 0 !important; border-radius: 0 0 12px 12px; padding: 16px 18px !important; }
 .ost-modern .tabberlive .tabbertab h2 { display: none; }   /* the tab already shows the title */
 
+/* =================== ticket page =================== */
+/* header line ([Ticket #...] Copy / Edit / Printable) */
+.ost-modern td.msg { font-size: 14px; font-weight: 600; color: var(--ost-ink); padding: 6px 4px; }
+.ost-modern #myCopy { font-size: 18px; font-weight: 700; color: var(--ost-ink); background: transparent; width: 170px !important; }
+.ost-modern td.msg a { font-weight: 600; }
+/* subject / cc lines */
+.ost-modern td.msg[colspan="2"] { font-size: 17px; font-weight: 700; padding: 10px 4px 4px; }
+
+/* info boxes -> cards */
+.ost-modern table.ticketinfo { background: #FFFFFF; border: 1px solid var(--ost-line); border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; margin: 6px 0 12px; }
+.ost-modern table.ticketinfo th, .ost-modern table.ticketinfo td { background: #FFFFFF; padding: 8px 12px; border-bottom: 1px solid #F1F4F8; vertical-align: middle; }
+.ost-modern table.ticketinfo tr:last-child > th, .ost-modern table.ticketinfo tr:last-child > td { border-bottom: 0; }
+.ost-modern table.ticketinfo > tbody > tr > th:first-child { width: 130px; color: var(--ost-muted); font-weight: 500; font-size: 13px; white-space: nowrap; }
+.ost-modern table.ticketinfo table td, .ost-modern table.ticketinfo table th { border: 0; padding: 0; }
+.ost-modern table.ticketinfo div[style*="float:left"] { border-radius: 6px; padding: 2px 8px !important; margin-right: 8px; }
+
+/* client alert / special note (red bar) -> alert boxes */
+.ost-modern td.msg[style*="background-color:red"] { background: transparent !important; padding: 0 0 6px !important; }
+.ost-modern #olfak_blink2 { background: #E8F1F8 !important; color: #0B3B5C !important; border: 1px solid #B8D4EA; border-radius: 10px; padding: 10px 14px !important; margin-bottom: 8px; font-weight: 500; }
+.ost-modern #olfak_blink { background: var(--ost-red-soft) !important; color: #7A1A12 !important; border: 1px solid #F3B4AE; border-left: 0; border-radius: 10px; padding: 10px 14px !important; font-weight: 600; }
+
+/* action row */
+.ost-modern table.ticketoptions { background: #FFFFFF !important; border: 1px solid var(--ost-line) !important; border-radius: 12px; padding: 6px 8px; margin: 6px 0 12px; }
+.ost-modern table.ticketoptions td { padding: 4px 6px; }
+
+/* conversation: client messages, staff replies, internal notes */
+.ost-modern table.message, .ost-modern table.response, .ost-modern table.note {
+    background: #FFFFFF; border: 1px solid var(--ost-line) !important; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; margin: 12px 0 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.ost-modern table.message th, .ost-modern table.response th, .ost-modern table.note th {
+    line-height: 1.4; font-size: 13px; font-weight: 600; padding: 10px 14px !important; border-bottom: 1px solid var(--ost-line) !important; color: var(--ost-ink);
+}
+.ost-modern table.message th { background-color: #F8FAFC; }
+.ost-modern table.response th { background-color: var(--ost-blue-soft); }
+.ost-modern table.note th { background-color: #FEF6D8; color: #5C4400; }
+.ost-modern table.message td, .ost-modern table.response td, .ost-modern table.note td { background: #FFFFFF; padding: 12px 14px; border-bottom: 0 !important; line-height: 1.55; }
+.ost-modern table.note td { background: #FFFCF0; }
+.ost-modern table.response { margin-left: 28px !important; width: calc(100% - 28px) !important; border-color: #C9E0F2 !important; }
+.ost-modern table.note { border-color: #F2DF9C !important; }
+.ost-modern table.message tr.header td, .ost-modern table.response tr.header td, .ost-modern table.note tr.header td {
+    background: #F8FAFC; font-size: 12.5px; padding: 6px 14px; border-bottom: 1px solid #F1F4F8 !important; color: var(--ost-muted);
+}
+.ost-modern table.note tr.header td { background: #FFF8DC; color: #5C4400; font-weight: 600; }
+
+/* time entries (ticket page only; tform2 is also used by admin pages) */
+.ost-page-ticket table.tform2 { background: #FFFFFF; border: 1px solid var(--ost-line) !important; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; margin-bottom: 14px; }
+.ost-page-ticket table.tform2 td, .ost-page-ticket table.tform2 th { border: 0 !important; border-bottom: 1px solid #F1F4F8 !important; padding: 8px 10px; font-size: 13px; }
+.ost-page-ticket table.tform2 th { background: #F8FAFC; color: var(--ost-muted); font-weight: 600; }
+.ost-page-ticket table.tform2 tr.header td { background: #FFFFFF; color: var(--ost-ink); font-size: 14px; font-weight: 700; padding: 12px 10px; border-bottom: 1px solid var(--ost-line) !important; }
+.ost-page-ticket table.tform2 tr.subheader td { background: #F8FAFC; color: var(--ost-muted); }
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
