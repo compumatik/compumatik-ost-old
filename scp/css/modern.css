@@ -214,6 +214,26 @@ body {
 .ost-todayline-track .ost-tl-bar:hover { background: var(--ost-orange); }
 .ost-todayline-scale { font-size: 11px; color: var(--ost-muted); white-space: nowrap; }
 
+/* reply / time-log forms */
+.ost-modern .ost-required-row { color: var(--ost-ink) !important; height: auto !important; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; margin: 14px 0 6px !important; }
+.ost-modern .ost-required-row div { float: none !important; width: auto !important; padding-left: 0 !important; margin-left: 0 !important; }
+.ost-modern .ost-required-row > div:last-child { margin-left: auto !important; }
+.ost-modern .ost-required-row b { display: block; font-size: 12.5px; font-weight: 600; color: var(--ost-muted); margin-bottom: 4px; }
+.ost-modern .ost-required-row b::after { content: " *"; color: var(--ost-red); }
+.ost-modern .ost-required-row select { min-width: 200px; height: 38px; border-radius: 8px; }
+.ost-modern label.ost-pill { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px; margin: 3px 4px 3px 0; border: 1px solid #CBD5E1; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; user-select: none; }
+.ost-modern label.ost-pill:hover { border-color: var(--ost-blue); }
+.ost-modern label.ost-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ost-modern label.ost-pill:has(input:checked) { background: var(--ost-blue); border-color: var(--ost-blue); color: #FFFFFF; }
+.ost-modern label.ost-pill:has(input:focus-visible) { outline: 2px solid var(--ost-orange); outline-offset: 2px; }
+.ost-modern input[type=file] { font-size: 13px; }
+.ost-modern input[type=file]::file-selector-button { height: 34px; padding: 0 14px; margin-right: 10px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: var(--ost-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ost-modern input[type=file]::file-selector-button:hover { border-color: var(--ost-blue); }
+.ost-modern input[type=radio], .ost-modern input[type=checkbox] { accent-color: var(--ost-blue); }
+.ost-modern input[type=submit][value="Post Reply"], .ost-modern input[type=submit][value="Post Note"], .ost-modern input[type=submit][value="Submit"], .ost-modern input[type=submit][value="Save"], .ost-modern input[type=submit][value="Save Changes"], .ost-modern input[type=submit][value="Log Time"] {
+    background: var(--ost-blue) !important; border-color: var(--ost-blue) !important; color: #FFFFFF !important;
+}
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
