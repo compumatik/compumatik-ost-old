@@ -223,6 +223,7 @@ body {
 .ost-modern .ost-required-row select { min-width: 190px; height: 38px; border-radius: 8px; }
 .ost-modern .ost-required-row { flex-wrap: nowrap; overflow-x: auto; }
 .ost-modern .ost-required-row > div { flex: none; }
+.ost-modern .ost-required-row > div[style*="clear:both"] { display: none; }
 
 /* Time Log tab in green so it is not mistaken for Post Reply */
 .ost-modern ul.tabbernav li a[title="Time Log"] { color: #166534 !important; }

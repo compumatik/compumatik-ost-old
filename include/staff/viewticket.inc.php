@@ -2818,7 +2818,6 @@ function timingb() {
 
 							   
 
-						   	</div>
 						   	<div style="clear:both; float:none; height:10px"></div> 
 
                            
@@ -2841,6 +2840,7 @@ function timingb() {
 
 							   
 
+						   	</div>
 						   	<div style="clear:both; float:none; height:10px"></div> 
 
 								
