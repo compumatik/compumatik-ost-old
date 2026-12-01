@@ -20,7 +20,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <!-- Dark Mode CSS -->
 <link rel="stylesheet" href="css/dark-mode.css" media="screen">
 <?php if(defined('UI_MODERN') && UI_MODERN) { ?>
-<link rel="stylesheet" href="css/modern.css?v=20261201a" media="screen">
+<link rel="stylesheet" href="css/modern.css?v=20261201b" media="screen">
 <script>/* Modern look: inside the preview pane, hide the top bar */
 if (window.self !== window.top) document.documentElement.className += ' ost-in-frame';</script>
 <?php } ?>
@@ -262,7 +262,7 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
 <div id="container" class="ost-modern">
     <header id="ost-topbar">
         <div class="ost-topbar-row">
-            <a class="ost-brand" href="index.php" title="Compumatik support desk"><img src="images/compumatik-logo.jpg" alt="Compumatik" width="150" height="56"></a>
+            <a class="ost-brand" href="index.php" title="Compumatik support desk"><img src="images/compumatik-logo.png" srcset="images/compumatik-logo.png 1x, images/compumatik-logo@2x.png 2x, images/compumatik-logo@3x.png 3x" alt="Compumatik" width="180" height="67"></a>
             <?php if(defined('DEMO_LABEL')){ ?><span class="ost-demo"><?php echo DEMO_LABEL; ?></span><?php } ?>
             <nav class="ost-mainnav" aria-label="Main">
             <?php
