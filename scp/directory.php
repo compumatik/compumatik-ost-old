@@ -21,7 +21,7 @@ $nav->addSubMenu(array('desc'=>'Staff Members','href'=>'directory.php','iconclas
 $nav->addSubMenu(array('desc'=>'Premade Replies','href'=>'kb.php','iconclass'=>'premade'));
 $nav->addSubMenu(array('desc'=>'New Premade Reply','href'=>'kb.php?a=add','iconclass'=>'newPremade'));
 
-$WHERE=' WHERE isvisible=1 ';
+$WHERE=' WHERE staff.isactive=1 '; // active staff only (was: isvisible=1)
 $sql=' SELECT staff.staff_id,staff.dept_id, firstname,lastname,email,phone,phone_ext,mobile,dept_name,onvacation '.
      ' FROM '.STAFF_TABLE.' staff LEFT JOIN  '.DEPT_TABLE.' USING(dept_id)';
 if($_POST && $_POST['a']=='search') {
