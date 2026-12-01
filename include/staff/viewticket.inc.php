@@ -2798,6 +2798,7 @@ function timingb() {
                            </table></td></tr>
 
 						   <tr><th><nobr>&nbsp;</nobr></th><td colspan="6">
+							<div class="ost-required-row">
 
 							<div style="float:left; width:220px;"><b>Assistance Mode:</b>&nbsp;&nbsp;&nbsp;&nbsp;<select id="assistance" name="assistance" onChange="if (this.options[this.selectedIndex].value=='12' || this.options[this.selectedIndex].value=='16') {document.getElementById('trip3').style.display='inline'; document.getElementById('maria3').style.display='inline';} else if (this.options[this.selectedIndex].value=='11') {document.getElementById('trip3').style.display='none'; document.getElementById('maria3').style.display='inline';} else {document.getElementById('trip3').style.display='none'; document.getElementById('maria3').style.display='none';}" style=""><option value=""></option><?
 
@@ -2819,6 +2820,7 @@ function timingb() {
 
 							   
 
+						   	</div>
 						   	<div style="clear:both; float:none; height:10px"></div> 
 
                            
