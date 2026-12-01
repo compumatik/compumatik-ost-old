@@ -177,12 +177,33 @@ body {
 }
 .ost-modern table.note tr.header td { background: #FFF8DC; color: #5C4400; font-weight: 600; }
 
-/* time entries (ticket page only; tform2 is also used by admin pages) */
-.ost-page-ticket table.tform2 { background: #FFFFFF; border: 1px solid var(--ost-line) !important; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; margin-bottom: 14px; }
-.ost-page-ticket table.tform2 td, .ost-page-ticket table.tform2 th { border: 0 !important; border-bottom: 1px solid #F1F4F8 !important; padding: 8px 10px; font-size: 13px; }
-.ost-page-ticket table.tform2 th { background: #F8FAFC; color: var(--ost-muted); font-weight: 600; }
-.ost-page-ticket table.tform2 tr.header td { background: #FFFFFF; color: var(--ost-ink); font-size: 14px; font-weight: 700; padding: 12px 10px; border-bottom: 1px solid var(--ost-line) !important; }
-.ost-page-ticket table.tform2 tr.subheader td { background: #F8FAFC; color: var(--ost-muted); }
+/* form tables (tform: label | field) and compact tables (tform2) on every page */
+.ost-modern table.tform, .ost-modern table.tform2 { background: #FFFFFF; border: 1px solid var(--ost-line) !important; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; margin-bottom: 16px; }
+.ost-modern table.tform td, .ost-modern table.tform th, .ost-modern table.tform2 td, .ost-modern table.tform2 th { border: 0 !important; border-bottom: 1px solid #F1F4F8 !important; padding: 9px 12px; font-size: 13.5px; vertical-align: middle; }
+.ost-modern table.tform tr:last-child > td, .ost-modern table.tform tr:last-child > th, .ost-modern table.tform2 tr:last-child > td, .ost-modern table.tform2 tr:last-child > th { border-bottom: 0 !important; }
+.ost-modern table.tform th { background: #FFFFFF; color: var(--ost-muted); font-weight: 500; width: 220px; }
+.ost-modern table.tform td { background: #FFFFFF; width: auto; }
+.ost-modern table.tform2 th { background: #F8FAFC; color: var(--ost-muted); font-weight: 600; }
+.ost-modern table.tform tr.header td, .ost-modern table.tform2 tr.header td { background: #FFFFFF; color: var(--ost-ink); font-size: 15px; font-weight: 700; padding: 14px 12px 10px; border-bottom: 1px solid var(--ost-line) !important; }
+.ost-modern table.tform tr.subheader td, .ost-modern table.tform2 tr.subheader td { background: #F8FAFC; color: var(--ost-muted); font-size: 13px; }
+.ost-modern table.tform table td, .ost-modern table.tform table th, .ost-modern table.tform2 table td, .ost-modern table.tform2 table th { border: 0 !important; padding: 2px 4px; }
+
+/* page titles, sections, messages */
+.ost-modern h1, .ost-modern h2, .ost-modern h3, .ost-modern h4 { color: var(--ost-ink); letter-spacing: -.01em; }
+.ost-modern h2 { font-size: 20px; font-weight: 700; margin: 6px 0 12px; }
+.ost-modern h3 { font-size: 16px; font-weight: 700; margin: 4px 0 10px; }
+.ost-modern fieldset { background: #FFFFFF; border: 1px solid var(--ost-line); border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; }
+.ost-modern legend { font-weight: 700; color: var(--ost-ink); padding: 0 6px; }
+.ost-modern #infomessage, .ost-modern .infomessage { background: #E7F6EC !important; color: #14532D !important; border: 1px solid #B7E1C4 !important; border-radius: 10px; padding: 10px 14px; }
+.ost-modern #errormessage, .ost-modern .errormessage { background: var(--ost-red-soft) !important; color: #7A1A12 !important; border: 1px solid #F3B4AE !important; border-radius: 10px; padding: 10px 14px; }
+.ost-modern #warnmessage, .ost-modern .warnmessage { background: #FFF7E0 !important; color: #6B4A00 !important; border: 1px solid #F3DC9A !important; border-radius: 10px; padding: 10px 14px; }
+.ost-modern font.error, .ost-modern span.error { color: var(--ost-red); font-weight: 500; }
+.ost-modern hr { border: 0; border-top: 1px solid var(--ost-line); margin: 16px 0; }
+.ost-modern a.Icon { text-decoration: none; }
+
+/* page numbers (Pagenate) */
+.ost-modern td a[href*="&p="], .ost-modern td a[href*="?p="] { display: inline-block; min-width: 28px; padding: 3px 6px; margin: 0 1px; text-align: center; border: 1px solid var(--ost-line); border-radius: 6px; background: #FFFFFF; text-decoration: none; }
+.ost-modern td a[href*="&p="]:hover, .ost-modern td a[href*="?p="]:hover { border-color: var(--ost-blue); }
 
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
