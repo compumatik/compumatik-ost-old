@@ -62,7 +62,7 @@ if($staff)
 
 
 
-    $warn.='&nbsp;&nbsp;<span class="Icon assignedTicket">Ticket is assigned to '.$staff->getName().'</span>';
+    ; // "Ticket is assigned to ..." notice removed: Assigned Staff is already shown in the info box at the top.
 
 
 
