@@ -384,3 +384,9 @@ tr.ost-toggle { cursor: pointer; user-select: none; }
 tr.ost-toggle .ost-caret { display: inline-block; transition: transform .15s; margin-right: 4px; }
 tr.ost-toggle.open .ost-caret { transform: rotate(90deg); }
 .ost-count-pill { display: inline-block; min-width: 18px; padding: 0 7px; margin-left: 6px; border-radius: 999px; background: #E2E8F0; color: #334155; font-size: 12px; font-weight: 600; text-align: center; }
+
+/* Time Log / 3rd Party: "Time Worked:" laid out like Post Reply (label column + pills on one line) */
+.ost-modern #time2, .ost-modern #time2b { margin: 8px 0 4px 0; }
+.ost-modern .ost-tw { display: inline-block; width: 110px; font-weight: 700; }
+.ost-modern label.ost-endnow, .ost-modern label.ost-endmanual { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
+.ost-modern .ost-spacer { height: 6px; line-height: 0; font-size: 0; overflow: hidden; }
