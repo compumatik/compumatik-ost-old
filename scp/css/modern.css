@@ -306,3 +306,31 @@ body {
 }
 .ost-modern #errormessage, .ost-modern #infomessage, .ost-modern #warnmessage { border-radius: 8px; padding: 10px 12px; }
 #footer { width: auto !important; background: transparent; color: var(--ost-muted); border: 0; text-align: center; padding: 16px; font-size: 12px; }
+
+/* ===== condensed spacing (Modern) ===== */
+.ost-modern a.ost-reload:not(.ost-reload-right) { display: none; }
+.ost-modern a.ost-reload-right { margin-left: 6px; }
+.ost-topbar-row { min-height: 60px; padding: 2px 16px; }
+.ost-brand img { width: 150px !important; height: 56px !important; }
+.ost-mainnav a { min-height: 40px; }
+.ost-subnav { padding: 6px 16px 8px; gap: 6px; }
+.ost-chip { height: 30px; padding: 0 12px; }
+#container.ost-modern #content { padding: 10px 16px 16px; }
+.ost-modern td.msg { padding: 3px 4px; }
+.ost-modern table.ticketinfo { margin: 4px 0 8px; }
+.ost-modern table.ticketinfo th, .ost-modern table.ticketinfo td { padding: 5px 10px; }
+.ost-modern table.ticketoptions { margin: 4px 0 8px; padding: 2px 6px; }
+.ost-modern table.message, .ost-modern table.response, .ost-modern table.note { margin: 8px 0 !important; }
+.ost-modern table.message th, .ost-modern table.response th, .ost-modern table.note th { padding: 7px 12px !important; }
+.ost-modern table.message td, .ost-modern table.response td, .ost-modern table.note td { padding: 9px 12px; }
+.ost-modern table.message tr.header td, .ost-modern table.response tr.header td, .ost-modern table.note tr.header td { padding: 4px 12px; }
+.ost-modern ul.tabbernav li a { min-height: 38px; padding: 0 12px; }
+.ost-modern .tabberlive { margin-top: 10px; }
+.ost-modern .tabberlive .tabbertab { padding: 12px 14px !important; }
+.ost-modern table.dtable th { padding: 7px 8px; }
+.ost-modern table.dtable td { padding: 6px 8px; }
+.ost-modern table.tform td, .ost-modern table.tform th, .ost-modern table.tform2 td, .ost-modern table.tform2 th { padding: 6px 10px; }
+.ost-modern table.tform tr.header td, .ost-modern table.tform2 tr.header td { padding: 10px 10px 8px; }
+.ost-modern .ost-required-row { margin: 10px 0 4px !important; }
+.ost-modern label.ost-pill { height: 28px; padding: 0 10px; margin: 2px 3px 2px 0; }
+.ost-modern .ost-search { margin-bottom: 10px; }

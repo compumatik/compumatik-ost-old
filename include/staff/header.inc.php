@@ -22,7 +22,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <?php if(defined('UI_MODERN') && UI_MODERN) { ?>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/modern.css?v=20261201r" media="screen">
+<link rel="stylesheet" href="css/modern.css?v=20261201s" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->
@@ -262,7 +262,7 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
 <div id="container" class="ost-modern<?=(basename($_SERVER['SCRIPT_NAME'])=='tickets.php' && !empty($_REQUEST['id']))?' ost-page-ticket':''?>">
     <header id="ost-topbar">
         <div class="ost-topbar-row">
-            <a class="ost-brand" href="index.php" title="Compumatik support desk"><img src="images/compumatik-logo.png" srcset="images/compumatik-logo.png 1x, images/compumatik-logo@2x.png 2x, images/compumatik-logo@3x.png 3x" alt="Compumatik" width="180" height="67"></a>
+            <a class="ost-brand" href="index.php" title="Compumatik support desk"><img src="images/compumatik-logo.png" srcset="images/compumatik-logo.png 1x, images/compumatik-logo@2x.png 2x, images/compumatik-logo@3x.png 3x" alt="Compumatik" width="150" height="56"></a>
             <?php if(defined('DEMO_LABEL')){ ?><span class="ost-demo"><?php echo DEMO_LABEL; ?></span><?php } ?>
             <nav class="ost-mainnav" aria-label="Main">
             <?php

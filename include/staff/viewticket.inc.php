@@ -154,7 +154,7 @@ if($ticket->isOverdue())
 
             	<td><? if($thisuser->canEditTickets() || ($thisuser->isManager() && $dept->getId()==$thisuser->getDeptId())) { ?><a href="tickets.php?id=<?=$id?>&a=edit" title="Edit Ticket" class="Icon editTicket ost-chipbtn">Edit Ticket</a><? } ?></td>
 
-            	<td align="right"><a href="print.php?id=<?=$id?>" target="_blank" title="Print Ticket" class="Icon otherTicket ost-chipbtn">Printable Version</a></td>
+            	<td align="right"><a href="print.php?id=<?=$id?>" target="_blank" title="Print Ticket" class="Icon otherTicket ost-chipbtn">Printable Version</a><?php if (defined('UI_MODERN') && UI_MODERN) { ?><a href="tickets.php?id=<?=$id?>" title="Reload" class="ost-reload ost-reload-right"><span class="Icon refresh">&nbsp;</span></a><?php } ?></td>
 
             </tr></table>
 
