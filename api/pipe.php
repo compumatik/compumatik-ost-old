@@ -77,16 +77,16 @@ $deptId=1; // Default department ID for incoming emails
 $name=trim($from->personal,'"');
 if($from->comment && $from->comment[0])
     $name.=' ('.$from->comment[0].')';
-$subj=utf8_encode($parser->getSubject());
+$subj=ostUtf8Encode($parser->getSubject());
 if(!($body=Format::stripEmptyLines($parser->getBody())) && $subj)
     $body=$subj;
 
 $var['mid']=$parser->getMessageId();
 $var['email']=$from->mailbox.'@'.$from->host;
-$var['name']=$name?utf8_encode($name):$var['email'];
+$var['name']=$name?ostUtf8Encode($name):$var['email'];
 $var['emailId']=$emailId?$emailId:$cfg->getDefaultEmailId();
 $var['subject']=$subj?$subj:'[No Subject]';
-$var['message']=utf8_encode(Format::stripEmptyLines($body));
+$var['message']=ostUtf8Encode(Format::stripEmptyLines($body));
 $var['header']=$parser->getHeader();
 $var['pri']=$cfg->useEmailPriority()?$parser->getPriority():0;
 $var['deptId']=$deptId; // Assign the department ID to the ticket creation array

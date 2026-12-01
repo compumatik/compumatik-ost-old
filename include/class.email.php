@@ -165,7 +165,7 @@ class Email {
         $to=preg_replace("/(\r\n|\r|\n)/s",'', trim($to));
         $subject=stripslashes(preg_replace("/(\r\n|\r|\n)/s",'', trim($subject)));
 		
-		$subject = utf8_decode($subject);
+		$subject = mb_convert_encoding($subject, 'ISO-8859-1', 'UTF-8');
 		$subject = mb_encode_mimeheader($subject,"UTF-8");
 
         $body = stripslashes(preg_replace("/(\r\n|\r)/s", "\n", trim($message)));

@@ -72,6 +72,8 @@
  * @link       http://pear.php.net/package/Mail_mime
  */
 class Mail_mimePart {
+    function __construct(...$args) { $this->Mail_mimePart(...$args); } // PHP 8 constructor shim
+
 
    /**
     * The encoding type of this part
@@ -87,7 +89,7 @@ class Mail_mimePart {
     * @var array
     * @access private
     */
-    var $_subparts;
+    var $_subparts = array();
 
    /**
     * The output of this part after being built
@@ -132,7 +134,7 @@ class Mail_mimePart {
     function Mail_mimePart($body = '', $params = array())
     {
         if (!defined('MAIL_MIMEPART_CRLF')) {
-            define('MAIL_MIMEPART_CRLF', defined('MAIL_MIME_CRLF') ? MAIL_MIME_CRLF : "\r\n", TRUE);
+            define('MAIL_MIMEPART_CRLF', defined('MAIL_MIME_CRLF') ? MAIL_MIME_CRLF : "\r\n");
         }
 
         $contentType = array();
@@ -338,7 +340,7 @@ class Mail_mimePart {
         $escape = '=';
         $output = '';
 
-        while (list(, $line) = each($lines)) {
+        foreach ($lines as $line) { // PHP 8: each() removed
 
             $line    = preg_split('||', $line, -1, PREG_SPLIT_NO_EMPTY);
             $linlen     = count($line);

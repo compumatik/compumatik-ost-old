@@ -46,7 +46,7 @@ class Mail
      * @return object Mail a instance of the driver class or if fails a PEAR Error
      * @access public
      */
-    function &factory($driver, $params = array())
+    static function &factory($driver, $params = array())
     {
         $driver = strtolower($driver);
         include_once 'Mail/' . $driver . '.php';
@@ -225,7 +225,8 @@ class Mail
         // Parse recipients, leaving out all personal info. This is
         // for smtp recipients, etc. All relevant personal information
         // should already be in the headers.
-        $addresses = Mail_RFC822::parseAddressList($recipients, 'localhost', false);
+        $rfc = new Mail_RFC822(); // PHP 8: no static call
+        $addresses = $rfc->parseAddressList($recipients, 'localhost', false);
 
         // If parseAddressList() returned a PEAR_Error object, just return it.
         if (is_a($addresses, 'PEAR_Error')) {

@@ -26,6 +26,8 @@
  * @version $Revision: 1.1 $
  */
 class Mail_mock extends Mail {
+    function __construct(...$args) { $this->Mail_mock(...$args); } // PHP 8 constructor shim
+
 
     /**
      * Array of messages that have been sent with the mock.

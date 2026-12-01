@@ -16,6 +16,11 @@
 **********************************************************************/
 
 
+/* utf8_encode() is deprecated in PHP 8.2+; identical conversion (ISO-8859-1 -> UTF-8). */
+if(!function_exists('ostUtf8Encode')) {
+    function ostUtf8Encode($s) { return mb_convert_encoding((string)$s, 'UTF-8', 'ISO-8859-1'); }
+}
+
 class Format {
 
 

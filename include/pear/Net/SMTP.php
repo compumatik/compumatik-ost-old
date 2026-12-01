@@ -36,6 +36,8 @@ require_once 'Net/Socket.php';
  */
 class Net_SMTP
 {
+    function __construct(...$args) { $this->Net_SMTP(...$args); } // PHP 8 constructor shim
+
     /**
      * The server to connect to.
      * @var string

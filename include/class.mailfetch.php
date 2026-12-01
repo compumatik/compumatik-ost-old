@@ -139,7 +139,7 @@ foreach ($mail as $message) {
                 return iconv(mb_detect_encoding($text,$encodings),$enc,$text);
         }
 
-        return utf8_encode($text);
+        return ostUtf8Encode($text);
     }
     
     //Generic decoder - mirrors imap_utf8

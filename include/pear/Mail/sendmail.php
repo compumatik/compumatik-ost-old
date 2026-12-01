@@ -23,6 +23,8 @@
  * @version $Revision: 1.20 $
  */
 class Mail_sendmail extends Mail {
+    function __construct(...$args) { $this->Mail_sendmail(...$args); } // PHP 8 constructor shim
+
 
     /**
      * The location of the sendmail or sendmail wrapper binary on the

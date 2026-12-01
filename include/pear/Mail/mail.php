@@ -49,6 +49,8 @@
  */
 
 class Mail_mail extends Mail {
+    function __construct(...$args) { $this->Mail_mail(...$args); } // PHP 8 constructor shim
+
 
 
 

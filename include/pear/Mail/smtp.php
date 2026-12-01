@@ -45,6 +45,8 @@ define('PEAR_MAIL_SMTP_ERROR_DATA', 10006);
  * @version $Revision: 1.33 $
  */
 class Mail_smtp extends Mail {
+    function __construct(...$args) { $this->Mail_smtp(...$args); } // PHP 8 constructor shim
+
 
     /**
      * SMTP connection object.

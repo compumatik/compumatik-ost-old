@@ -57,6 +57,8 @@
  * @package Mail
  */
 class Mail_RFC822 {
+    function __construct(...$args) { $this->Mail_RFC822(...$args); } // PHP 8 constructor shim
+
 
     /**
      * The address being parsed by the RFC822 object.

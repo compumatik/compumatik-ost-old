@@ -86,6 +86,8 @@ $GLOBALS['_PEAR_error_handler_stack']    = array();
  */
 class PEAR
 {
+    function __construct(...$args) { $this->PEAR(...$args); } // PHP 8 constructor shim
+
     // {{{ properties
 
     /**
@@ -212,7 +214,7 @@ class PEAR
     * @return mixed   A reference to the variable. If not set it will be
     *                 auto initialised to NULL.
     */
-    function &getStaticProperty($class, $var)
+    static function &getStaticProperty($class, $var)
     {
         static $properties;
         if (!isset($properties[$class])) {
@@ -263,7 +265,7 @@ class PEAR
      * @access  public
      * @return  bool    true if parameter is an error
      */
-    function isError($data, $code = null)
+    static function isError($data, $code = null) // static: called as PEAR::isError() (PHP 8)
     {
         if (!is_a($data, 'PEAR_Error')) {
             return false;
@@ -508,7 +510,7 @@ class PEAR
      * @see PEAR::setErrorHandling
      * @since PHP 4.0.5
      */
-    function &raiseError($message = null,
+    static function &raiseError($message = null, // static: called as PEAR::raiseError() (PHP 8)
                          $code = null,
                          $mode = null,
                          $options = null,
@@ -785,7 +787,7 @@ function _PEAR_call_destructors()
             $_PEAR_destructor_object_list = array_reverse($_PEAR_destructor_object_list);
         }
 
-        while (list($k, $objref) = each($_PEAR_destructor_object_list)) {
+        foreach ($_PEAR_destructor_object_list as $k => $objref) { // PHP 8: each() removed
             $classname = get_class($objref);
             while ($classname) {
                 $destructor = "_$classname";
@@ -830,6 +832,8 @@ function _PEAR_call_destructors()
  */
 class PEAR_Error
 {
+    function __construct(...$args) { $this->PEAR_Error(...$args); } // PHP 8 constructor shim
+
     // {{{ properties
 
     var $error_message_prefix = '';

@@ -91,6 +91,8 @@ require_once 'PEAR.php';
  */
 class Mail_mimeDecode extends PEAR
 {
+    function __construct(...$args) { $this->Mail_mimeDecode(...$args); } // PHP 8 constructor shim
+
     /**
      * The raw email to decode
      *
@@ -258,8 +260,7 @@ class Mail_mimeDecode extends PEAR
             }
         }
 
-        reset($headers);
-        while (list($key, $value) = each($headers)) {
+        foreach (array_keys($headers) as $key) { // PHP 8: each() removed
             $headers[$key]['name'] = strtolower($headers[$key]['name']);
             switch ($headers[$key]['name']) {
 
@@ -272,7 +273,7 @@ class Mail_mimeDecode extends PEAR
                     }
 
                     if (isset($content_type['other'])) {
-                        while (list($p_name, $p_value) = each($content_type['other'])) {
+                        foreach ($content_type['other'] as $p_name => $p_value) {
                             $return->ctype_parameters[$p_name] = $p_value;
                         }
                     }
@@ -282,7 +283,7 @@ class Mail_mimeDecode extends PEAR
                     $content_disposition = $this->_parseHeaderValue($headers[$key]['value']);
                     $return->disposition   = $content_disposition['value'];
                     if (isset($content_disposition['other'])) {
-                        while (list($p_name, $p_value) = each($content_disposition['other'])) {
+                        foreach ($content_disposition['other'] as $p_name => $p_value) {
                             $return->d_parameters[$p_name] = $p_value;
                         }
                     }
@@ -617,7 +618,7 @@ class Mail_mimeDecode extends PEAR
         $input = preg_replace("/=\r?\n/", '', $input);
 
         // Replace encoded characters
-		$input = preg_replace('/=([a-f0-9]{2})/ie', "chr(hexdec('\\1'))", $input);
+		$input = preg_replace_callback('/=([a-f0-9]{2})/i', function($m) { return chr(hexdec($m[1])); }, $input); // PHP 8: /e removed
 
         return $input;
     }

@@ -27,6 +27,7 @@ class Mail_Parse {
     var $decode_bodies;
     
     var $struct;
+    var $header; // set in splitBodyHeader() (PHP 8.2: no dynamic properties)
     
     function __construct(...$args) { return $this->Mail_Parse(...$args); } // PHP 8 constructor shim
     function Mail_parse($mimeMessage,$includeBodies=true,$decodeHeaders=TRUE,$decodeBodies=TRUE){
@@ -45,7 +46,8 @@ class Mail_Parse {
                         'decode_headers'=> $this->decode_headers,
                         'decode_bodies' => $this->decode_bodies);
         $this->splitBodyHeader();    
-        $this->struct=Mail_mimeDecode::decode($params);
+        $decoder = new Mail_mimeDecode($params['input']); // PHP 8: no static call
+        $this->struct=$decoder->decode($params);
         
         return (PEAR::isError($this->struct) || !(count($this->struct->headers)>1))?FALSE:TRUE;
     }
@@ -178,6 +180,7 @@ class Mail_Parse {
     }
 
     static function parseAddressList($address){
-        return Mail_RFC822::parseAddressList($address, null, null,false);
+        $rfc = new Mail_RFC822(); // PHP 8: no static call
+        return $rfc->parseAddressList($address, null, null,false);
     }
 }
