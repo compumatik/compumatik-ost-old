@@ -390,3 +390,151 @@ tr.ost-toggle.open .ost-caret { transform: rotate(90deg); }
 .ost-modern .ost-tw { display: inline-block; width: 110px; font-weight: 700; }
 .ost-modern label.ost-endnow, .ost-modern label.ost-endmanual { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
 .ost-modern .ost-spacer { height: 6px; line-height: 0; font-size: 0; overflow: hidden; }
+
+/* =====================================================================
+   DARK MODE (Modern). On when <html data-theme="dark"> — same switch and
+   saved setting (localStorage 'osticket-theme') as the Classic dark mode.
+   Only colours change here; the light look above is untouched.
+   ===================================================================== */
+html[data-theme="dark"] {
+    color-scheme: dark;            /* native selects, scrollbars, date pickers */
+    --ost-blue: #0277C0;           /* buttons / chips with white text */
+    --ost-blue-dark: #7CC0F2;      /* links and blue text on dark cards */
+    --ost-blue-soft: #12304A;
+    --ost-orange: #F39339;
+    --ost-orange-soft: #33220F;
+    --ost-ink: #E5EAF1;
+    --ost-muted: #A3AFBF;
+    --ost-line: #2B3749;
+    --ost-bg: #0B1220;
+    --ost-card: #151E2D;
+    --ost-card2: #1B2637;
+    --ost-field: #0F1726;
+    --ost-edge: #3A475B;
+    --ost-red: #F87171;
+    --ost-red-soft: #3A1A1A;
+    /* Jodit editor */
+    --jd-color-white: #0F1726; --jd-color-panel: #1B2637; --jd-color-text: #E5EAF1; --jd-color-icon: #C9D3E0;
+    --jd-color-border: #3A475B; --jd-color-gray: #3A475B; --jd-color-dark: #C9D3E0; --jd-color-separator: #3A475B;
+    --jd-color-background-button-hover: #2B3749; --jd-color-button-background-hover: #2B3749; --jd-color-background-gray-hover: #2B3749;
+    --jd-color-background-light-gray: #1B2637; --jd-color-text-icons: rgba(229,234,241,.8); --jd-color-placeholder: #7D8A9C;
+    --jd-color-background-selection: #1E4A78;
+}
+html[data-theme="dark"] .ost-modern strong, html[data-theme="dark"] #ost-topbar strong { color: inherit; }   /* main.css: strong {color:#000} */
+
+/* top bar, menus, chips */
+html[data-theme="dark"] #ost-topbar { background: var(--ost-card); }
+html[data-theme="dark"] .ost-brand img { background: #FFFFFF; border-radius: 8px; padding: 2px 6px; box-sizing: border-box; }   /* logo is made for white */
+html[data-theme="dark"] .ost-subnav { border-top-color: var(--ost-line); }
+html[data-theme="dark"] .ost-btn { background: var(--ost-card2); }
+html[data-theme="dark"] .ost-btn-primary { background: var(--ost-blue); }
+html[data-theme="dark"] .ost-btn-primary:hover { background: #0369A9; }
+html[data-theme="dark"] .ost-usermenu-list { background: var(--ost-card2); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+html[data-theme="dark"] .ost-chip { background: var(--ost-card2); color: var(--ost-ink) !important; }
+html[data-theme="dark"] .ost-chip .n { background: #2B3749; color: var(--ost-ink); }
+html[data-theme="dark"] .ost-chip.on { background: var(--ost-blue); color: #FFFFFF !important; }
+html[data-theme="dark"] .ost-chip.on .n { background: rgba(255, 255, 255, .22); color: #FFFFFF; }
+
+/* tables, lists, cards */
+html[data-theme="dark"] .ost-modern #basic, html[data-theme="dark"] .ost-modern #advance,
+html[data-theme="dark"] .ost-modern fieldset, html[data-theme="dark"] .ost-card, html[data-theme="dark"] .ost-todayline { background: var(--ost-card); }
+html[data-theme="dark"] .ost-modern table.dtable { background: var(--ost-card); }
+html[data-theme="dark"] .ost-modern table.dtable th { background: var(--ost-card2) !important; }
+html[data-theme="dark"] .ost-modern table.dtable td { border-bottom-color: var(--ost-line); }
+html[data-theme="dark"] .ost-modern table.dtable tr.row1 td, html[data-theme="dark"] .ost-modern table.dtable tr.row2 td { background-color: var(--ost-card); }
+html[data-theme="dark"] .ost-modern table.dtable tr:hover td { background-color: #1F2B3E; }
+html[data-theme="dark"] .ost-modern td[style*="#FEE7E7" i] { background-color: #3A1E26 !important; }   /* highlighted rows in the queue */
+html[data-theme="dark"] .ost-modern td a[href*="&p="], html[data-theme="dark"] .ost-modern td a[href*="?p="] { background: var(--ost-card2); }
+html[data-theme="dark"] .ost-tl-row { border-bottom-color: var(--ost-line); }
+html[data-theme="dark"] .ost-todayline-track, html[data-theme="dark"] .ost-tl-track { background: repeating-linear-gradient(90deg, #1F2A3D 0 calc(10% - 1px), #2B3749 calc(10% - 1px) 10%); }
+html[data-theme="dark"] .ost-count-pill { background: #2B3749; color: var(--ost-ink); }
+
+/* buttons and form fields */
+html[data-theme="dark"] .ost-modern .button, html[data-theme="dark"] .ost-modern input[type=submit], html[data-theme="dark"] .ost-modern input[type=button],
+html[data-theme="dark"] .ost-modern input[type=reset], html[data-theme="dark"] .ost-modern button.button {
+    background: var(--ost-card2) !important; border-color: var(--ost-edge) !important; box-shadow: none;
+}
+html[data-theme="dark"] .ost-modern .button.ost-primary, html[data-theme="dark"] .ost-modern input[type=submit].ost-primary,
+html[data-theme="dark"] .ost-modern input[type=submit][value="Post Reply"], html[data-theme="dark"] .ost-modern input[type=submit][value="Post Note"],
+html[data-theme="dark"] .ost-modern input[type=submit][value="Submit"], html[data-theme="dark"] .ost-modern input[type=submit][value="Save"],
+html[data-theme="dark"] .ost-modern input[type=submit][value="Save Changes"], html[data-theme="dark"] .ost-modern input[type=submit][value="Log Time"] {
+    background: var(--ost-blue) !important; border-color: var(--ost-blue) !important; color: #FFFFFF !important;
+}
+html[data-theme="dark"] .ost-modern input[name=delete] { border-color: #7F2A2A !important; }
+html[data-theme="dark"] .ost-refresh, html[data-theme="dark"] .ost-modern a.ost-reload { background: var(--ost-card2); border-color: var(--ost-edge); }
+html[data-theme="dark"] .ost-modern .ost-chipbtn { background: var(--ost-card2) !important; border-color: var(--ost-edge) !important; }
+html[data-theme="dark"] .ost-modern .ost-chipbtn-orange { background: var(--ost-orange) !important; border-color: var(--ost-orange) !important; color: #3B1C00 !important; }
+html[data-theme="dark"] .ost-modern label.ost-pill { background: var(--ost-card2); border-color: var(--ost-edge); }
+html[data-theme="dark"] .ost-modern label.ost-pill:has(input:checked) { background: var(--ost-blue); border-color: var(--ost-blue); color: #FFFFFF; }
+html[data-theme="dark"] .ost-modern input[type=file]::file-selector-button { background: var(--ost-card2); border-color: var(--ost-edge); }
+html[data-theme="dark"] .ost-modern input[type=text], html[data-theme="dark"] .ost-modern input[type=password], html[data-theme="dark"] .ost-modern input[type=email],
+html[data-theme="dark"] .ost-modern select, html[data-theme="dark"] .ost-modern textarea {
+    background: var(--ost-field); border-color: var(--ost-edge); color: var(--ost-ink);
+}
+html[data-theme="dark"] .ost-modern #myCopy { background: transparent; border-color: transparent; }
+
+/* ticket page: tabs, info cards, alerts */
+html[data-theme="dark"] .ost-modern ul.tabbernav { background: var(--ost-card); }
+html[data-theme="dark"] .ost-modern ul.tabbernav li a:hover { background: var(--ost-card2) !important; }
+html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a, html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a:hover { background: transparent !important; }
+html[data-theme="dark"] .ost-modern .tabberlive .tabbertab { background: var(--ost-card); }
+html[data-theme="dark"] .ost-modern table.ticketinfo, html[data-theme="dark"] .ost-modern table.ticketinfo th, html[data-theme="dark"] .ost-modern table.ticketinfo td { background: var(--ost-card); border-bottom-color: var(--ost-line); }
+html[data-theme="dark"] .ost-modern table.ticketinfo table td, html[data-theme="dark"] .ost-modern table.ticketinfo table th { background: transparent; }
+html[data-theme="dark"] .ost-modern table.ticketoptions { background: var(--ost-card) !important; }
+html[data-theme="dark"] .ost-modern #olfak_blink2 { background: #12304A !important; color: #CFE6F7 !important; border-color: #24527A; }
+html[data-theme="dark"] .ost-modern #olfak_blink { color: #FECACA !important; border-color: #7F2A2A; }
+
+/* conversation */
+html[data-theme="dark"] .ost-modern table.message, html[data-theme="dark"] .ost-modern table.response, html[data-theme="dark"] .ost-modern table.note { background: var(--ost-card); box-shadow: none; }
+html[data-theme="dark"] .ost-modern table.message th { background-color: var(--ost-card2); }
+html[data-theme="dark"] .ost-modern table.note th { background-color: #352C12; color: #F5D98A; }
+html[data-theme="dark"] .ost-modern table.message td, html[data-theme="dark"] .ost-modern table.response td { background: var(--ost-card); }
+html[data-theme="dark"] .ost-modern table.note td { background: #1F1B10; }
+html[data-theme="dark"] .ost-modern table.response { border-color: #24527A !important; border-left-color: var(--ost-blue) !important; }
+html[data-theme="dark"] .ost-modern table.note { border-color: #5A4A1A !important; border-left-color: #E0B100 !important; }
+html[data-theme="dark"] .ost-modern table.message tr.header td, html[data-theme="dark"] .ost-modern table.response tr.header td { background: var(--ost-card2); border-bottom-color: var(--ost-line) !important; }
+html[data-theme="dark"] .ost-modern table.note tr.header td { background: #352C12; color: #F5D98A; }
+/* e-mail bodies carry their own colours (dark blue signatures, white tables): make them readable on dark */
+html[data-theme="dark"] .ost-modern table.message td [style*="color"], html[data-theme="dark"] .ost-modern table.response td [style*="color"],
+html[data-theme="dark"] .ost-modern table.note td [style*="color"], html[data-theme="dark"] .ost-modern table.message td font[color],
+html[data-theme="dark"] .ost-modern table.response td font[color], html[data-theme="dark"] .ost-modern table.note td font[color] { color: inherit !important; }
+html[data-theme="dark"] .ost-modern table.message td [style*="background"], html[data-theme="dark"] .ost-modern table.response td [style*="background"],
+html[data-theme="dark"] .ost-modern table.note td [style*="background"], html[data-theme="dark"] .ost-modern table.message td [bgcolor],
+html[data-theme="dark"] .ost-modern table.response td [bgcolor], html[data-theme="dark"] .ost-modern table.note td [bgcolor] { background-color: transparent !important; }
+
+/* forms (tform / tform2) and messages */
+html[data-theme="dark"] .ost-modern table.tform, html[data-theme="dark"] .ost-modern table.tform2,
+html[data-theme="dark"] .ost-modern table.tform th, html[data-theme="dark"] .ost-modern table.tform td,
+html[data-theme="dark"] .ost-modern table.tform tr.header td, html[data-theme="dark"] .ost-modern table.tform2 tr.header td { background: var(--ost-card); }
+html[data-theme="dark"] .ost-modern table.tform2 td { background: transparent; }
+html[data-theme="dark"] .ost-modern table.tform td, html[data-theme="dark"] .ost-modern table.tform th,
+html[data-theme="dark"] .ost-modern table.tform2 td, html[data-theme="dark"] .ost-modern table.tform2 th { border-bottom-color: var(--ost-line) !important; }
+html[data-theme="dark"] .ost-modern table.tform2 th, html[data-theme="dark"] .ost-modern table.tform tr.subheader td, html[data-theme="dark"] .ost-modern table.tform2 tr.subheader td { background: var(--ost-card2); }
+html[data-theme="dark"] .ost-modern #infomessage, html[data-theme="dark"] .ost-modern .infomessage { background: #12301F !important; color: #BBF7D0 !important; border-color: #1F5134 !important; }
+html[data-theme="dark"] .ost-modern #errormessage, html[data-theme="dark"] .ost-modern .errormessage { color: #FECACA !important; border-color: #7F2A2A !important; }
+html[data-theme="dark"] .ost-modern #warnmessage, html[data-theme="dark"] .ost-modern .warnmessage { background: #33290F !important; color: #FDE68A !important; border-color: #6B5514 !important; }
+html[data-theme="dark"] .ost-modern table.ost-notes { border-color: #6B3F17 !important; }
+html[data-theme="dark"] .ost-modern table.ost-notes td:last-child { color: #FDBA74 !important; }
+html[data-theme="dark"] .ost-modern .ost-warning { color: #FED7AA !important; }
+
+/* one colour per ticket tab, dark versions */
+html[data-theme="dark"] .ost-modern ul.tabbernav li a[title="Time Log"], html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a[title="Time Log"] { color: #4ADE80 !important; }
+html[data-theme="dark"] .ost-modern .tabberlive #log.tabbertab { background: #0F2418; border-color: #1F5134 !important; }
+html[data-theme="dark"] .ost-modern #log table.tform2 tr.header td { color: #4ADE80; }
+html[data-theme="dark"] .ost-modern ul.tabbernav li a[title="3rd Party"], html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a[title="3rd Party"] { color: #C4A1F7 !important; }
+html[data-theme="dark"] .ost-modern .tabberlive [id="3rdparty"].tabbertab { background: #1F1730; border-color: #4B2F6B !important; }
+html[data-theme="dark"] .ost-modern ul.tabbernav li a[title="Post Special Note"], html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a[title="Post Special Note"] { color: #FCA5A5 !important; }
+html[data-theme="dark"] .ost-modern .tabberlive #specialnote.tabbertab { background: #2A1515; border-color: #6B2A2A !important; }
+html[data-theme="dark"] .ost-modern ul.tabbernav li a[title="Post Internal Note"], html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a[title="Post Internal Note"] { color: #FACC15 !important; }
+html[data-theme="dark"] .ost-modern .tabberlive #notes.tabbertab { background: #262010; border-color: #5A4A1A !important; }
+html[data-theme="dark"] .ost-modern ul.tabbernav li a[title="Dept. Transfer"], html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a[title="Dept. Transfer"] { color: #93C5FD !important; }
+html[data-theme="dark"] .ost-modern .tabberlive #transfer.tabbertab { background: #131E36; border-color: #2B4170 !important; }
+html[data-theme="dark"] .ost-modern ul.tabbernav li a[title*="Assign"], html[data-theme="dark"] .ost-modern ul.tabbernav li.tabberactive a[title*="Assign"] { color: #CBD5E1 !important; }
+html[data-theme="dark"] .ost-modern .tabberlive #assign.tabbertab { background: #182030; border-color: var(--ost-edge) !important; }
+
+/* text editor */
+html[data-theme="dark"] .jodit-wysiwyg { background: var(--ost-field) !important; color: var(--ost-ink) !important; }
+
+/* the Dark mode / Light mode button in the top bar */
+.ost-switch.dark-mode-toggle { display: inline-flex; align-items: center; gap: 6px; background: transparent; font: inherit; font-size: 13px; cursor: pointer; line-height: 1; }
+.ost-switch.dark-mode-toggle svg { width: 15px; height: 15px; flex: none; stroke-width: 2; }
