@@ -29,7 +29,13 @@ body {
 .ost-modern a:hover { color: var(--ost-blue); }
 
 /* old fixed-width container -> full width */
-#container.ost-modern { width: auto; max-width: none; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+#container.ost-modern { width: auto !important; max-width: none !important; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+/* main.css caps every table/div at 1050px and the page at 1080px: use the full window instead */
+#container.ost-modern table, #container.ost-modern div { max-width: none !important; }
+#container.ost-modern .tform3 td div { max-width: 470px !important; }
+#container.ost-modern .invoice table, #container.ost-modern .invoice div { max-width: 500px !important; }
+#container.ost-modern td .more { max-width: 490px !important; }
+#system_notice { width: auto !important; margin: 0 !important; border-radius: 0; }
 #container.ost-modern #content { padding: 16px 20px 24px; background: transparent; width: auto; }
 
 /* ---------- top bar ---------- */
@@ -96,4 +102,4 @@ body {
     border: 1px solid #CBD5E1; border-radius: 6px; padding: 5px 8px; font: inherit; background: #FFFFFF;
 }
 .ost-modern #errormessage, .ost-modern #infomessage, .ost-modern #warnmessage { border-radius: 8px; padding: 10px 12px; }
-#footer { background: transparent; color: var(--ost-muted); border: 0; text-align: center; padding: 16px; font-size: 12px; }
+#footer { width: auto !important; background: transparent; color: var(--ost-muted); border: 0; text-align: center; padding: 16px; font-size: 12px; }

@@ -20,7 +20,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <!-- Dark Mode CSS -->
 <link rel="stylesheet" href="css/dark-mode.css" media="screen">
 <?php if(defined('UI_MODERN') && UI_MODERN) { ?>
-<link rel="stylesheet" href="css/modern.css?v=20261201c" media="screen">
+<link rel="stylesheet" href="css/modern.css?v=20261201d" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->
