@@ -114,6 +114,14 @@ body {
 .ost-refresh { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: var(--ost-ink) !important; font-weight: 600; font-size: 13px; text-decoration: none !important; box-shadow: 0 1px 2px rgba(15, 23, 42, .06); }
 .ost-refresh:hover { border-color: var(--ost-blue); color: var(--ost-blue-dark) !important; }
 
+/* ticket table columns: small columns shrink to their content, Subject takes the rest */
+.ost-modern table.dtable th.c-fit, .ost-modern table.dtable th.c-from { width: 1% !important; white-space: nowrap; }
+.ost-modern table.dtable td { white-space: nowrap; }
+.ost-modern table.dtable th.c-subj { width: auto !important; }
+.ost-modern table.dtable td.c-subj { white-space: normal; min-width: 260px; }
+.ost-modern table.dtable td.c-subj a { font-weight: 500; }
+.ost-modern table.dtable th:first-child, .ost-modern table.dtable td:first-child { width: 1%; }
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }

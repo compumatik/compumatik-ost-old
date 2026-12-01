@@ -953,35 +953,35 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
             <?}?>
 
-	        <th width="70" >
+	        <th width="70" class="c-fit">
 
                 <a href="tickets.php?a=<?=$_REQUEST['a']?>&sort=ID&order=<?=$negorder?><?=$qstr?>" title="Sort By Ticket ID <?=$negorder?>">Ticket</a></th>
 
-	        <th width="70">
+	        <th width="70" class="c-fit">
 
                 <a href="tickets.php?a=<?=$_REQUEST['a']?>&sort=date&order=<?=$negorder?><?=$qstr?>" title="Sort By Date <?=$negorder?>">Date</a></th>
 
-	        <th width="400">Subject</th>
+	        <th width="400" class="c-subj">Subject</th>
 
-	        <th width="80">
+	        <th width="80" class="c-fit">
 
                 <a href="tickets.php?a=<?=$_REQUEST['a']?>&sort=dept&order=<?=$negorder?><?=$qstr?>" title="Sort By Category <?=$negorder?>">Department</a></th>
 
-	        <th width="70">
+	        <th width="70" class="c-fit">
 
                 <a href="tickets.php?a=<?=$_REQUEST['a']?>&sort=pri&order=<?=$negorder?><?=$qstr?>" title="Sort By Priority <?=$negorder?>">Priority</a></th>
 
-            <th width="180" ><a href="tickets.php?a=<?=$_REQUEST['a']?>&sort=from&order=<?=$negorder?><?=$qstr?>" title="Sort By Priority <?=$negorder?>">From</a></th>
+            <th width="180" class="c-from"><a href="tickets.php?a=<?=$_REQUEST['a']?>&sort=from&order=<?=$negorder?><?=$qstr?>" title="Sort By Priority <?=$negorder?>">From</a></th>
             
-            <th width="70" ><nobr>Total Time</nobr></th>
+            <th width="70" class="c-fit"><nobr>Total Time</nobr></th>
 
             <?php // Status column only when the list can mix open and closed tickets (e.g. search)
             $showStatusCol = !preg_match('/ticket\.status\s*=/i', $qwhere);
-            if ($showStatusCol) { ?><th width="60" >Status</th><?php } ?>
+            if ($showStatusCol) { ?><th width="60" class="c-fit">Status</th><?php } ?>
             
-            <th width="130" >Ass. Staff</th>
+            <th width="130" class="c-fit">Ass. Staff</th>
             
-            <th width="130" align="center" ><nobr>Work Status</nobr></th>
+            <th width="130" align="center" class="c-fit"><nobr>Work Status</nobr></th>
 
         </tr>
 
@@ -1018,7 +1018,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
                 $tid=$row['ticketID'];
 
-                $subject = Format::truncate($row['subject'],40);
+                $subject = Format::truncate($row['subject'], (defined('UI_MODERN') && UI_MODERN) ? 140 : 40); // Modern: the column is wide
 
                 if(!strcasecmp($row['status'],'open') && !$row['isanswered'] && !$row['lock_id']) {
 
@@ -1050,7 +1050,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
                 <td align="center" nowrap><?=Format::db_date($row['created'])?></td>
 
-                <td><a <? if($flag) { ?> class="Icon <?=$flag?>Ticket" title="<?=ucfirst($flag)?> Ticket" <? }?> 
+                <td class="c-subj" title="<?=Format::htmlchars($row['subject'])?>"><a <? if($flag) { ?> class="Icon <?=$flag?>Ticket" title="<?=ucfirst($flag)?> Ticket" <? }?> 
 
                     href="tickets.php?id=<?=$row['ticket_id']?>"><?=$subject?></a>
 
