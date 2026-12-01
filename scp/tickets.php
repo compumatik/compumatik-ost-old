@@ -1,5 +1,8 @@
 <?php
 
+// Time Worked buttons: seconds (same as Post Reply). Old forms sent hours (<10) or minutes (<60) - still accepted.
+if(!function_exists('ost_timelog_seconds')) { function ost_timelog_seconds($v) { $v=(int)$v; if($v<=0) return 0; if($v<10) return $v*3600; if($v<60) return $v*60; return min($v, 24*3600+1); } }
+
 /*************************************************************************
 
     tickets.php
@@ -222,7 +225,7 @@ if($_POST && !$errors):
 
 			if($_POST['timechoice']==1) $timelogged = ($_POST['hour']*3600) + ($_POST['min']*60);
 
-			elseif($_POST['timechoice']==2) $timelogged = $_POST['timelog']<10 ? ($_POST['timelog']*3600) : ($_POST['timelog']*60);
+			elseif($_POST['timechoice']==2) $timelogged = ost_timelog_seconds($_POST['timelog']);
 
 			if($timelogged>24*3600) $errors['err'].='Work Performed is more than 24h!<br/>';
 
@@ -274,7 +277,7 @@ if($_POST && !$errors):
 
 					$timeout = $_POST['timeout2'];
 
-					$timelogged = $_POST['timelog']<10 ? ($_POST['timelog']*3600) : ($_POST['timelog']*60);
+					$timelogged = ost_timelog_seconds($_POST['timelog']);
 
 				}
 
