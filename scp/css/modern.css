@@ -259,6 +259,14 @@ body {
 .ost-modern a.ost-reload:hover { border-color: var(--ost-blue); }
 .ost-modern a.ost-reload .Icon.refresh { padding: 0 !important; width: 16px; height: 16px; background-position: center !important; display: inline-block; }
 
+/* condensed top of the ticket page: subject + number on one title line */
+.ost-page-ticket #content { padding-top: 8px !important; }
+.ost-modern td.ost-toprow { padding: 0 !important; }
+.ost-modern td.ost-toprow .ost-todayline { margin: 0 0 6px; }
+.ost-modern .ost-subject { font-size: 18px; font-weight: 700; color: var(--ost-ink); margin-right: 10px; vertical-align: middle; }
+.ost-modern td.msg[width="40%"] { white-space: nowrap; }
+.ost-modern #myCopy { font-size: 14px !important; font-weight: 600 !important; color: var(--ost-muted) !important; width: 130px !important; vertical-align: middle; }
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }

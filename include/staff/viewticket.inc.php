@@ -96,7 +96,7 @@ if($ticket->isOverdue())
 
 
 
-    <tr><td colspan="2" width="100%" valign="top" style="padding-bottom:10px;">
+    <tr><td colspan="2" width="100%" valign="top" class="ost-toprow" style="padding-bottom:10px;">
 
     
 
@@ -118,7 +118,7 @@ if($ticket->isOverdue())
 
     <tr>
 
-        <td class="msg" width=40%><input id="myCopy" value="[Ticket #<?=$ticket->getExtId()?>]" style="border:0; width:100px;" readonly />&nbsp;<a href="tickets.php?id=<?=$id?>" title="Reload" class="ost-reload"><span class="Icon refresh">&nbsp;</span></a>
+        <td class="msg" width=40%><?php if (defined('UI_MODERN') && UI_MODERN) { ?><span class="ost-subject"><?=Format::htmlchars($ticket->getSubject())?></span><?php } ?><input id="myCopy" value="[Ticket #<?=$ticket->getExtId()?>]" style="border:0; width:100px;" readonly />&nbsp;<a href="tickets.php?id=<?=$id?>" title="Reload" class="ost-reload"><span class="Icon refresh">&nbsp;</span></a>
 
         <script>
 
@@ -480,7 +480,7 @@ if($ticket->isOverdue())
 
     </tr>
 
-	<tr><td colspan=2 class="msg">Subject: <?=Format::htmlchars($ticket->getSubject())?></td></tr>
+	<?php if (!(defined('UI_MODERN') && UI_MODERN)) { /* Modern shows the subject in the title line */ ?><tr><td colspan=2 class="msg">Subject: <?=Format::htmlchars($ticket->getSubject())?></td></tr><?php } ?>
 
     <?php if($ticket->getCc()){ ?><tr><td colspan=2 class="msg">Cc: <?=Format::htmlchars($ticket->getCc())?></td></tr><?php } ?>
 
