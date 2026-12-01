@@ -2534,7 +2534,7 @@ function timingb() {
 
 
 
-                        <div><table width="100%" border="0" cellspacing=0 cellpadding=5 class="tform2"><tr class="header"><td colspan=7>Time Entries</td></tr><tr><th width="60px">Date</th><th width="110px">Technician</th><th colspan="3" width="550px">Work Performed</th><th width="110px" style="text-align:center;">Start Time</th><th width="60px" style="text-align:right;">Duration</th></tr>
+                        <div><table width="100%" border="0" cellspacing=0 cellpadding=5 class="tform2"><tr class="header ost-toggle" onclick="var b=document.getElementById('te-log'); var o=(b.style.display=='none'); b.style.display=o?'':'none'; this.className=o?'header ost-toggle open':'header ost-toggle';" title="Show / hide the time entries"><td colspan=7><span class="ost-caret">&#9656;</span> Time Entries <span id="te-log-count" class="ost-count-pill"></span></td></tr><tbody id="te-log" style="display:none"><tr><th width="60px">Date</th><th width="110px">Technician</th><th colspan="3" width="550px">Work Performed</th><th width="110px" style="text-align:center;">Start Time</th><th width="60px" style="text-align:right;">Duration</th></tr>
 
                            <?
 
@@ -2636,7 +2636,7 @@ function timingb() {
 
                            ?>
 
-                           <tr><td colspan=7 style="border:0;">&nbsp;</td></tr>
+                           </tbody><tbody><tr><td colspan=7 style="border:0;">&nbsp;</td></tr><script>(function(){var b=document.getElementById('te-log'),c=document.getElementById('te-log-count'); if(b&&c){var n=b.rows.length-1; c.textContent=n>0?n:'0';}})();</script>
 
                            <script type="text/javascript" src="../js/datetimepicker_css.js"></script>
 

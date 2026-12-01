@@ -378,3 +378,9 @@ body {
 .ost-modern .ost-fields-row label { display: flex; flex-direction: column; gap: 4px; }
 .ost-modern .ost-fields-row b { font-size: 12.5px; font-weight: 600; color: var(--ost-muted); }
 .ost-modern .ost-fields-row input[type=text] { width: 260px; height: 36px; border-radius: 8px; }
+
+/* collapsible Time Entries (closed by default) */
+tr.ost-toggle { cursor: pointer; user-select: none; }
+tr.ost-toggle .ost-caret { display: inline-block; transition: transform .15s; margin-right: 4px; }
+tr.ost-toggle.open .ost-caret { transform: rotate(90deg); }
+.ost-count-pill { display: inline-block; min-width: 18px; padding: 0 7px; margin-left: 6px; border-radius: 999px; background: #E2E8F0; color: #334155; font-size: 12px; font-weight: 600; text-align: center; }
