@@ -244,6 +244,16 @@ body {
     background: var(--ost-blue) !important; border-color: var(--ost-blue) !important; color: #FFFFFF !important;
 }
 
+/* ticket header small buttons: ON IT, NEW NOTES, SEND EMAIL */
+.ost-modern a.ost-onit { text-decoration: none !important; }
+.ost-modern a.ost-onit #working { border-radius: 999px !important; padding: 4px 14px !important; margin-left: 10px !important; font-size: 12.5px !important; letter-spacing: .02em; box-shadow: 0 1px 2px rgba(15, 23, 42, .15); cursor: pointer; }
+.ost-modern a.ost-onit:hover #working { filter: brightness(1.12); }
+.ost-modern .ost-chipbtn { display: inline-flex !important; align-items: center; height: 30px; padding: 0 12px !important; border: 1px solid #CBD5E1 !important; border-radius: 999px; background: #FFFFFF !important; font-size: 12.5px !important; font-weight: 600 !important; text-decoration: none !important; color: var(--ost-blue-dark) !important; }
+.ost-modern .ost-chipbtn a { color: var(--ost-blue-dark) !important; text-decoration: none !important; }
+.ost-modern .ost-chipbtn:hover { border-color: var(--ost-blue) !important; }
+.ost-modern .ost-chipbtn-orange { background: var(--ost-orange) !important; border-color: var(--ost-orange) !important; color: #3B1C00 !important; }
+.ost-modern .ost-chipbtn-orange:hover { filter: brightness(1.05); }
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }

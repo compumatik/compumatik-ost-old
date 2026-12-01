@@ -192,7 +192,7 @@ if($ticket->isOverdue())
 
                     	<?php $working = getWorking($id); ?>
 
-                    	<a href="#" onclick="ajax_working('<?=$id?>', '<?=$thisuser->getId()?>', '0');"><div id="working" style="background:#999; color:<?=$working?'#C00':'#FFF'?>; font-size:14px; font-weight:bold; float:left; padding:0 5px; margin-left:20px;"></div></a>
+                    	<a href="#" class="ost-onit" title="Tell the team you are working on this ticket" onclick="if(this.getAttribute('data-busy'))return false; var a=this; a.setAttribute('data-busy','1'); setTimeout(function(){a.removeAttribute('data-busy');},1500); ajax_working('<?=$id?>', '<?=$thisuser->getId()?>', '0'); return false;"><div id="working" style="background:#999; color:<?=$working?'#C00':'#FFF'?>; font-size:14px; font-weight:bold; float:left; padding:0 5px; margin-left:20px;"></div></a>
 
                     	<? /* ?><div id="working" style="background:#999; color:<?=$working?'#C00':'#FFF'?>; font-size:14px; font-weight:bold; float:left; padding:0 5px; margin-left:20px;"><?=$working?'DONE!':'ON IT'?></div><? */?>
 
@@ -322,7 +322,7 @@ if($ticket->isOverdue())
 
 							</span><?php */ ?>
 
-							<span style="color:#09F; width:auto; border:1px solid #09F; font-size:12px; font-weight:bold; float:right; padding:0 5px; margin:0px; margin-right:10px;">
+							<span class="ost-chipbtn" style="color:#09F; width:auto; border:1px solid #09F; font-size:12px; font-weight:bold; float:right; padding:0 5px; margin:0px; margin-right:10px;">
 
 								<a href="https://notes.compumatik.com" target="_blank">NEW NOTES</a>
 
@@ -380,7 +380,7 @@ if($ticket->isOverdue())
 
 					 <?php if(!$thisuser->isHimself()){ //olfak ?>
 
-                    <a href="mailto:<?=rawurlencode($ticket->getEmail())?>?subject=<?=rawurlencode(Format::htmlchars($ticket->getSubject()))?><?=rawurlencode(' [TICKET #'.$ticket->getExtId()).']&cc=support@compumatik.com'?><?=$ticket->getEmail()!=$ticket->getOnBehalfOf()?rawurlencode(';'.$ticket->getOnBehalfOf()):''?>&body=<?=rawurlencode("\n\n".$cfg->getReplySeparator()."\n\n")?>" style="background:#F60; color:#FFF; width:auto; border:1px solid #FF7C01; font-size:12px; font-weight:bold; float:right; padding:0 5px; margin:0px;">SEND EMAIL</a>
+                    <a href="mailto:<?=rawurlencode($ticket->getEmail())?>?subject=<?=rawurlencode(Format::htmlchars($ticket->getSubject()))?><?=rawurlencode(' [TICKET #'.$ticket->getExtId()).']&cc=support@compumatik.com'?><?=$ticket->getEmail()!=$ticket->getOnBehalfOf()?rawurlencode(';'.$ticket->getOnBehalfOf()):''?>&body=<?=rawurlencode("\n\n".$cfg->getReplySeparator()."\n\n")?>" class="ost-chipbtn ost-chipbtn-orange" style="background:#F60; color:#FFF; width:auto; border:1px solid #FF7C01; font-size:12px; font-weight:bold; float:right; padding:0 5px; margin:0px;">SEND EMAIL</a>
 
 					<?php } ?>
 
