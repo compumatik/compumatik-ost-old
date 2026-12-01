@@ -353,7 +353,7 @@ body {
 /* ===== one colour per ticket tab (Time Log green is above) ===== */
 .ost-modern ul.tabbernav li a[title="3rd Party"] { color: #6B21A8 !important; }
 .ost-modern ul.tabbernav li.tabberactive a[title="3rd Party"], .ost-modern ul.tabbernav li.tabberactive a[title="3rd Party"]:hover { color: #6B21A8 !important; border-bottom-color: #9333EA !important; }
-.ost-modern .tabberlive #3rdparty.tabbertab { background: #F7F2FD; border-color: #DCC8F5 !important; box-shadow: inset 0 3px 0 #9333EA; }
+.ost-modern .tabberlive [id="3rdparty"].tabbertab { background: #F7F2FD; border-color: #DCC8F5 !important; box-shadow: inset 0 3px 0 #9333EA; }
 .ost-modern ul.tabbernav li a[title="Post Special Note"] { color: #B42318 !important; }
 .ost-modern ul.tabbernav li.tabberactive a[title="Post Special Note"], .ost-modern ul.tabbernav li.tabberactive a[title="Post Special Note"]:hover { color: #B42318 !important; border-bottom-color: #DC2626 !important; }
 .ost-modern .tabberlive #specialnote.tabbertab { background: #FEF3F2; border-color: #F6C5C0 !important; box-shadow: inset 0 3px 0 #DC2626; }
