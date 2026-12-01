@@ -118,7 +118,7 @@ if($ticket->isOverdue())
 
     <tr>
 
-        <td class="msg" width=40%><input id="myCopy" value="[Ticket #<?=$ticket->getExtId()?>]" style="border:0; width:100px;" readonly />&nbsp;<a href="tickets.php?id=<?=$id?>" title="Reload"><span class="Icon refresh">&nbsp;</span></a>
+        <td class="msg" width=40%><input id="myCopy" value="[Ticket #<?=$ticket->getExtId()?>]" style="border:0; width:100px;" readonly />&nbsp;<a href="tickets.php?id=<?=$id?>" title="Reload" class="ost-reload"><span class="Icon refresh">&nbsp;</span></a>
 
         <script>
 
@@ -144,7 +144,7 @@ if($ticket->isOverdue())
 
         </script>
 
-        <span class="Icon otherTicket" onclick="myCopy()" style="cursor:pointer;">&nbsp;Copy</span>
+        <span class="Icon otherTicket ost-chipbtn" onclick="myCopy()" style="cursor:pointer;">&nbsp;Copy</span>
 
         </td>
 
@@ -152,9 +152,9 @@ if($ticket->isOverdue())
 
         	<table width="100%"><tr>
 
-            	<td><? if($thisuser->canEditTickets() || ($thisuser->isManager() && $dept->getId()==$thisuser->getDeptId())) { ?><a href="tickets.php?id=<?=$id?>&a=edit" title="Edit Ticket" class="Icon editTicket">Edit Ticket</a><? } ?></td>
+            	<td><? if($thisuser->canEditTickets() || ($thisuser->isManager() && $dept->getId()==$thisuser->getDeptId())) { ?><a href="tickets.php?id=<?=$id?>&a=edit" title="Edit Ticket" class="Icon editTicket ost-chipbtn">Edit Ticket</a><? } ?></td>
 
-            	<td align="right"><a href="print.php?id=<?=$id?>" target="_blank" title="Print Ticket" class="Icon otherTicket">Printable Version</a></td>
+            	<td align="right"><a href="print.php?id=<?=$id?>" target="_blank" title="Print Ticket" class="Icon otherTicket ost-chipbtn">Printable Version</a></td>
 
             </tr></table>
 

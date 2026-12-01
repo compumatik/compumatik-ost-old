@@ -254,6 +254,11 @@ body {
 .ost-modern .ost-chipbtn-orange { background: var(--ost-orange) !important; border-color: var(--ost-orange) !important; color: #3B1C00 !important; }
 .ost-modern .ost-chipbtn-orange:hover { filter: brightness(1.05); }
 
+.ost-modern .ost-chipbtn.Icon { background-image: none !important; padding: 0 12px !important; margin: 0 4px; color: var(--ost-blue-dark) !important; cursor: pointer; }
+.ost-modern a.ost-reload { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid #CBD5E1; border-radius: 999px; background: #FFFFFF; vertical-align: middle; margin: 0 4px; }
+.ost-modern a.ost-reload:hover { border-color: var(--ost-blue); }
+.ost-modern a.ost-reload .Icon.refresh { padding: 0 !important; width: 16px; height: 16px; background-position: center !important; display: inline-block; }
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
