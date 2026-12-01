@@ -345,8 +345,6 @@ body {
 .ost-modern table.note > tbody > tr:first-child > th::before {
     display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; padding: 1px 7px; border-radius: 999px; margin-right: 8px; vertical-align: 1px;
 }
-.ost-modern table.message > tbody > tr:first-child > th::before { content: "CLIENT"; background: #E2E8F0; color: #334155; }
-.ost-modern table.response > tbody > tr:first-child > th::before { content: "TECHNICIAN"; background: var(--ost-blue); color: #FFFFFF; }
 .ost-modern table.note > tbody > tr:first-child > th::before { content: "INTERNAL NOTE"; background: #F5D76E; color: #4A3700; }
 @media (max-width: 760px) {
     .ost-modern table.message, .ost-modern table.response, .ost-modern table.note { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
