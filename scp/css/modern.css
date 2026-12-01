@@ -349,3 +349,20 @@ body {
 @media (max-width: 760px) {
     .ost-modern table.message, .ost-modern table.response, .ost-modern table.note { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
 }
+
+/* ===== one colour per ticket tab (Time Log green is above) ===== */
+.ost-modern ul.tabbernav li a[title="3rd Party"] { color: #6B21A8 !important; }
+.ost-modern ul.tabbernav li.tabberactive a[title="3rd Party"], .ost-modern ul.tabbernav li.tabberactive a[title="3rd Party"]:hover { color: #6B21A8 !important; border-bottom-color: #9333EA !important; }
+.ost-modern .tabberlive #3rdparty.tabbertab { background: #F7F2FD; border-color: #DCC8F5 !important; box-shadow: inset 0 3px 0 #9333EA; }
+.ost-modern ul.tabbernav li a[title="Post Special Note"] { color: #B42318 !important; }
+.ost-modern ul.tabbernav li.tabberactive a[title="Post Special Note"], .ost-modern ul.tabbernav li.tabberactive a[title="Post Special Note"]:hover { color: #B42318 !important; border-bottom-color: #DC2626 !important; }
+.ost-modern .tabberlive #specialnote.tabbertab { background: #FEF3F2; border-color: #F6C5C0 !important; box-shadow: inset 0 3px 0 #DC2626; }
+.ost-modern ul.tabbernav li a[title="Post Internal Note"] { color: #8A6100 !important; }
+.ost-modern ul.tabbernav li.tabberactive a[title="Post Internal Note"], .ost-modern ul.tabbernav li.tabberactive a[title="Post Internal Note"]:hover { color: #8A6100 !important; border-bottom-color: #E0A800 !important; }
+.ost-modern .tabberlive #notes.tabbertab { background: #FFFAEB; border-color: #F2DF9C !important; box-shadow: inset 0 3px 0 #E0A800; }
+.ost-modern ul.tabbernav li a[title="Dept. Transfer"] { color: #1E40AF !important; }
+.ost-modern ul.tabbernav li.tabberactive a[title="Dept. Transfer"], .ost-modern ul.tabbernav li.tabberactive a[title="Dept. Transfer"]:hover { color: #1E40AF !important; border-bottom-color: #2563EB !important; }
+.ost-modern .tabberlive #transfer.tabbertab { background: #EFF5FF; border-color: #C3D5F7 !important; box-shadow: inset 0 3px 0 #2563EB; }
+.ost-modern ul.tabbernav li a[title*="Assign"] { color: #475569 !important; }
+.ost-modern ul.tabbernav li.tabberactive a[title*="Assign"], .ost-modern ul.tabbernav li.tabberactive a[title*="Assign"]:hover { color: #475569 !important; border-bottom-color: #64748B !important; }
+.ost-modern .tabberlive #assign.tabbertab { background: #F5F6F8; border-color: #D5DAE1 !important; box-shadow: inset 0 3px 0 #64748B; }
