@@ -899,6 +899,13 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
 <!-- SEARCH FORM END -->
 
+<?php if (defined('UI_MODERN') && UI_MODERN && ($_GET['view'] ?? '') !== 'table') {
+    include(STAFFINC_DIR.'tickets.modern.inc.php');   // Modern look: list + preview
+} else {
+    if (defined('UI_MODERN') && UI_MODERN) {
+        $__qs = $_GET; unset($__qs['view']); ?>
+<div class="ost-listbar"><a class="ost-btn" href="tickets.php?<?=Format::htmlchars(http_build_query($__qs))?>">&larr; List + preview</a></div>
+<?php } ?>
 <div style="margin-bottom:20px">
 
  <table width="100%" border="0" cellspacing=0 cellpadding=0 align="center">
@@ -1181,6 +1188,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
  </table>
 
 </div>
+<?php } // end Classic / table view ?>
 
 
 

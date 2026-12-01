@@ -108,4 +108,9 @@ if($thisuser->forcePasswdChange()){
 #olfak
 require_once('functions.inc.php');
 
+/* Interface look chosen by this staff member: Classic (default) or Modern. */
+$__ui = db_cached_row(STAFF_TABLE, 'staff_id', $thisuser->getId());
+define('UI_MODERN', $__ui && ($__ui['ui_theme'] ?? '') === 'modern');
+unset($__ui);
+
 ?>

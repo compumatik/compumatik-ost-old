@@ -19,6 +19,11 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 
 <!-- Dark Mode CSS -->
 <link rel="stylesheet" href="css/dark-mode.css" media="screen">
+<?php if(defined('UI_MODERN') && UI_MODERN) { ?>
+<link rel="stylesheet" href="css/modern.css?v=20261201a" media="screen">
+<script>/* Modern look: inside the preview pane, hide the top bar */
+if (window.self !== window.top) document.documentElement.className += ' ost-in-frame';</script>
+<?php } ?>
 
 <!-- Include the fonts. -->
 <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,700,700italic&subset=latin,vietnamese,latin-ext,cyrillic,cyrillic-ext,greek-ext,greek' rel='stylesheet' type='text/css'>
@@ -251,6 +256,53 @@ if($sysnotice){?>
 <div id="system_notice"><?php echo $sysnotice; ?></div>
 <?php 
 }?>
+<?php
+$__self = basename($_SERVER['SCRIPT_NAME']).(!empty($_SERVER['QUERY_STRING']) ? '?'.$_SERVER['QUERY_STRING'] : '');
+if(defined('UI_MODERN') && UI_MODERN) { ?>
+<div id="container" class="ost-modern">
+    <header id="ost-topbar">
+        <div class="ost-topbar-row">
+            <a class="ost-brand" href="index.php" title="Compumatik support desk"><img src="images/compumatik-logo.jpg" alt="Compumatik" width="150" height="56"></a>
+            <?php if(defined('DEMO_LABEL')){ ?><span class="ost-demo"><?php echo DEMO_LABEL; ?></span><?php } ?>
+            <nav class="ost-mainnav" aria-label="Main">
+            <?php
+            if(($tabs=$nav->getTabs()) && is_array($tabs)){
+                foreach($tabs as $tab) { ?>
+                <a <?=!empty($tab['active'])?'class="active"':''?> href="<?=$tab['href']?>" title="<?=$tab['title'] ?? ''?>"><?=$tab['desc']?></a>
+            <?  }
+            } else { ?>
+                <a href="profile.php">My Account</a>
+            <? } ?>
+            </nav>
+            <div class="ost-user">
+                <?php if($thisuser->canCreateTickets()) { ?><a class="ost-btn ost-btn-primary" href="tickets.php?a=open">+ New ticket</a><?php } ?>
+                <a class="ost-switch" href="theme.php?set=classic&amp;back=<?=urlencode($__self)?>" title="Switch back to the Classic look">Classic look</a>
+                <details class="ost-usermenu">
+                    <summary aria-label="My account"><?=Format::htmlchars(strtoupper(substr($thisuser->getUsername(),0,2)))?></summary>
+                    <div class="ost-usermenu-list">
+                        <strong><?=Format::htmlchars($thisuser->getUsername())?></strong>
+                        <?php if($thisuser->isAdmin() && !defined('ADMINPAGE')) { ?><a href="admin.php">Admin Panel</a><?php } else { ?><a href="index.php">Staff Panel</a><?php } ?>
+                        <a href="profile.php?t=pref">My Preference</a>
+                        <?php if($thisuser->canCreateTickets()) { ?><a href="dashboard.php" target="_blank">Dashboard</a><?php } ?>
+                        <a href="logout.php">Log Out</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <?php if(($subnav=$nav->getSubMenu()) && is_array($subnav)){ ?>
+        <nav class="ost-subnav" aria-label="Section">
+            <?php foreach($subnav as $item) {
+                // "Open (42)" -> label + count bubble
+                $__d = $item['desc']; $__c = '';
+                if (preg_match('/^(.*?)\s*\((\d+)\)\s*$/', strip_tags($__d), $__m)) { $__d = $__m[1]; $__c = $__m[2]; }
+                $__on = (basename($item['href']) === $__self);
+            ?>
+            <a class="ost-chip<?=$__on?' on':''?><?=stripos($__d,'overdue')!==false?' warn':''?>" href="<?=$item['href']?>" title="<?=$item['title'] ?? ''?>"><?=$__d?><?php if($__c!==''){ ?> <span class="n"><?=$__c?></span><?php } ?></a>
+            <?php } ?>
+        </nav>
+        <?php } ?>
+    </header>
+<?php } else { ?>
 <div id="container">
     <div id="header">
         <span class="demo-wrap"><a id="logo" href="index.php" title="osTicket"><img src="images/ostlogo.jpg" width="188" height="72" alt="osTicket"></a><?php if(defined('DEMO_LABEL')){ ?><style>.demo-wrap{position:relative;display:inline-block}.demo-badge{position:absolute;top:6px;right:-10px;background:#dc2626;color:#fff;font:700 13px/1 Arial,sans-serif;letter-spacing:2px;padding:5px 9px;border-radius:4px;transform:rotate(8deg);box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none;z-index:50}</style><span class="demo-badge"><?php echo DEMO_LABEL; ?></span><?php } ?></span>
@@ -273,6 +325,7 @@ if($sysnotice){?>
                         </button>
             
             
+            | <a href="theme.php?set=modern&amp;back=<?=urlencode($__self)?>" title="Try the new Modern look">Modern look</a>
             | <a href="logout.php">Log Out</a></p>
     </div>
     <div id="nav">
@@ -295,6 +348,7 @@ if($sysnotice){?>
             }?>
         </ul>
     </div>
+<?php } ?>
     <div class="clear"></div>
     <div id="content" width="100%">
 
