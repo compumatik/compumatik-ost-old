@@ -2376,6 +2376,15 @@ elseif($_REQUEST['a']=='atera'){
 
 	} while ($i < $totalPages);
 
+	// customers that have no agents yet are listed too (0 servers / 0 workstations)
+	$i = 0;
+	do {
+		$i++;
+		$customers = json_decode(CallAtera('GET', 'https://app.atera.com/api/v3/customers?page='.$i.'&itemsInPage=50'));
+		if(!$customers || !isset($customers->items)) break;
+		foreach($customers->items as $customer) if(!isset($display[$customer->CustomerName])) $display[$customer->CustomerName] = array();
+		$totalPages = $customers->totalPages;
+	} while ($i < $totalPages);
 	ksort($display);/**/
 
 	
@@ -2422,7 +2431,7 @@ elseif($_REQUEST['a']=='atera'){
 
 	foreach($display as $CustomerName=>$items) {
 
-		$servers = $worksations = $noname = $somme = $i = '';
+		$servers = $noname = ''; $worksations = $somme = $i = 0; // numbers start at 0 (PHP 8: '' + int is a fatal error)
 
 		//print_r($items);
 
