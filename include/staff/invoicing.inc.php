@@ -2438,13 +2438,17 @@ elseif($_REQUEST['a']=='atera'){
     table.atera th, table.atera td { text-align:left; padding:7px 10px; border-bottom:1px solid #E2E8F0; vertical-align:top; }
     table.atera th.n, table.atera td.n { text-align:right; width:110px; font-variant-numeric: tabular-nums; white-space:nowrap; }
     table.atera td.c { font-weight:600; white-space:nowrap; }
-    table.atera .types { color:#5B6676; font-size:12px; }
+    table.atera td.types { white-space:normal !important; }
+    .atera-type { display:inline-flex; align-items:center; gap:5px; margin:0 6px 3px 0; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:600; background:#E6F2FA; color:#015A92; white-space:nowrap; }
+    .atera-type b { font-weight:700; }
+    .atera-type.dc { background:#F3E8FF; color:#6B21A8; }
     table.atera tr.empty td { color:#94A3B8; }
     table.atera td.noname { font-size:12px; color:#B45309; white-space:normal !important; }
     table.atera tfoot td { font-weight:700; border-top:2px solid #CBD5E1; border-bottom:0; }
     html[data-theme="dark"] .atera-sum span { border-color:#3A475B; }
     html[data-theme="dark"] table.atera th, html[data-theme="dark"] table.atera td { border-bottom-color:#2B3749; }
-    html[data-theme="dark"] table.atera .types { color:#A3AFBF; }
+    html[data-theme="dark"] .atera-type { background:#12304A; color:#9CCBF0; }
+    html[data-theme="dark"] .atera-type.dc { background:#2A1C3D; color:#D8B4FE; }
     html[data-theme="dark"] table.atera td.noname { color:#FBBF24; }
     @media print { .atera-sum a { display:none; } }
     </style>
@@ -2463,7 +2467,11 @@ elseif($_REQUEST['a']=='atera'){
         <tr class="<?=(!$srv && !$ws && !$noname)?'empty':''?>">
             <td class="c"><?=Format::htmlchars($name)?></td>
             <td class="n"><?=$srv?></td>
-            <td class="types"><?php $t=array(); foreach($types as $k=>$v) $t[]=Format::htmlchars($k).': '.$v; echo $t ? implode(' &middot; ', $t) : '&mdash;'; ?></td>
+            <td class="types"><?php
+                // fixed order: Server, Domain Controller, then any other type A->Z
+                uksort($types, function($x, $y){ $o = array('Server'=>1, 'Domain Controller'=>2); $a = $o[$x] ?? 9; $b = $o[$y] ?? 9; return $a != $b ? $a - $b : strcasecmp($x, $y); });
+                foreach($types as $k=>$v) echo '<span class="atera-type'.($k=='Domain Controller'?' dc':'').'">'.Format::htmlchars($k).' <b>'.$v.'</b></span>';
+            ?></td>
             <td class="n"><?=$ws?></td>
             <td class="noname"><?=$noname!=='' ? Format::htmlchars($noname) : ''?></td>
         </tr>
