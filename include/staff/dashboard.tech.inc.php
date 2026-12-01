@@ -17,6 +17,7 @@
                            'dur' => duration($l['timein'], $l['timeout']), 'span' => date('H:i', $start).'–'.date('H:i', strtotime($l['timeout'])),
                            'left' => round($left, 2), 'width' => round($width, 2));
     } ?>
+        <?php if ($entries) { // nothing logged today: no card ?>
         <section class="ost-card ost-today" aria-label="My time today">
             <header class="ost-card-head">
                 <h2>My time today</h2>
@@ -36,6 +37,7 @@
             </div>
             <?php } } ?>
         </section>
+        <?php } ?>
 <?php } else { ?>
         <?php $today = date("Y-m-d", strtotime("-0 day")); ?>
         <table class="dashboard" width="100%" cellpadding="4" cellspacing="0">
