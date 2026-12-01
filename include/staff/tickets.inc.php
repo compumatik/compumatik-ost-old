@@ -899,13 +899,6 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
 <!-- SEARCH FORM END -->
 
-<?php if (defined('UI_MODERN') && UI_MODERN && ($_GET['view'] ?? '') !== 'table') {
-    include(STAFFINC_DIR.'tickets.modern.inc.php');   // Modern look: list + preview
-} else {
-    if (defined('UI_MODERN') && UI_MODERN) {
-        $__qs = $_GET; unset($__qs['view']); ?>
-<div class="ost-listbar"><a class="ost-btn" href="tickets.php?<?=Format::htmlchars(http_build_query($__qs))?>">&larr; List + preview</a></div>
-<?php } ?>
 <div style="margin-bottom:20px">
 
  <table width="100%" border="0" cellspacing=0 cellpadding=0 align="center">
@@ -1045,9 +1038,17 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
                     &nbsp;<?=$row['attachments']?"<span class='Icon file'>&nbsp;</span>":''?></td>
 
+                <?php if (defined('UI_MODERN') && UI_MODERN) { ?>
+                <td nowrap><span class="ost-label" style="background-color:<?=Format::htmlchars($row['dept_color'] ?: '#EEF2F6')?>"><?=Format::truncate($row['dept_name'],30)?></span></td>
+                <?php } else { ?>
                 <td nowrap style="<?=$row['dept_color']?'background-color:'.$row['dept_color'].';':''?> border:1x solid #CCC;"><?=Format::truncate($row['dept_name'],30)?></td>
+                <?php } ?>
 
+                <?php if (defined('UI_MODERN') && UI_MODERN) { ?>
+                <td class="nohover"><span class="ost-label" style="background-color:<?=Format::htmlchars($row['priority_color'])?>"><?=$row['priority_desc']?></span></td>
+                <?php } else { ?>
                 <td class="nohover" align="center" style="background-color:<?=$row['priority_color']?>;"><?=$row['priority_desc']?></td>
+                <?php } ?>
 
                 <td nowrap><?=getAccountName($row['client_id'])?'<a href="tickets.php?a=search&query=&dept=n11&status=any&staff_id=any&client_id='.$row['client_id'].'&startDate=&endDate=&stype=LIKE&sort=date&order=DESC&limit=15&advance_search=Search" target="_blank">'.$row['account_name'].'</a>':Format::truncate($row['name'],22,strpos($row['name'],'@'))?>&nbsp;</td>
             
@@ -1061,7 +1062,11 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
             
             	<td><?=getStaffName($row['staff_id'])?>&nbsp;</td>
             
+            	<?php if (defined('UI_MODERN') && UI_MODERN) { ?>
+            	<td><?php if ($row['working_status']) { ?><span class="ost-label ost-label-strong" style="background:<?=Format::htmlchars(getWorkColor($row['working_status']))?>"><?=getWorkStatus($row['working_status'])?></span><?php } else { ?>-<?php } ?></td>
+            	<?php } else { ?>
             	<td align="center" style="color:#FFF; font-weight:bold; background:<?=getWorkColor($row['working_status'])?>"><?=getWorkStatus($row['working_status'])?></td>
+            	<?php } ?>
 
             </tr>
 
@@ -1188,7 +1193,6 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
  </table>
 
 </div>
-<?php } // end Classic / table view ?>
 
 
 

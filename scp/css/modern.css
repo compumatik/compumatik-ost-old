@@ -68,42 +68,17 @@ body {
 .ost-chip.on { background: var(--ost-blue); border-color: var(--ost-blue); color: #FFFFFF !important; font-weight: 600; }
 .ost-chip.on .n { background: rgba(255, 255, 255, .22); color: #FFFFFF; }
 
-/* inside the preview pane: no top bar, no footer, tighter padding */
-.ost-in-frame #ost-topbar, .ost-in-frame #footer { display: none; }
-.ost-in-frame #container.ost-modern #content { padding: 12px 16px; }
-
-/* ---------- list + preview (D) ---------- */
-.ost-listbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-.ost-listbar h1 { margin: 0; font-size: 20px; font-weight: 700; }
-.ost-listbar .ost-count { color: var(--ost-muted); }
-.ost-listbar form { display: flex; gap: 6px; margin: 0 0 0 auto; }
-.ost-listbar input[type=text] { height: 38px; width: 280px; max-width: 60vw; border: 1px solid #CBD5E1; border-radius: 8px; padding: 0 12px; font: inherit; }
-.ost-split { display: flex; gap: 0; background: var(--ost-card); border: 1px solid var(--ost-line); border-radius: 12px; overflow: hidden; height: calc(100vh - 210px); min-height: 480px; }
-.ost-list { flex: 0 0 380px; max-width: 42%; border-right: 1px solid var(--ost-line); overflow-y: auto; }
-.ost-item { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #F1F4F8; text-decoration: none !important; color: var(--ost-ink) !important; cursor: pointer; }
-.ost-item:hover { background: #F8FAFC; }
-.ost-item.sel { background: var(--ost-blue-soft); box-shadow: inset 3px 0 0 var(--ost-blue); }
-.ost-item .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; flex: none; background: #CBD5E1; }
-.ost-item .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ost-item .top { display: flex; justify-content: space-between; gap: 8px; }
-.ost-item .who { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ost-item .when { font-size: 12px; color: var(--ost-muted); white-space: nowrap; }
-.ost-item .subj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ost-item.unread .subj { font-weight: 600; }
-.ost-item .meta { font-size: 12px; color: var(--ost-muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
-.ost-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: #FFFFFF; }
-.ost-preview { flex: 1; min-width: 0; position: relative; background: var(--ost-bg); }
-.ost-preview iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--ost-bg); }
-.ost-preview .ost-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--ost-muted); }
-.ost-preview .ost-open-full { position: absolute; top: 10px; right: 14px; z-index: 5; background: #FFFFFF; }
-.ost-pager { padding: 10px 14px; font-size: 13px; color: var(--ost-muted); }
+/* ---------- ticket table (B) ---------- */
+.ost-label { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.5; padding: 1px 9px; border-radius: 999px; color: #1E293B; white-space: nowrap; }
+.ost-label-strong { color: #FFFFFF; }
+.ost-modern table.dtable td a { text-decoration: none; }
+.ost-modern table.dtable td a:hover { text-decoration: underline; }
+.ost-modern #basic, .ost-modern #advance { background: #FFFFFF; border: 1px solid var(--ost-line); border-radius: 12px; padding: 10px 14px; margin: 4px 0 14px; }
+.ost-modern .msg { font-size: 16px; color: var(--ost-ink); }
 
 @media (max-width: 860px) {
-    .ost-split { flex-direction: column; height: auto; }
-    .ost-list { flex: none; max-width: none; border-right: 0; max-height: none; }
-    .ost-preview { display: none; }          /* phones: tapping a ticket opens it full page */
-    .ost-listbar form { margin-left: 0; width: 100%; }
-    .ost-listbar input[type=text] { flex: 1; width: auto; max-width: none; }
+    .ost-mainnav { order: 3; flex-basis: 100%; }
+    .ost-modern table.dtable { display: block; overflow-x: auto; }
 }
 
 /* ---------- general restyle of the existing screens ---------- */
@@ -122,4 +97,3 @@ body {
 }
 .ost-modern #errormessage, .ost-modern #infomessage, .ost-modern #warnmessage { border-radius: 8px; padding: 10px 12px; }
 #footer { background: transparent; color: var(--ost-muted); border: 0; text-align: center; padding: 16px; font-size: 12px; }
-.ost-modern .msg { font-size: 15px; }
