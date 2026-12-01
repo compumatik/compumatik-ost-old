@@ -592,3 +592,6 @@ html[data-theme="dark"] .jodit-wysiwyg { background: var(--ost-field) !important
 /* dark mode for these pages */
 html[data-theme="dark"] .ost-modern #quick-show { background-color: var(--ost-card2) !important; }
 html[data-theme="dark"] .ost-modern [style*="color:#C00"], html[data-theme="dark"] .ost-modern [style*="color: #C00"] { color: #F87171 !important; }
+
+/* user (initials) menu always at the far right, also when the tabs wrap (admin area) */
+.ost-user { margin-left: auto; }

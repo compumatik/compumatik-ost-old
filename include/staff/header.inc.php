@@ -25,7 +25,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <?php if(defined('UI_MODERN') && UI_MODERN) { ?>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/modern.css?v=20261202e" media="screen">
+<link rel="stylesheet" href="css/modern.css?v=20261202f" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->
@@ -278,12 +278,14 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
             <? } ?>
             </nav>
             <div class="ost-user">
+                <?php if(!defined('ADMINPAGE')) { ?>
                 <?php if($thisuser->canCreateTickets()) { ?><a class="ost-btn ost-btn-primary" href="tickets.php?a=open">+ New ticket</a><?php } ?>
                 <a class="ost-switch" href="theme.php?set=classic&amp;back=<?=urlencode($__self)?>" title="Switch back to the Classic look">Classic look</a>
                 <button type="button" class="ost-switch dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                     <span>Dark Mode</span>
                 </button>
+                <?php } /* not in the admin area */ ?>
                 <details class="ost-usermenu">
                     <summary aria-label="My account"><?=Format::htmlchars(strtoupper(substr($thisuser->getUsername(),0,2)))?></summary>
                     <div class="ost-usermenu-list">
