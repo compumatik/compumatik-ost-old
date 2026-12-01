@@ -16,6 +16,7 @@
     --ost-card: #FFFFFF;
     --ost-red: #B42318;
     --ost-red-soft: #FDECEA;
+    --ost-rowline: #F1F4F8;
 }
 
 html, body { background: var(--ost-bg); }
@@ -413,6 +414,7 @@ html[data-theme="dark"] {
     --ost-edge: #3A475B;
     --ost-red: #F87171;
     --ost-red-soft: #3A1A1A;
+    --ost-rowline: #222D3E;
     /* Jodit editor */
     --jd-color-white: #0F1726; --jd-color-panel: #1B2637; --jd-color-text: #E5EAF1; --jd-color-icon: #C9D3E0;
     --jd-color-border: #3A475B; --jd-color-gray: #3A475B; --jd-color-dark: #C9D3E0; --jd-color-separator: #3A475B;
@@ -538,3 +540,55 @@ html[data-theme="dark"] .jodit-wysiwyg { background: var(--ost-field) !important
 /* the Dark mode / Light mode button in the top bar */
 .ost-switch.dark-mode-toggle { display: inline-flex; align-items: center; gap: 6px; background: transparent; font: inherit; font-size: 13px; cursor: pointer; line-height: 1; }
 .ost-switch.dark-mode-toggle svg { width: 15px; height: 15px; flex: none; stroke-width: 2; }
+
+/* =====================================================================
+   New Ticket / Quick Track / Clients: straight label | field columns
+   ===================================================================== */
+.ost-modern form#newticket > table { background: var(--ost-card); border: 1px solid var(--ost-line); border-radius: 12px; border-collapse: separate; border-spacing: 0; padding: 4px 6px; margin-bottom: 16px; }
+.ost-modern form#newticket > table > tbody > tr > td, .ost-modern form#newticket > table > tbody > tr > th {
+    padding: 8px 12px; vertical-align: middle; text-align: left; border-bottom: 1px solid var(--ost-rowline); background: transparent;
+}
+.ost-modern form#newticket > table > tbody > tr:last-child > td { border-bottom: 0; }
+/* the label column: one width for every row */
+.ost-modern form#newticket > table > tbody > tr > td:first-child:not([colspan]), .ost-modern form#newticket > table > tbody > tr > th:first-child {
+    width: 170px !important; min-width: 170px; white-space: nowrap; font-weight: 600; color: var(--ost-muted);
+}
+.ost-modern form#newticket > table > tbody > tr > td:first-child:not([colspan]) b { font-weight: 600; color: var(--ost-ink); }
+.ost-modern form#newticket > table > tbody > tr > td[valign="top"]:first-child, .ost-modern form#newticket > table > tbody > tr > th[valign="top"]:first-child { vertical-align: top; padding-top: 16px; }
+/* blank spacer rows */
+.ost-modern form#newticket > table > tbody > tr[height] { display: none; }
+.ost-modern form#newticket > table > tbody > tr:first-child > td { color: var(--ost-muted); font-size: 13px; }
+/* one size for the fields */
+.ost-modern form#newticket input[type=text], .ost-modern form#newticket select { height: 36px; box-sizing: border-box; vertical-align: middle; }
+.ost-modern form#newticket input[name=email], .ost-modern form#newticket input[name=name], .ost-modern form#newticket input[name=phone],
+.ost-modern form#newticket input[name=subject], .ost-modern form#newticket input[name=cc],
+.ost-modern form#newticket select[name=client_id], .ost-modern form#newticket select[name=onbehalfof], .ost-modern form#newticket select[name=source],
+.ost-modern form#newticket select[name=deptId], .ost-modern form#newticket select[name=pri], .ost-modern form#newticket select[name=topicId],
+.ost-modern form#newticket select[name=staffId] { width: 340px !important; max-width: 100%; }
+.ost-modern form#newticket input[name=phone_ext] { width: 80px; }
+.ost-modern form#newticket textarea { width: 100%; max-width: 760px; box-sizing: border-box; }
+/* client search sits on the same line as the client list */
+.ost-modern form#newticket td:has(> div > #quick) > div, .ost-modern form#newticket td:has(> div > #quick) > div + div {
+    float: none !important; display: inline-block; vertical-align: middle; margin: 0 12px 0 0 !important;
+}
+.ost-modern form#newticket #quick { height: 36px; width: 245px; }
+/* Quick Track: Assistance Mode / trip / Log Reason on one straight line */
+.ost-modern form#newticket div[style*="height:15px"] { height: auto !important; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; color: var(--ost-ink) !important; }
+.ost-modern form#newticket div[style*="height:15px"] > div { float: none !important; width: auto !important; padding: 0 !important; }
+.ost-modern form#newticket div[style*="height:15px"] b { font-weight: 600; color: var(--ost-ink); margin-right: 6px; }
+.ost-modern form#newticket div[style*="height:15px"] select { min-width: 190px; }
+/* the account summary column on New Ticket */
+.ost-modern form#newticket td[rowspan] { vertical-align: top !important; border-bottom: 0 !important; }
+.ost-modern form#newticket td[rowspan] fieldset { border: 1px solid var(--ost-line) !important; border-radius: 10px; }
+
+/* Clients: search and client list on one line, label column not stretched by the contacts header */
+.ost-modern td:has(> div > #quick) + td[align="right"] { text-align: left; }
+.ost-modern td:has(> div > #quick) + td[align="right"] br { display: none; }
+.ost-modern #jumpMenu { height: 36px; min-width: 300px; }
+.ost-modern td > div > #quick { height: 36px; box-sizing: border-box; }
+.ost-modern table.tform tr:has(> th + th) > th { width: auto !important; background: var(--ost-card2, #F8FAFC); color: var(--ost-muted); font-size: 12px; font-weight: 600; }
+.ost-modern table.tform th[colspan="2"] { width: 220px; white-space: nowrap; }
+
+/* dark mode for these pages */
+html[data-theme="dark"] .ost-modern #quick-show { background-color: var(--ost-card2) !important; }
+html[data-theme="dark"] .ost-modern [style*="color:#C00"], html[data-theme="dark"] .ost-modern [style*="color: #C00"] { color: #F87171 !important; }
