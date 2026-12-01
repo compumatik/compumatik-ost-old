@@ -193,7 +193,7 @@ $query = db_query('SELECT firstname, lastname, staff_id, vacation, target, messa
                         
 <!--Last 6 trackings -->
 <?php 
-$query = db_query('SELECT w.timein, w.timeout, w.reason, w.assistance, w.description, w.trip, w.part1_name, w.part1_price, w.part1_description, w.part2_name, w.part2_price, w.part2_description, w.part3_name, w.part3_price, w.part3_description, w.staff_id, t.client_id, t.ticket_id, t.ticketID FROM '.TIME_LOG_TABLE.' w, '.TICKET_TABLE.' t WHERE w.ticket_id = t.ticket_id ORDER BY w.ticket_id DESC LIMIT 6');
+$query = db_query('SELECT w.timein, w.timeout, w.reason, w.assistance, w.description, w.trip, w.part1_name, w.part1_price, w.part1_description, w.part2_name, w.part2_price, w.part2_description, w.part3_name, w.part3_price, w.part3_description, w.staff_id, t.client_id, t.ticket_id, t.ticketID FROM '.TIME_LOG_TABLE.' w, '.TICKET_TABLE.' t WHERE w.ticket_id = t.ticket_id ORDER BY w.ticket_id DESC, w.id DESC LIMIT 6');
 $total = mysqli_num_rows($query); 
 if($total){
 ?>
