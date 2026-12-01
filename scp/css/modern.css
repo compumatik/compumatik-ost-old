@@ -336,8 +336,8 @@ body {
 .ost-modern .ost-search { margin-bottom: 10px; }
 
 /* ===== conversation: client left, technician right ===== */
-.ost-modern table.message { width: 88% !important; margin-right: 12% !important; margin-left: 0 !important; border-left: 4px solid #94A3B8 !important; }
-.ost-modern table.response, .ost-modern table.note { width: 88% !important; margin-left: 12% !important; margin-right: 0 !important; }
+.ost-modern table.message { width: 97.5% !important; margin-right: 2.5% !important; margin-left: 0 !important; border-left: 4px solid #94A3B8 !important; }
+.ost-modern table.response, .ost-modern table.note { width: 97.5% !important; margin-left: 2.5% !important; margin-right: 0 !important; }
 .ost-modern table.response { border-left: 4px solid var(--ost-blue) !important; }
 .ost-modern table.note { border-left: 4px solid #E0B100 !important; }
 .ost-modern table.message > tbody > tr:first-child > th::before,
