@@ -2385,7 +2385,7 @@ elseif($_REQUEST['a']=='atera'){
 		foreach($customers->items as $customer) if(!isset($display[$customer->CustomerName])) $display[$customer->CustomerName] = array();
 		$totalPages = $customers->totalPages;
 	} while ($i < $totalPages);
-	ksort($display);/**/
+	ksort($display, SORT_STRING | SORT_FLAG_CASE);/**/
 
 	
 
@@ -2415,86 +2415,63 @@ elseif($_REQUEST['a']=='atera'){
 
 	//if($_SESSION['display']) { $display = $_SESSION['display']; $totalPages = $_SESSION['totalPages']; $agents = $_SESSION['agents']; }
 
-	?>
-
-    <table width="100%" cellpadding="2" cellspacing="0" border="0">
-
-		<tr><td align="right" colspan="2">&nbsp;<a href="#"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');"  onClick="SmartPrint('print')" style="color:#FFF;">Print the ticket</a><img src="../images/imprimante.png" alt="Print" width="32" height="32" border="0"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');" onClick="SmartPrint('print')" /></td></tr>
-
-    </table>
-
-    <table width="100%" cellpadding="2" cellspacing="0" border="0" id="print"><tr><td>
-
-<?php 
-
-	//print_r($display);
-
+	// totals for the summary line
+	$tot = array('customers'=>count($display), 'servers'=>0, 'ws'=>0, 'empty'=>0);
+	$rows = array();
 	foreach($display as $CustomerName=>$items) {
-
-		$servers = $noname = ''; $worksations = $somme = $i = 0; // numbers start at 0 (PHP 8: '' + int is a fatal error)
-
-		//print_r($items);
-
-		foreach($items as $type=>$total) {  
-
-			if($type=='Work Station') $worksations = $total?$total:0;
-
-			elseif($type=='No Name(s)') { 
-
-				$noname = $total; 
-
-				//echo $noname; print_r($items); 
-
-			} else { 
-
-				$somme += $total?$total:0;
-
-				$servers .= '<br/>&nbsp;&nbsp;&nbsp;-&nbsp;'.$type.'(s):'.($total?$total:0);
-
-				if($type!='Server') $i++;
-
-	 		}
-
-	 	}
-
+		$srv = 0; $ws = 0; $types = array(); $noname = '';
+		foreach($items as $type=>$total) {
+			if($type=='Work Station') $ws = (int)$total;
+			elseif($type=='No Name(s)') $noname = rtrim($total, ', ');
+			else { $srv += (int)$total; $types[$type] = (int)$total; }
+		}
+		$tot['servers'] += $srv; $tot['ws'] += $ws; if(!$srv && !$ws && !$noname) $tot['empty']++;
+		$rows[] = array($CustomerName, $srv, $types, $ws, $noname);
+	}
 	?>
-
-        	<table border="0" class="tform" cellpadding="5" width="100%"  style="border:1px solid #CCC; padding:0; margin:0;">
-
-            	<tr><th colspan="2" style="border:1px solid #CCC; font-weight:bold;"><?=$CustomerName?></th></tr>
-
-                <tr>
-
-                	<th valign="top" style="border:1px solid #CCC;">Server(s): <strong><?=$somme?$somme:0?></strong><?=$i?$servers:''?></th>
-
-                    <th valign="top" style="border:1px solid #CCC;">Workstation(s): <strong><?=$worksations?$worksations:0?></strong></th>
-
-            	</tr>
-
-				<?php if($noname){ ?> 
-
-                <tr>
-
-                	<th colspan="2" valign="top" style="border:1px solid #CCC;">No Name(s): <strong><?=substr($noname, 0, -2)?></th>
-
-				<?php } ?> 
-
-            </table><br />
-
-     <?php   
-
-	 }
-
-	?> 
-
-    </td></tr></table>
-
-    <table width="100%" cellpadding="2" cellspacing="0" border="0">
-
-		<tr><td align="right" colspan="2">&nbsp;<a href="#"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');"  onClick="SmartPrint('print')" style="color:#FFF;">Print the ticket</a><img src="../images/imprimante.png" alt="Print" width="32" height="32" border="0"  onMouseOut="hideDoc('print');" onMouseOver="showDoc('print');" onClick="SmartPrint('print')" /></td></tr>
-
+    <style>
+    .atera-sum { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 14px; align-items:center; }
+    .atera-sum span { border:1px solid #CBD5E1; border-radius:999px; padding:5px 12px; font-size:13px; }
+    .atera-sum b { font-variant-numeric: tabular-nums; }
+    .atera-sum a { margin-left:auto; }
+    table.atera { width:100%; border-collapse:collapse; }
+    table.atera th, table.atera td { text-align:left; padding:7px 10px; border-bottom:1px solid #E2E8F0; vertical-align:top; }
+    table.atera th.n, table.atera td.n { text-align:right; width:110px; font-variant-numeric: tabular-nums; white-space:nowrap; }
+    table.atera td.c { font-weight:600; white-space:nowrap; }
+    table.atera .types { color:#5B6676; font-size:12px; }
+    table.atera tr.empty td { color:#94A3B8; }
+    table.atera td.noname { font-size:12px; color:#B45309; white-space:normal !important; }
+    table.atera tfoot td { font-weight:700; border-top:2px solid #CBD5E1; border-bottom:0; }
+    html[data-theme="dark"] .atera-sum span { border-color:#3A475B; }
+    html[data-theme="dark"] table.atera th, html[data-theme="dark"] table.atera td { border-bottom-color:#2B3749; }
+    html[data-theme="dark"] table.atera .types { color:#A3AFBF; }
+    html[data-theme="dark"] table.atera td.noname { color:#FBBF24; }
+    @media print { .atera-sum a { display:none; } }
+    </style>
+    <div class="atera-sum">
+        <span>Clients <b><?=$tot['customers']?></b></span>
+        <span>Servers <b><?=$tot['servers']?></b></span>
+        <span>Workstations <b><?=$tot['ws']?></b></span>
+        <?php if($tot['empty']) { ?><span>No agents <b><?=$tot['empty']?></b></span><?php } ?>
+        <a href="#" onClick="SmartPrint('print'); return false;">Print</a>
+    </div>
+    <div id="print">
+    <table class="dtable atera" cellspacing="0" cellpadding="0" border="0">
+        <thead><tr><th>Client</th><th class="n">Servers</th><th>Server types</th><th class="n">Workstations</th><th>Agents without a type</th></tr></thead>
+        <tbody>
+        <?php foreach($rows as $r) { list($name, $srv, $types, $ws, $noname) = $r; ?>
+        <tr class="<?=(!$srv && !$ws && !$noname)?'empty':''?>">
+            <td class="c"><?=Format::htmlchars($name)?></td>
+            <td class="n"><?=$srv?></td>
+            <td class="types"><?php $t=array(); foreach($types as $k=>$v) $t[]=Format::htmlchars($k).': '.$v; echo $t ? implode(' &middot; ', $t) : '&mdash;'; ?></td>
+            <td class="n"><?=$ws?></td>
+            <td class="noname"><?=$noname!=='' ? Format::htmlchars($noname) : ''?></td>
+        </tr>
+        <?php } ?>
+        </tbody>
+        <tfoot><tr><td>Total (<?=$tot['customers']?> clients)</td><td class="n"><?=$tot['servers']?></td><td></td><td class="n"><?=$tot['ws']?></td><td></td></tr></tfoot>
     </table>
-
+    </div>
 <?php  
 
 }
