@@ -59,12 +59,10 @@ $__modern=(defined('UI_MODERN') && UI_MODERN);
 /* Modern: "Confidential?" and "Close Ticket?" on the same line as "Email Work Performed" (Time Log, 3rd Party). */
 if(!function_exists('ost_inline_log_opts')) {
     function ost_inline_log_opts($ticket, $info) {
-        $conf  = !empty($_POST['ticket_confidential']) ? ' checked' : '';
         $close = isset($info['ticket_status']) ? ' checked' : '';
         $val   = $ticket->isOpen() ? 'Close' : 'Reopen';
         echo '<span class="ost-inline-opts">'
-            .'<label class="ost-opt"><input type="checkbox" name="ticket_confidential" value="1"'.$conf.'> Confidential</label>'
-            .'<label class="ost-opt"><input type="checkbox" name="ticket_status" value="'.$val.'"'.$close.'> '.($val=='Close' ? 'Close ticket' : 'Reopen ticket').'</label>'
+                        .'<label class="ost-opt"><input type="checkbox" name="ticket_status" value="'.$val.'"'.$close.'> '.($val=='Close' ? 'Close ticket' : 'Reopen ticket').'</label>'
             .'</span>';
     }
 }
@@ -2314,8 +2312,6 @@ function maria() {
 
                             <table width="100%"><tr>
 
-                                <td width="33%" valign="middle"><b>Is this message confidential ?</b>&nbsp;&nbsp;&nbsp;<label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td>
-
                                 <td width="33%" valign="middle"><b>Close Ticket ?</b>&nbsp;&nbsp;&nbsp;
 
                                 <? $checked=isset($info['ticket_status'])?'checked':''; //Staff must explicitly check the box to change status..
@@ -3048,7 +3044,7 @@ function timingb() {
 
                         
 
-                           <?php if(!$__modern){ ?><tr><th>Is this message confidential ?&nbsp;</th><td colspan="7"><label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td></tr><?php } ?>         
+                                    
 
                            
 
@@ -3450,7 +3446,7 @@ function timingb() {
 
                            </td></tr>
 
-                           <?php if(!$__modern){ ?><tr><th>Is this message confidential ?&nbsp;</th><td colspan="7"><label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td></tr><?php } ?>
+                           
 
                            <?php if(!$__modern){ ?><tr><th>Close Ticket?&nbsp;</th><td colspan="7">
 
