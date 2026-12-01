@@ -205,6 +205,15 @@ body {
 .ost-modern td a[href*="&p="], .ost-modern td a[href*="?p="] { display: inline-block; min-width: 28px; padding: 3px 6px; margin: 0 1px; text-align: center; border: 1px solid var(--ost-line); border-radius: 6px; background: #FFFFFF; text-decoration: none; }
 .ost-modern td a[href*="&p="]:hover, .ost-modern td a[href*="?p="]:hover { border-color: var(--ost-blue); }
 
+/* "Today 2h 15min · 3 entries" one-line time strip */
+.ost-todayline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; padding: 6px 12px; background: #FFFFFF; border: 1px solid var(--ost-line); border-radius: 10px; font-size: 13px; }
+.ost-todayline-txt { white-space: nowrap; color: var(--ost-muted); }
+.ost-todayline-txt strong { color: var(--ost-blue-dark); }
+.ost-todayline-track { position: relative; flex: 1 1 260px; height: 10px; border-radius: 999px; background: repeating-linear-gradient(90deg, #F1F5F9 0 calc(10% - 1px), #E2E8F0 calc(10% - 1px) 10%); }
+.ost-todayline-track .ost-tl-bar { display: block; }
+.ost-todayline-track .ost-tl-bar:hover { background: var(--ost-orange); }
+.ost-todayline-scale { font-size: 11px; color: var(--ost-muted); white-space: nowrap; }
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }

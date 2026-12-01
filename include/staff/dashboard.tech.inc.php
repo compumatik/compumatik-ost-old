@@ -17,26 +17,14 @@
                            'dur' => duration($l['timein'], $l['timeout']), 'span' => date('H:i', $start).'–'.date('H:i', strtotime($l['timeout'])),
                            'left' => round($left, 2), 'width' => round($width, 2));
     } ?>
-        <?php if ($entries) { // nothing logged today: no card ?>
-        <section class="ost-card ost-today" aria-label="My time today">
-            <header class="ost-card-head">
-                <h2>My time today</h2>
-                <span class="ost-total"><?=Format::htmlchars($total ? $total : '00h 00min')?></span>
-            </header>
-            <?php if (!$entries) { ?>
-            <p class="ost-empty-line">No time logged yet today.</p>
-            <?php } else { ?>
-            <div class="ost-tl-scale" aria-hidden="true"><span></span><span class="ost-tl-hours"><?php for ($h = 8; $h <= 18; $h += 2) echo '<i style="left:'.(($h - 8) * 10).'%">'.$h.':00</i>'; ?></span></div>
-            <?php foreach ($entries as $e) { ?>
-            <div class="ost-tl-row">
-                <div class="ost-tl-label">
-                    <strong><?=Format::htmlchars($e['client'])?></strong>
-                    <span><a href="tickets.php?id=<?=(int)$e['tid']?>">#<?=Format::htmlchars($e['num'])?></a> · <?=Format::htmlchars($e['span'])?> · <?=Format::htmlchars($e['dur'])?></span>
-                </div>
-                <div class="ost-tl-track"><span class="ost-tl-bar" style="left:<?=$e['left']?>%;width:<?=$e['width']?>%" title="<?=Format::htmlchars($e['span'].' '.$e['client'])?>"></span></div>
-            </div>
-            <?php } } ?>
-        </section>
+        <?php if ($entries) { // nothing logged today: no line ?>
+        <div class="ost-todayline" aria-label="My time today">
+            <span class="ost-todayline-txt">Today <strong><?=Format::htmlchars($total)?></strong> · <?=count($entries)?> <?=count($entries) > 1 ? 'entries' : 'entry'?></span>
+            <span class="ost-todayline-track">
+                <?php foreach ($entries as $e) { ?><a class="ost-tl-bar" href="tickets.php?id=<?=(int)$e['tid']?>" style="left:<?=$e['left']?>%;width:<?=$e['width']?>%" title="<?=Format::htmlchars($e['span'].' · '.$e['client'].' · #'.$e['num'].' · '.$e['dur'])?>"></a><?php } ?>
+            </span>
+            <span class="ost-todayline-scale">8:00–18:00</span>
+        </div>
         <?php } ?>
 <?php } else { ?>
         <?php $today = date("Y-m-d", strtotime("-0 day")); ?>
