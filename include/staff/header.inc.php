@@ -267,7 +267,7 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
             <nav class="ost-mainnav" aria-label="Main">
             <?php
             if(($tabs=$nav->getTabs()) && is_array($tabs)){
-                foreach($tabs as $tab) { ?>
+                foreach($tabs as $__k=>$tab) { if($__k==='profile') continue; /* My Account lives in the user menu */ ?>
                 <a <?=!empty($tab['active'])?'class="active"':''?> href="<?=$tab['href']?>" title="<?=$tab['title'] ?? ''?>"><?=$tab['desc']?></a>
             <?  }
             } else { ?>
@@ -282,6 +282,7 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
                     <div class="ost-usermenu-list">
                         <strong><?=Format::htmlchars($thisuser->getUsername())?></strong>
                         <?php if($thisuser->isAdmin() && !defined('ADMINPAGE')) { ?><a href="admin.php">Admin Panel</a><?php } else { ?><a href="index.php">Staff Panel</a><?php } ?>
+                        <a href="profile.php">My Account</a>
                         <a href="profile.php?t=pref">My Preference</a>
                         <?php if($thisuser->canCreateTickets()) { ?><a href="dashboard.php" target="_blank">Dashboard</a><?php } ?>
                         <a href="logout.php">Log Out</a>
