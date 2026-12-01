@@ -1,6 +1,42 @@
  		
         
         
+<?php if (defined('UI_MODERN') && UI_MODERN) {
+    /* Modern look: today's time as a card with a timeline (8:00 - 18:00). Same data as the Classic grid. */
+    $today = date("Y-m-d");
+    $total = '';
+    $entries = array();
+    $res = db_query('SELECT timelog.id, timelog.timein, timelog.timeout, timelog.timelogged, ticket.client_id, ticket.ticketID, ticket.ticket_id FROM '.TIME_LOG_TABLE.' timelog, '.TICKET_TABLE.' ticket WHERE timelog.ticket_id = ticket.ticket_id AND timelog.timein <> timelog.timeout AND timelog.staff_id = '.(int)$thisuser->getId().' AND timelog.timein >= "'.$today.' 00:00:00" AND timelog.timein <= "'.$today.' 23:59:59" ORDER BY timelog.timein ASC');
+    while ($res && ($l = mysqli_fetch_assoc($res))) {
+        if ($l['timein'] == $l['timeout'] || $l['timein'] == '0000-00-00 00:00:00' || $l['timeout'] == '0000-00-00 00:00:00') continue;
+        $total = duration($l['timein'], $l['timeout'], $total);
+        $start = strtotime($l['timein']); $mins = max(0, (int)$l['timelogged']) / 60;
+        $from = ((int)date('G', $start) * 60 + (int)date('i', $start)) - 8 * 60;     // minutes after 8:00
+        $left = max(0, min(100, $from / 600 * 100)); $width = max(0.8, min(100 - $left, $mins / 600 * 100));
+        $entries[] = array('client' => getAccountName($l['client_id']), 'tid' => $l['ticket_id'], 'num' => $l['ticketID'],
+                           'dur' => duration($l['timein'], $l['timeout']), 'span' => date('H:i', $start).'–'.date('H:i', strtotime($l['timeout'])),
+                           'left' => round($left, 2), 'width' => round($width, 2));
+    } ?>
+        <section class="ost-card ost-today" aria-label="My time today">
+            <header class="ost-card-head">
+                <h2>My time today</h2>
+                <span class="ost-total"><?=Format::htmlchars($total ? $total : '00h 00min')?></span>
+            </header>
+            <?php if (!$entries) { ?>
+            <p class="ost-empty-line">No time logged yet today.</p>
+            <?php } else { ?>
+            <div class="ost-tl-scale" aria-hidden="true"><span></span><span class="ost-tl-hours"><?php for ($h = 8; $h <= 18; $h += 2) echo '<i style="left:'.(($h - 8) * 10).'%">'.$h.':00</i>'; ?></span></div>
+            <?php foreach ($entries as $e) { ?>
+            <div class="ost-tl-row">
+                <div class="ost-tl-label">
+                    <strong><?=Format::htmlchars($e['client'])?></strong>
+                    <span><a href="tickets.php?id=<?=(int)$e['tid']?>">#<?=Format::htmlchars($e['num'])?></a> · <?=Format::htmlchars($e['span'])?> · <?=Format::htmlchars($e['dur'])?></span>
+                </div>
+                <div class="ost-tl-track"><span class="ost-tl-bar" style="left:<?=$e['left']?>%;width:<?=$e['width']?>%" title="<?=Format::htmlchars($e['span'].' '.$e['client'])?>"></span></div>
+            </div>
+            <?php } } ?>
+        </section>
+<?php } else { ?>
         <?php $today = date("Y-m-d", strtotime("-0 day")); ?>
         <table class="dashboard" width="100%" cellpadding="4" cellspacing="0">
         	<tr>
@@ -50,6 +86,7 @@
             	echo '</tr>';
 			?>
         </table>
+<?php } ?>
         
         
         
@@ -60,7 +97,7 @@
 		$today_hours = explode('h', $total); $today_hours = $today_hours[0];
 		$res=db_query('SELECT daily_tracking FROM '.STAFF_TABLE.' WHERE staff_id="'.$thisuser->getId().'" ');
 		list($daily_tracking)=db_fetch_row($res);
-		if(!$daily_tracking && $today_hours<$config['daily_tracking_threshold'] && $current_hour>14) echo '<div style="background-color: #ff9800; padding: 20px; color:#000; margin: 15px 0;"><b>Warning!</b> '.$config['daily_tracking_text'].'</div>';
+		if(!$daily_tracking && $today_hours<$config['daily_tracking_threshold'] && $current_hour>14) echo '<div class="ost-warning" style="background-color: #ff9800; padding: 20px; color:#000; margin: 15px 0;"><b>Warning!</b> '.$config['daily_tracking_text'].'</div>';
 		?>
         
         

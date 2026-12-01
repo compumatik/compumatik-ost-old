@@ -20,7 +20,9 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <!-- Dark Mode CSS -->
 <link rel="stylesheet" href="css/dark-mode.css" media="screen">
 <?php if(defined('UI_MODERN') && UI_MODERN) { ?>
-<link rel="stylesheet" href="css/modern.css?v=20261201d" media="screen">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/modern.css?v=20261201e" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->

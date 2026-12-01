@@ -643,7 +643,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 		$i = 0;
 		while (list($ticket_id, $ticketID, $specialnote, $account_name) = db_fetch_row($special)){
 			$i++;
-			if($i==1) echo '<table width="100%" style="border:1px solid #CCC; margin-top:5px;">';
+			if($i==1) echo '<table width="100%" class="ost-notes" style="border:1px solid #CCC; margin-top:5px;">';
 		?>
         <tr>
         	<td align="left" width="100" style="color:#069"><nobr>&nbsp;<a href="tickets.php?id=<?=$ticket_id?>" title="<?=$ticketID?>">Ticket: <?=$ticketID?></a></nobr></td>
@@ -662,6 +662,17 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
 <!-- SEARCH FORM START -->
 
+<?php if (defined('UI_MODERN') && UI_MODERN) { ?>
+<div id='basic' class="ost-search" style="display:<?=$basic_display?'block':'none'?>">
+    <form action="tickets.php" method="get" role="search">
+        <input type="hidden" name="a" value="search">
+        <label for="query" class="ost-sr">Search tickets</label>
+        <input type="text" id="query" name="query" placeholder="Search tickets: number, subject, client, email&hellip;" value="<?=Format::htmlchars($_REQUEST['query'] ?? '')?>">
+        <input type="submit" name="basic_search" class="button ost-primary" value="Search">
+        <?php if(!$thisuser->isHimself()){ ?><a href="#" class="ost-link" onClick="showHide('basic','advance'); return false;">Advanced search</a><?php } ?>
+    </form>
+</div>
+<?php } else { ?>
 <div id='basic' style="display:<?=$basic_display?'block':'none'?>">
 
     <form action="tickets.php" method="get">
@@ -687,6 +698,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
     </form>
 
 </div>
+<?php } // Classic quick search ?>
 
 <?php if(!$thisuser->isHimself()){  //olfak ?>
 <div id='advance' style="display:<?=$basic_display?'none':'block'?>">
