@@ -921,7 +921,11 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
         <td nowrap style="text-align:right;padding-right:20px;">
 
+            <?php if (defined('UI_MODERN') && UI_MODERN) { ?>
+            <a href="" class="ost-refresh" title="Refresh the list"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>Refresh</a>
+            <?php } else { ?>
             <a href=""><img src="images/refresh.gif" alt="Refresh" border=0></a>
+            <?php } ?>
 
         </td>
 
@@ -971,7 +975,9 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
             
             <th width="70" ><nobr>Total Time</nobr></th>
 
-            <th width="60" >Status</th>
+            <?php // Status column only when the list can mix open and closed tickets (e.g. search)
+            $showStatusCol = !preg_match('/ticket\.status\s*=/i', $qwhere);
+            if ($showStatusCol) { ?><th width="60" >Status</th><?php } ?>
             
             <th width="130" >Ass. Staff</th>
             
@@ -1070,7 +1076,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
                     <?=$row['flatrate']?'<span style="position:absolute; bottom:0; right:0; font-size:9px; font-style:italic; font-weight:bold; color:red; padding: 5px 3px 0 0;">Flatrate</span>':''?>
                 </td>
             
-            	<td align="center"><?=strcasecmp($row['status'],'open')?'C':'O'?></td>
+            	<?php if ($showStatusCol) { ?><td align="center"><?=strcasecmp($row['status'],'open')?'C':'O'?></td><?php } ?>
             
             	<td><?=getStaffName($row['staff_id'])?>&nbsp;</td>
             
@@ -1090,7 +1096,7 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
         else: //not tickets found!! ?> 
 
-            <tr class="<?=$class?>"><td colspan=11><b>Query returned 0 results.</b></td></tr>
+            <tr class="<?=$class?>"><td colspan=<?=$showStatusCol?11:10?>><b>Query returned 0 results.</b></td></tr>
 
         <?
 
