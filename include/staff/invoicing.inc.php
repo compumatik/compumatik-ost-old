@@ -2470,7 +2470,7 @@ elseif($_REQUEST['a']=='atera'){
             <td class="types"><?php
                 // fixed order: Server, Domain Controller, then any other type A->Z
                 uksort($types, function($x, $y){ $o = array('Server'=>1, 'Domain Controller'=>2); $a = $o[$x] ?? 9; $b = $o[$y] ?? 9; return $a != $b ? $a - $b : strcasecmp($x, $y); });
-                foreach($types as $k=>$v) echo '<span class="atera-type'.($k=='Domain Controller'?' dc':'').'">'.Format::htmlchars($k).' <b>'.$v.'</b></span>';
+                foreach($types as $k=>$v) echo '<span class="atera-type'.($k=='Domain Controller'?' dc':'').'"><b>'.$v.'</b> '.Format::htmlchars($k.($v>1?'s':'')).'</span>'; // "2 Servers", "1 Domain Controller"
             ?></td>
             <td class="n"><?=$ws?></td>
             <td class="noname"><?=$noname!=='' ? Format::htmlchars($noname) : ''?></td>
