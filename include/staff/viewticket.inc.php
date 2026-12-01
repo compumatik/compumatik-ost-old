@@ -123,28 +123,26 @@ if($ticket->isOverdue())
         <script>
 
             function myCopy() {
-
-                /* Get the text field */
-
+                /* Copy "[Ticket #...]" and show a check mark on the button (no pop-up). */
                 var copyText = document.getElementById("myCopy");
-
-                /* Select the text field */
-
-                copyText.select();
-
-                /* Copy the text inside the text field */
-
-                document.execCommand("copy");
-
-                /* Alert the copied text */
-
-                alert("Copied the text: " + copyText.value);
-
+                var btn = document.getElementById("myCopyBtn");
+                function done() {
+                    if (!btn) return;
+                    var old = btn.getAttribute('data-label') || btn.innerHTML;
+                    btn.setAttribute('data-label', old);
+                    btn.innerHTML = '&#10003; Copied';
+                    btn.style.color = '#15803D';
+                    setTimeout(function(){ btn.innerHTML = old; btn.style.color = ''; }, 1500);
+                }
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(copyText.value).then(done, function(){ copyText.select(); document.execCommand("copy"); done(); });
+                } else {
+                    copyText.select(); document.execCommand("copy"); done();
+                }
             }
-
         </script>
 
-        <span class="Icon otherTicket ost-chipbtn" onclick="myCopy()" style="cursor:pointer;">&nbsp;Copy</span>
+        <span id="myCopyBtn" class="Icon otherTicket ost-chipbtn" onclick="myCopy()" style="cursor:pointer;">&nbsp;Copy</span>
 
         </td>
 
