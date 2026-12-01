@@ -367,3 +367,8 @@ body {
 .ost-modern ul.tabbernav li a[title*="Assign"] { color: #475569 !important; }
 .ost-modern ul.tabbernav li.tabberactive a[title*="Assign"], .ost-modern ul.tabbernav li.tabberactive a[title*="Assign"]:hover { color: #475569 !important; border-bottom-color: #64748B !important; }
 .ost-modern .tabberlive #assign.tabbertab { background: #F5F6F8; border-color: #D5DAE1 !important; box-shadow: inset 0 3px 0 #64748B; }
+
+/* Time Log / 3rd Party: Email work performed + Confidential + Close on one line */
+.ost-modern .ost-inline-opts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-left: 22px; vertical-align: middle; }
+.ost-modern .ost-inline-opts b { font-weight: 600; color: var(--ost-muted); margin-right: 4px; }
+.ost-modern .ost-inline-opts label { font-weight: 500; }

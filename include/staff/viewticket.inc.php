@@ -55,6 +55,19 @@ $lock  = $ticket->getLock();  //Ticket lock obj
 
 
 $id=$ticket->getId(); //Ticket ID.
+$__modern=(defined('UI_MODERN') && UI_MODERN);
+/* Modern: "Confidential?" and "Close Ticket?" on the same line as "Email Work Performed" (Time Log, 3rd Party). */
+if(!function_exists('ost_inline_log_opts')) {
+    function ost_inline_log_opts($ticket, $info) {
+        $conf  = !empty($_POST['ticket_confidential']) ? ' checked' : '';
+        $close = isset($info['ticket_status']) ? ' checked' : '';
+        $val   = $ticket->isOpen() ? 'Close' : 'Reopen';
+        echo '<span class="ost-inline-opts">'
+            .'<span class="ost-opt"><b>Confidential?</b> <label><input type="checkbox" name="ticket_confidential" value="1"'.$conf.'> Yes</label></span>'
+            .'<span class="ost-opt"><b>Close Ticket?</b> <label><input type="checkbox" name="ticket_status" value="'.$val.'"'.$close.'> '.$val.' on Reply</label></span>'
+            .'</span>';
+    }
+}
 
 
 
@@ -2961,7 +2974,7 @@ function timingb() {
 
 							   <option value="0" <?=($_POST['e']=='0'?' selected="selected"':'')?>>NO</option>
 
-						   </select>
+						   </select><?php if($__modern) ost_inline_log_opts($ticket,$info); ?>
 
                            <div id="email" style="display:<?=($_POST['e']=='yes'?' block':'none;')?>;">
 
@@ -3035,7 +3048,7 @@ function timingb() {
 
                         
 
-                           <tr><th>Is this message confidential ?&nbsp;</th><td colspan="7"><label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td></tr>         
+                           <?php if(!$__modern){ ?><tr><th>Is this message confidential ?&nbsp;</th><td colspan="7"><label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td></tr><?php } ?>         
 
                            
 
@@ -3047,7 +3060,7 @@ function timingb() {
 
                             
 
-                           <tr><th>Close Ticket?&nbsp;</th><td colspan="7">
+                           <?php if(!$__modern){ ?><tr><th>Close Ticket?&nbsp;</th><td colspan="7">
 
                            			<? $checked=isset($info['ticket_parts_status'])?'checked':'';?>
 
@@ -3055,7 +3068,7 @@ function timingb() {
 
                             		if($ticket->isOpen()){?><label><input type="checkbox" name="ticket_status" id="l_ticket_status" value="Close" <?=$checked?> > Close on Reply</label><? }else{ ?><label><input type="checkbox" name="ticket_status" id="l_ticket_status" value="Reopen" <?=$checked?> > Reopen on Reply</label><? }?></div>
 
-                           </td></tr>
+                           </td></tr><?php } ?>
 
                            
 
@@ -3360,7 +3373,7 @@ function timingb() {
 
                            <tr><th>Work Performed&nbsp;</th><td colspan="6" align="right"><textarea id="description" name="description" rows="6" cols="70"><?=$_POST['description']?></textarea></td></tr>
 
-                           <tr><th>Email Work Performed to the client?&nbsp;</th><td colspan="6"><select name="e" style="float:left; width:100px;" tabindex="30" onChange="if (this.options[this.selectedIndex].value=='yes') { document.getElementById('email').style.display='inline';document.getElementById('email').focus();} else document.getElementById('email').style.display='none';"><option value="0" <?=($_POST['e']!='yes'?' selected="selected"':'')?>>NO</option><option value="yes" <?=($_POST['e']=='yes'?' selected="selected"':'')?>>YES</option></select>
+                           <tr><th>Email Work Performed to the client?&nbsp;</th><td colspan="6"><select name="e" style="float:left; width:100px;" tabindex="30" onChange="if (this.options[this.selectedIndex].value=='yes') { document.getElementById('email').style.display='inline';document.getElementById('email').focus();} else document.getElementById('email').style.display='none';"><option value="0" <?=($_POST['e']!='yes'?' selected="selected"':'')?>>NO</option><option value="yes" <?=($_POST['e']=='yes'?' selected="selected"':'')?>>YES</option></select><?php if($__modern) ost_inline_log_opts($ticket,$info); ?>
 
                            <div id="email" style="display:<?=($_POST['e']=='yes'?' block':'none;')?>;">
 
@@ -3406,9 +3419,9 @@ function timingb() {
 
                            </td></tr>
 
-                           <tr><th>Is this message confidential ?&nbsp;</th><td colspan="7"><label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td></tr>
+                           <?php if(!$__modern){ ?><tr><th>Is this message confidential ?&nbsp;</th><td colspan="7"><label><input type="checkbox" name="ticket_confidential" id="l_ticket_confidential" value="1" <?=$_POST['ticket_confidential']?'checked':''?> /> Yes</label></td></tr><?php } ?>
 
-                           <tr><th>Close Ticket?&nbsp;</th><td colspan="7">
+                           <?php if(!$__modern){ ?><tr><th>Close Ticket?&nbsp;</th><td colspan="7">
 
                            			<? $checked=isset($info['ticket_parts_status'])?'checked':'';?>
 
@@ -3416,7 +3429,7 @@ function timingb() {
 
                             		if($ticket->isOpen()){?><label><input type="checkbox" name="ticket_status" id="l_ticket_status" value="Close" <?=$checked?> > Close on Reply</label><? }else{ ?><label><input type="checkbox" name="ticket_status" id="l_ticket_status" value="Reopen" <?=$checked?> > Reopen on Reply</label><? }?></div>
 
-                           </td></tr>
+                           </td></tr><?php } ?>
 
                            <tr><td colspan="76"><p><div style="margin-left: 50px; margin-top: 30px; margin-bottom: 10px;border: 0px;">
 
