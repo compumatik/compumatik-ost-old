@@ -3,9 +3,6 @@ RewriteCond %{HTTPS} off
 RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R,L]
 
 RewriteEngine On
-RewriteRule ^rss/feed/(.+)/(.+)$	/rss/index.php?feedKey=$1&requestType=$2
-RewriteRule ^rss/feed/(.+)$		    /rss/index.php?feedKey=$1
-RewriteRule ^rss/feed/   		    /rss/index.php
 
 # BEGIN cPanel-generated php ini directives, do not edit
 # Manual editing of this file may result in unexpected behavior.

@@ -12,10 +12,6 @@ if(!defined('OSTSCPINC') || !is_object($thisuser)) die('Kwaheri');
         <td>&nbsp;<?=$thisuser->getUserName()?></td>
     </tr>
     <tr>
-        <td valign="top">RSS Feed:</td>
-        <td><?=$_SERVER['SERVER_NAME']?>/rss/feed/<?=md5($thisuser->getId())?></td>
-    </tr>
-    <tr>
         <td>First Name:</td>
         <td><input type="text" name="firstname" value="<?=$rep['firstname']?>">
             &nbsp;<font class="error">*&nbsp;<?=$errors['firstname']?></font></td>

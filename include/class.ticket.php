@@ -46,15 +46,6 @@ if(!class_exists('Banlist')) include_once(INCLUDE_DIR.'class.banlist.php');
 
 
 
-if ( !function_exists( 'SendToRss' ) ) :
-
-	function SendToRss($type='', $native_id=0, $process='add'){
-
-		return;
-
-	}
-
-endif;
 
 
 
@@ -1000,7 +991,6 @@ class Ticket{
 
       $sql= 'UPDATE '.TICKET_TABLE.' SET staff_id='.db_input($staffId).' WHERE ticket_id='.db_input($this->getId());
 
-	  $rss = SendToRss('ticket', $this->getId(), 'update');
 
       return (db_query($sql)  && db_affected_rows())?true:false;
 
@@ -1603,7 +1593,6 @@ class Ticket{
 
 			
 
-			if($_rss) $rss = SendToRss('message', $msgid);
 
 			
 
@@ -1891,9 +1880,7 @@ class Ticket{
 
 				
 
-			if($canalert && $_rss) $rss = SendToRss('response', $resp_id);
 
-			elseif($_rss) $rss = SendToRss('timelog', $resp_id);
 
 				
 
@@ -2122,7 +2109,6 @@ class Ticket{
 
 			
 
-			if($_rss) $rss = SendToRss('note', $id);
 
 			
 
@@ -2400,7 +2386,6 @@ class Ticket{
 
 		/*if(db_query('UPDATE '.TICKET_TABLE.' SET status = "deleted" WHERE ticket_id='.$this->getId()) && db_affected_rows()):*/
 
-			//$rss = SendToRss('delete', $this->getId());
 
             return TRUE;
 
@@ -2992,7 +2977,6 @@ class Ticket{
 
 		
 
-				 $rss = SendToRss('ticket', $this->getId(), 'update');
 
 				 
 
@@ -3340,7 +3324,6 @@ $phone      = isset($var['phone'])      ? $var['phone']           : '';
 
 			
 
-			$rss = SendToRss('ticket', $id);
 
 		
 

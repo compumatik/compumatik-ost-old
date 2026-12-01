@@ -188,7 +188,6 @@ if ($_SERVER['REMOTE_ADDR'] == "45.129.136.33" || $_SERVER['REMOTE_ADDR'] == "14
    define('TIME_WORKING_TABLE',TABLE_PREFIX.'working');
    define('TICKET_SCHEDULE_TABLE',TABLE_PREFIX.'ticket_schedule');
    define('STATUS_TABLE',TABLE_PREFIX.'working_status');
-   define('RSS_TABLE',TABLE_PREFIX.'rss');
    define('SURVEY_TABLE',TABLE_PREFIX.'compumatik_survey');
    define('SURVEY_OPTIONS_TABLE',TABLE_PREFIX.'compumatik_survey_options');
    define('KBASE_TABLE',TABLE_PREFIX.'kbase');

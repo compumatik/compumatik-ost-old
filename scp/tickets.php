@@ -171,7 +171,6 @@ if($_POST && !$errors):
 
 			else{ 
 
-				$rss = SendToRss('specialnote', $ticket->getId());
 
 				header("location:tickets.php?id=".$_POST['ticket_id']."&msg=Special Note Posted#specialnote");
 
@@ -804,7 +803,6 @@ if($_POST && !$errors):
 
 				
 
-				@SendToRss('response', $respId, 'update');
 
 				
 
@@ -1386,7 +1384,6 @@ if($_POST && !$errors):
 
             endswitch;
 
-			if($ticket != null) $rss = SendToRss('ticket', $ticket->getId(), 'update');
 
             break;
 

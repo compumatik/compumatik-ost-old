@@ -655,9 +655,6 @@ if($_POST && $_REQUEST['t'] && !$errors):
 						if(db_query($sql) && db_query($sql2)) {
 							$msg='Log '.$_POST['log_id'].' updated successfully';
 							
-							//RSS
-							$sql3 = "SELECT sent, response_id FROM ".TICKET_RESPONSE_TABLE." WHERE log_id = ".db_input($_POST['log_id']);
-							if(($resp3=db_query($sql3)) && db_num_rows($resp3) && list($sent, $response_id)=db_fetch_row($resp3)) $rss = SendToRss($sent?'response':'timelog', $response_id, 'update');
 							
 							if($_POST['new_ticket_id']!=$_POST['current_ticket_id']&&$_POST['current_ticket_id']&&$_POST['new_ticket_id']) Sys::log(LOG_DEBUG,'Timelog moved (admin)', 'new_ticket_id: '.$_POST['new_ticket_id'].'; old_ticket_id: '.$_POST['current_ticket_id'].'; old_msg_id: '.$_POST['current_msg_id']);
 						
