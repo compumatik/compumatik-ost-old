@@ -226,6 +226,8 @@ body {
 .ost-modern label.ost-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ost-modern label.ost-pill:has(input:checked) { background: var(--ost-blue); border-color: var(--ost-blue); color: #FFFFFF; }
 .ost-modern label.ost-pill:has(input:focus-visible) { outline: 2px solid var(--ost-orange); outline-offset: 2px; }
+.ost-modern .ost-gap { display: none; }
+.ost-modern #time1, .ost-modern #time2, .ost-modern #time1b, .ost-modern #time2b { margin: 6px 0 4px 24px; }
 .ost-modern input[type=file] { font-size: 13px; }
 .ost-modern input[type=file]::file-selector-button { height: 34px; padding: 0 14px; margin-right: 10px; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; color: var(--ost-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .ost-modern input[type=file]::file-selector-button:hover { border-color: var(--ost-blue); }
