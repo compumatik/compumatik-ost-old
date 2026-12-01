@@ -568,7 +568,8 @@ function getWorking($ticketid=0){
 
 	if(!$ticketid) return;
 
-	$staff_id = db_query('SELECT staff_id FROM '.TIME_WORKING_TABLE.' WHERE ticket_id="'.$ticketid.'" ');
+	$staff = null;
+	$staff_id = db_query('SELECT staff_id FROM '.TIME_WORKING_TABLE.' WHERE ticket_id="'.(int)$ticketid.'" ');
 
 	while($ligne = mysqli_fetch_array($staff_id)) $staff = $ligne['staff_id'];
 
@@ -591,77 +592,58 @@ function getMonthTotalTime($id=0){
 }
 
 function getTotalTime($id=0){ 
-
+	global $__total_time_prefetch;
+	$id = (int)$id;
 	if(!$id) return;
-
+	$gen = $GLOBALS['__db_writes'] ?? 0;
+	if(isset($__total_time_prefetch['rows'][$id]) && $__total_time_prefetch['gen'] === $gen) {
+		$rows = $__total_time_prefetch['rows'][$id];
+	} else {
+		$rows = array();
+		$logs = db_query('SELECT id, timein, timeout FROM '.TIME_LOG_TABLE.' WHERE ticket_id='.$id.' ORDER BY id ASC');
+		while($logs && ($ligne = mysqli_fetch_assoc($logs))) $rows[] = $ligne;
+	}
 	$total_duration='00h 00min';
-
-	$logs=db_query('SELECT id, timein, timeout FROM '.TIME_LOG_TABLE.' WHERE ticket_id="'.$id.'" ORDER BY ticket_id ASC');
-
-	while($ligne = mysqli_fetch_array($logs)) $total_duration = duration($ligne['timein'], $ligne['timeout'], $total_duration);
-
+	foreach($rows as $ligne) $total_duration = duration($ligne['timein'], $ligne['timeout'], $total_duration);
 	return $total_duration;
+}
 
+/* Load the time logs of many tickets in ONE query (ticket list), so getTotalTime() needs none. */
+function prefetchTotalTimes($ids){
+	global $__total_time_prefetch;
+	$ids = array_values(array_unique(array_filter(array_map('intval', (array)$ids))));
+	$rows = array_fill_keys($ids, array());
+	if($ids) {
+		$logs = db_query('SELECT id, ticket_id, timein, timeout FROM '.TIME_LOG_TABLE.' WHERE ticket_id IN ('.implode(',', $ids).') ORDER BY id ASC');
+		while($logs && ($ligne = mysqli_fetch_assoc($logs))) $rows[(int)$ligne['ticket_id']][] = $ligne;
+	}
+	$__total_time_prefetch = array('gen' => $GLOBALS['__db_writes'] ?? 0, 'rows' => $rows);
 }
 
 function getClientAlert($id=0){ 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT referral FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" AND status<>"2" AND status<>"3" ');
-
-	list($name)=db_fetch_row($res);
-
-	return $name;
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	if(!$c || $c['status']=='2' || $c['status']=='3') return null;
+	return $c['referral'];
 }
 
 function getClientVoIP($id=0){ 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT voip FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($voip)=db_fetch_row($res);
-
-	return $voip;
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	return $c ? $c['voip'] : null;
 }
 
 function getClientGuardz($id=0){ 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT guardz FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($guardz)=db_fetch_row($res);
-
-	return $guardz;
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	return $c ? $c['guardz'] : null;
 }
 
 function getClientStorage($id=0){ 
-
-	if(!$id) return '0';
-
-	$res=db_query('SELECT storage FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($storage)=db_fetch_row($res);
-
-	return $storage ? $storage : '0';
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	return ($c && $c['storage']) ? $c['storage'] : '0';
 }
 
 function getReasonName($id=0) { 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT reason_name FROM '.LOG_REASON_TABLE.' WHERE reason_id="'.$id.'" ');
-
-	list($name)=db_fetch_row($res);
-
-	return $name;
-
+	$r = db_cached_row(LOG_REASON_TABLE, 'reason_id', $id);
+	return $r ? $r['reason_name'] : null;
 }
 
 function getStaffList($staff_id=0){
@@ -739,13 +721,8 @@ function getContactEmailList($client_id=0, $default=0, $all=false){
 }
 
 function getStaffEmail($staff_id){
-
-	$query = db_query('SELECT email FROM '.STAFF_TABLE.' WHERE staff_id = "'.$staff_id.'"');
-
-	list($email)=db_fetch_row($query);
-
-	return $email;
-
+	$st = db_cached_row(STAFF_TABLE, 'staff_id', $staff_id);
+	return $st ? $st['email'] : null;
 }
 
 function isStaffManager($staff_id){
@@ -759,23 +736,15 @@ function isStaffManager($staff_id){
 }
 
 function getStaffName($staff_id){
-
-	$query = db_query('SELECT firstname, lastname FROM '.STAFF_TABLE.' WHERE staff_id = "'.$staff_id.'"');
-
-	list($firstname, $lastname)=db_fetch_row($query);
-
+	$st = db_cached_row(STAFF_TABLE, 'staff_id', $staff_id);
+	$firstname = $st ? (string)$st['firstname'] : ''; $lastname = $st ? (string)$st['lastname'] : '';
 	return ucwords($firstname).' '.ucwords(substr($lastname, 0, 1)).(substr($lastname, 0, 1)?'.':'');
-
 }
 
 function getStaffFullName($staff_id){
-
-	$query = db_query('SELECT firstname, lastname FROM '.STAFF_TABLE.' WHERE staff_id = "'.$staff_id.'"');
-
-	list($firstname, $lastname)=db_fetch_row($query);
-
+	$st = db_cached_row(STAFF_TABLE, 'staff_id', $staff_id);
+	$firstname = $st ? (string)$st['firstname'] : ''; $lastname = $st ? (string)$st['lastname'] : '';
 	return ucwords($firstname).' '.ucwords($lastname);
-
 }
 
 
@@ -1041,39 +1010,20 @@ function getAccountList($id=NULL, $staff=NULL) {
 }
 
 function getAccountId($id=0) { 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT account_id FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($name)=db_fetch_row($res);
-
-	return strtoupper($name);
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	return $c ? strtoupper((string)$c['account_id']) : null;
 }
 
 function getAccountName($id=0) { 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT account_name FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($name)=db_fetch_row($res);
-
-	return strtoupper($name);
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	return $c ? strtoupper((string)$c['account_name']) : null;
 }
 
 function getAccountTel($id=0) { 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT phone1, phone2 FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($phone1, $phone2)=db_fetch_row($res);
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	if(!$c) return null;
+	$phone1 = (string)$c['phone1']; $phone2 = (string)$c['phone2'];
 	return strtoupper($phone1).($phone1 && $phone2 ? ', '.strtoupper($phone2) : strtoupper($phone2));
-
 }
 
 function getAccountDistance($id=0) {
@@ -1105,15 +1055,8 @@ function getContact($id=0, $email='') {
 }
 
 function getAccountContract($id=0) { 
-
-	if(!$id) return;
-
-	$res=db_query('SELECT contract_id FROM '.CLIENT_TABLE.' WHERE client_id="'.$id.'" ');
-
-	list($contract_id)=db_fetch_row($res);
-
-	return strtoupper($contract_id);
-
+	$c = db_cached_row(CLIENT_TABLE, 'client_id', $id);
+	return $c ? strtoupper((string)$c['contract_id']) : null;
 }
 
 function getAccountContracts($id=0) { 
@@ -1621,29 +1564,15 @@ function getStaffStatusMenu(){
 }
 
 function getWorkStatus($id){
-
 	if(!$id) return '-';
-
-	$query = db_query('SELECT description FROM '.STATUS_TABLE.' WHERE id = "'.$id.'"');
-
-	$ligne = mysqli_fetch_array($query);
-
-	return $ligne['description'];
-
+	$r = db_cached_row(STATUS_TABLE, 'id', $id);
+	return $r ? $r['description'] : null;
 }
 
 function getWorkColor($id){
-
 	if(!$id) return 'none';
-
-	$query = db_query('SELECT color FROM '.STATUS_TABLE.' WHERE id = "'.$id.'"');
-
-	$ligne = mysqli_fetch_array($query);
-
-	if($ligne['color']) return $ligne['color'];
-
-	else return '#090';
-
+	$r = db_cached_row(STATUS_TABLE, 'id', $id);
+	return ($r && $r['color']) ? $r['color'] : '#090';
 }
 
 //function SendToRss($type='', $native_id=0, $client_id=0, $client_name='', $ticket_id=0, $ticketID=0, $subject='', $content='', $creator='', $fullname='', $onbehalfof='', $staff_id=0, $staff_name='', $status='', $working_status=''){

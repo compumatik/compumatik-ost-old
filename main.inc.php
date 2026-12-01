@@ -118,6 +118,19 @@ if ($_SERVER['REMOTE_ADDR'] == "45.129.136.33" || $_SERVER['REMOTE_ADDR'] == "14
     require(INCLUDE_DIR.'class.format.php'); //format helpers
     require(INCLUDE_DIR.'class.validator.php'); //Class to help with basic form input validation...please help improve it.
     include(INCLUDE_DIR.'mysql.php');
+    if(defined('PERF_LOG') && PHP_SAPI!=='cli') {
+        $GLOBALS['__perf_t0'] = $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true);
+        register_shutdown_function(function(){
+            $p = $GLOBALS['__db_perf'] ?? array('n'=>0,'t'=>0,'slow'=>array(),'dup'=>array());
+            $repeats = 0; foreach($p['dup'] as $c) if($c>1) $repeats += $c-1;
+            $line = sprintf("%s %s %s total=%dms db=%dms queries=%d repeated=%d mem=%dKB%s\n",
+                date('Y-m-d H:i:s'), $_SERVER['REQUEST_METHOD'] ?? '-',
+                preg_replace('/[^\x20-\x7e]/','?',substr($_SERVER['REQUEST_URI'] ?? '-',0,200)),
+                (microtime(true)-$GLOBALS['__perf_t0'])*1000, $p['t']*1000, $p['n'], $repeats,
+                memory_get_peak_usage()/1024, $p['slow'] ? ' slow: '.implode(' || ',$p['slow']) : '');
+            @file_put_contents(PERF_LOG, $line, FILE_APPEND|LOCK_EX);
+        });
+    }
  
     #CURRENT EXECUTING SCRIPT.
     define('THISPAGE',Misc::currentURL());

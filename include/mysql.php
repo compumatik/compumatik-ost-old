@@ -66,6 +66,40 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
 		return preg_replace('/^(\s*\(?\s*)SELECT\b(?!\s+DISTINCT\b)/i', '$1SELECT DISTINCT', $query, 1);
 	}
 
+	/* Count write queries so request caches (db_cached_row, total-time prefetch) refresh after a save. */
+	function db_note_write($query){
+		if(!preg_match('/^\\s*\\(?\\s*(SELECT|SHOW|EXPLAIN|DESCRIBE|SET\\s)/i', $query))
+			$GLOBALS['__db_writes'] = ($GLOBALS['__db_writes'] ?? 0) + 1;
+	}
+
+	/* Per-request query stats (only logged when PERF_LOG is defined; see main.inc.php). */
+	function db_perf_record($query, $secs){
+		$p =& $GLOBALS['__db_perf'];
+		if(!$p) $p = array('n'=>0,'t'=>0.0,'slow'=>array(),'dup'=>array());
+		$p['n']++; $p['t'] += $secs;
+		$k = md5($query); $p['dup'][$k] = ($p['dup'][$k] ?? 0) + 1;
+		if(defined('PERF_TRACE')) { $sh = preg_replace(array('/"[^"]*"|\'[^\']*\'/','/\\b\\d+\\b/','/\\s+/'), array('?','N',' '), substr($query,0,200)); $p['shape'][$sh] = ($p['shape'][$sh] ?? 0) + 1; }
+		if($secs > 0.05 && count($p['slow']) < 5)
+			$p['slow'][] = round($secs*1000).'ms '.substr(preg_replace('/\\s+/',' ',$query),0,300);
+	}
+
+	/* Request-scoped cache for small lookups (client/staff/status rows).
+	   Any write query (INSERT/UPDATE/DELETE...) invalidates it, so a page that
+	   saves something and then displays it always sees fresh data. */
+	function db_cached_row($table, $keycol, $id){
+		static $cache = array();
+		$id = (int)$id;
+		if($id <= 0) return null;
+		$gen = $GLOBALS['__db_writes'] ?? 0;
+		$k = $table.'|'.$keycol.'|'.$id;
+		if(!isset($cache[$k]) || $cache[$k][0] !== $gen) {
+			$res = db_query('SELECT * FROM '.$table.' WHERE '.$keycol.'='.$id.' LIMIT 1');
+			$row = $res ? db_fetch_array($res) : null;
+			$cache[$k] = array($GLOBALS['__db_writes'] ?? 0, $row ?: null);
+		}
+		return $cache[$k][1];
+	}
+
 	function db_query($query, $database="",$conn=""){
         global $cfg; 
 		global $dblink;
@@ -73,6 +107,7 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
 		if(!$query) return; 
 		
 		$query = db_add_distinct($query);
+		db_note_write($query);
 		
 		if($conn){ /* connection is provided*/
             //olfak$response=($database)?mysql_db_query($database,$query,$conn):mysqli_query($conn, $query);
@@ -81,7 +116,9 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
    	    }else{
             //olfak$response=($database)?mysql_db_query($database,$query):mysqli_query($dblink, $query);
 			if(!$dblink){ $dblink = db_connect(DBHOST,DBUSER,DBPASS); db_select_database(DBNAME); }
+			$t0=microtime(true);
 			$response=mysqli_query($dblink, $query);
+			db_perf_record($query, microtime(true)-$t0);
    	    } 
                 
         if(!$response) { //error reporting
@@ -100,6 +137,7 @@ mysqli_report(MYSQLI_REPORT_OFF); // PHP 8.1+ default is to throw; old code expe
 		if(!$query) return; 
 		
 		$query = db_add_distinct($query);
+		db_note_write($query);
 		
 		$dblink2 = mysqli_connect(DBHOST,DBUSER,DBPASS);
         mysqli_select_db($dblink2, DBNAME);
