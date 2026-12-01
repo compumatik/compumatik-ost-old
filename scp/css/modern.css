@@ -122,6 +122,16 @@ body {
 .ost-modern table.dtable td.c-subj a { font-weight: 500; }
 .ost-modern table.dtable th:first-child, .ost-modern table.dtable td:first-child { width: 1%; }
 
+/* ticket page tabs (Post Reply, Time Log, 3rd Party, Notes, Transfer, Assign...) */
+.ost-modern ul.tabbernav { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0 6px; border-bottom: 1px solid var(--ost-line); background: #FFFFFF; border-radius: 12px 12px 0 0; border: 1px solid var(--ost-line); border-bottom-color: var(--ost-line); }
+.ost-modern ul.tabbernav li { display: block; margin: 0; }
+.ost-modern ul.tabbernav li a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 14px; margin: 0; border: 0 !important; border-bottom: 3px solid transparent !important; background: transparent !important; color: var(--ost-muted) !important; font-weight: 600; font-size: 14px; text-decoration: none !important; border-radius: 0; }
+.ost-modern ul.tabbernav li a:hover { color: var(--ost-ink) !important; background: #F8FAFC !important; }
+.ost-modern ul.tabbernav li.tabberactive a, .ost-modern ul.tabbernav li.tabberactive a:hover { color: var(--ost-blue-dark) !important; border-bottom-color: var(--ost-blue) !important; background: transparent !important; }
+.ost-modern .tabberlive { margin-top: 16px; }
+.ost-modern .tabberlive .tabbertab { background: #FFFFFF; border: 1px solid var(--ost-line) !important; border-top: 0 !important; border-radius: 0 0 12px 12px; padding: 16px 18px !important; }
+.ost-modern .tabberlive .tabbertab h2 { display: none; }   /* the tab already shows the title */
+
 /* compact quick search */
 .ost-search { margin: 0 0 14px; }
 .ost-search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
