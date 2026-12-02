@@ -6,7 +6,7 @@ if(!defined('OSTSCPINC') || !@$thisuser->isStaff()) die('Access Denied');
 //Get ready for some deep shit..(I admit..this could be done better...but the shit just works... so shutup for now).
 
 
-$msg = $_GET['msg'] ? $_GET['msg'] : '';
+$msg = $_GET['msg'] ? Format::htmlchars($_GET['msg']) : ''; // escaped: was echoed raw (XSS)
 $_GET['msg'] = '';
 
 
@@ -69,6 +69,12 @@ switch(strtolower($_REQUEST['status'])){ //Status is overloaded
 
         $status='closed';
 
+        break;
+
+    case 'snoozed': // Modern look: tickets hidden until later
+        $status='open';
+        $showsnoozed=true;
+        $results_type='Snoozed Tickets';
         break;
 
     case 'overdue':
@@ -243,6 +249,19 @@ if($staffId && ($staffId==$thisuser->getId())) { //Staff's assigned tickets.
 
 
 
+// Modern look: snoozed tickets stay out of the lists until their time; ?ws= filters on Work Status
+$cm_modern = defined('UI_MODERN') && UI_MODERN;
+if($cm_modern) {
+    require_once(INCLUDE_DIR.'class.cmfeatures.php');
+    if(!empty($showsnoozed))
+        $qwhere.=CM::sqlOnlySnoozed();
+    elseif(!$search && !strcasecmp((string)$status,'open'))
+        $qwhere.=CM::sqlNotSnoozed();
+    if(!empty($_REQUEST['ws']) && ctype_digit((string)$_REQUEST['ws'])) {
+        $qwhere.=' AND ticket.working_status='.(int)$_REQUEST['ws'];
+        $qstr.='&ws='.(int)$_REQUEST['ws'];
+    }
+}
 //Show assigned?? Admin can not be limited. Dept managers see all tickets within the dept.
 
 if(!$cfg->showAssignedTickets() && !$thisuser->isadmin()) {
@@ -506,7 +525,7 @@ $page=($_GET['p'] && is_numeric($_GET['p']))?$_GET['p']:1;
 
 
 
-$qselect = 'SELECT DISTINCT ticket.ticket_id,ticketID,ticket.dept_id,ticket.staff_id,ticket.client_id,ticket.email,ticket.subject,ticket.working_status,ticket.flatrate,name,dept_name,dept_color,ticket.status,ticket.source,ticket.isoverdue,ticket.isanswered,ticket.created,client.account_name,pri.* ';
+$qselect = 'SELECT DISTINCT ticket.ticket_id,ticketID,ticket.dept_id,ticket.staff_id,ticket.client_id,ticket.email,ticket.subject,ticket.working_status,ticket.flatrate,name,dept_name,dept_color,ticket.status,ticket.source,ticket.isoverdue,ticket.isanswered,ticket.created,ticket.lastmessage,ticket.lastresponse,client.account_name,pri.* ';
 
 $qfrom=' FROM '.TICKET_TABLE.' ticket '.
 
@@ -910,6 +929,41 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 </script>
 
 <!-- SEARCH FORM END -->
+<?php if($cm_modern) {
+    $cm_views = CM::views($thisuser->getId());
+    $cm_curq = CM::cleanViewQuery($_SERVER['QUERY_STRING'] ?? '');
+?>
+<div class="cm-views" aria-label="Saved views">
+    <span class="cm-views-label">My views</span>
+    <?php foreach($cm_views as $v) { $on = ($v['query'] === $cm_curq); ?>
+        <span class="cm-view<?=$on?' on':''?>"><a href="tickets.php<?=$v['query']!==''?'?'.CM::h($v['query']):''?>"><?=CM::h($v['name'])?></a><button type="button" title="Delete this view" aria-label="Delete view <?=CM::h($v['name'])?>" onclick="cmViewDelete(<?=(int)$v['view_id']?>)">&times;</button></span>
+    <?php } ?>
+    <button type="button" class="cm-view-add" onclick="cmViewSave()" title="Save the list you see now (filters, search, sorting) as a button here">+ Save this list as a view</button>
+    <label class="cm-ws-filter">Work status
+        <select onchange="cmWsFilter(this.value)">
+            <option value="">All</option>
+            <?php $cm_wsr = db_query('SELECT id, description FROM '.STATUS_TABLE.' ORDER BY description ASC');
+            while($cm_wsr && ($w = db_fetch_array($cm_wsr))) if($w['id']) echo '<option value="'.(int)$w['id'].'"'.((string)($_REQUEST['ws'] ?? '')===(string)$w['id']?' selected':'').'>'.CM::h($w['description']).'</option>'; ?>
+        </select>
+    </label>
+</div>
+<script>
+function cmAjax(data, ok){ $.ajax({url:'modern.ajax.php', type:'POST', data:data, dataType:'json',
+    success:function(r){ if(r && r.error) alert(r.error); else ok(r); },
+    error:function(x){ var m='Request failed'; try{ m=JSON.parse(x.responseText).error||m; }catch(e){} alert(m); }}); }
+function cmViewSave(){
+    var n = prompt('Name for this view (for example: "Waiting on parts" or "My emergencies"):');
+    if(!n) return;
+    cmAjax({a:'view_save', name:n, query:location.search.replace(/^\?/,'')}, function(){ location.reload(); });
+}
+function cmViewDelete(id){ if(confirm('Delete this view?')) cmAjax({a:'view_delete', view_id:id}, function(){ location.reload(); }); }
+function cmWsFilter(v){
+    var u = new URL(location.href); u.searchParams.delete('p');
+    if(v) u.searchParams.set('ws', v); else u.searchParams.delete('ws');
+    location.href = u.toString();
+}
+</script>
+<?php } ?>
 
 <div style="margin-bottom:20px">
 
@@ -996,6 +1050,10 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
             $ticket_rows = array();
             while ($__trow = db_fetch_array($tickets_res)) $ticket_rows[] = $__trow;
             prefetchTotalTimes(array_column($ticket_rows, 'ticket_id'));
+            if($cm_modern) {
+                $cm_pres = CM::presenceForTickets(array_column($ticket_rows, 'ticket_id'));
+                $cm_snz  = CM::snoozeMap(array_column($ticket_rows, 'ticket_id'));
+            }
             foreach ($ticket_rows as $row) {
 
                 $tag=$row['staff_id']?'assigned':'openticket';
@@ -1054,7 +1112,14 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
 
                     href="tickets.php?id=<?=$row['ticket_id']?>"><?=$subject?></a>
 
-                    &nbsp;<?=$row['attachments']?"<span class='Icon file'>&nbsp;</span>":''?></td>
+                    &nbsp;<?=$row['attachments']?"<span class='Icon file'>&nbsp;</span>":''?>
+                    <?php if($cm_modern) {
+                        echo '<span class="cm-rowchips">';
+                        if(!empty($cm_pres[(int)$row['ticket_id']])) echo '<span class="cm-pres-dot" title="Open now: '.CM::h(implode(', ', $cm_pres[(int)$row['ticket_id']])).'">&#128065; '.CM::h(implode(', ', $cm_pres[(int)$row['ticket_id']])).'</span>';
+                        if(!empty($cm_snz[(int)$row['ticket_id']])) echo '<span class="cm-pill cm-pill-snoozed cm-pill-sm" title="Snoozed">&#9203; '.CM::h(CM::showDb($cm_snz[(int)$row['ticket_id']])).'</span>';
+                        echo CM::slaChip($row);
+                        echo '</span>';
+                    } ?></td>
 
                 <?php if (defined('UI_MODERN') && UI_MODERN) { ?>
                 <td nowrap><span class="ost-label" style="background-color:<?=Format::htmlchars($row['dept_color'] ?: '#EEF2F6')?>"><?=Format::truncate($row['dept_name'],30)?></span></td>
@@ -1205,6 +1270,52 @@ $basic_display=!isset($_REQUEST['advance_search'])?true:false;
         <? }
 
     } ?>
+
+    <?php if($cm_modern && ($canDelete || $canClose) && !empty($num) && $thisuser->canManageTickets()) { ?>
+    <tr><td>
+    <div class="cm-bulkbar" id="cm-bulkbar" hidden role="region" aria-label="Bulk actions">
+        <span class="cm-bulk-count"><b id="cm-bulk-n">0</b> selected</span>
+        <button type="button" class="cm-btn" onclick="cmBulk('assign', -1)">Assign to me</button>
+        <select aria-label="Assign to" onchange="if(this.value){cmBulk('assign', this.value); this.value='';}"><option value="">Assign to&hellip;</option><?=getStaffList(0)?></select>
+        <select aria-label="Set work status" onchange="if(this.value){cmBulk('status', this.value); this.value='';}"><option value="">Work status&hellip;</option>
+            <?php $cm_wsr = db_query('SELECT id, description FROM '.STATUS_TABLE.' ORDER BY description ASC');
+            while($cm_wsr && ($w = db_fetch_array($cm_wsr))) if($w['id']) echo '<option value="'.(int)$w['id'].'">'.CM::h($w['description']).'</option>'; ?>
+        </select>
+        <select aria-label="Set priority" onchange="if(this.value){cmBulk('priority', this.value); this.value='';}"><option value="">Priority&hellip;</option><option value="1">Low</option><option value="2">Normal</option><option value="3">High</option><option value="4">Emergency</option></select>
+        <select aria-label="Snooze" onchange="if(this.value){cmBulk('snooze', this.value); this.value='';}"><option value="">Snooze&hellip;</option><option value="1h">1 hour</option><option value="4h">4 hours</option><option value="tomorrow">Tomorrow 8:00</option><option value="monday">Next Monday 8:00</option><option value="week">In one week</option></select>
+        <span class="cm-bulk-sep"></span>
+        <?php if($canClose) { ?><button type="button" class="cm-btn" onclick="cmBulkSubmit('close','Close the selected tickets?')">Close</button><?php } ?>
+        <button type="button" class="cm-btn cm-btn-ghost" onclick="reset_all(document.forms['tickets']); cmBulkUpdate();">Clear</button>
+    </div>
+    <script>
+    (function(){
+        var f = document.forms['tickets'];
+        function ids(){ return Array.prototype.map.call(f.querySelectorAll('input[name="tids[]"]:checked'), function(c){ return c.value; }); }
+        window.cmBulkUpdate = function(){
+            var n = ids().length;
+            document.getElementById('cm-bulk-n').textContent = n;
+            document.getElementById('cm-bulkbar').hidden = n === 0;
+        };
+        f.addEventListener('change', cmBulkUpdate);
+        f.addEventListener('click', function(e){ if(e.target && e.target.tagName === 'A') setTimeout(cmBulkUpdate, 0); });
+        window.cmBulk = function(op, value){
+            var list = ids(); if(!list.length) return;
+            $.ajax({url:'modern.ajax.php', type:'POST', dataType:'json', data:{a:'bulk', op:op, value:value, tids:list},
+                success:function(r){ if(r.error){ alert(r.error); return; } location.href = 'tickets.php?' + location.search.replace(/^\?/,'').replace(/(^|&)msg=[^&]*/,'') + '&msg=' + encodeURIComponent(r.done + ' of ' + r.total + ' tickets updated'); },
+                error:function(x){ var m='Request failed'; try{ m=JSON.parse(x.responseText).error||m; }catch(e){} alert(m); }});
+        };
+        window.cmBulkSubmit = function(name, question){
+            var b = f.querySelector('input[type=submit][name="'+name+'"]');
+            if(!b){ alert('Not available on this list'); return; }
+            if(!confirm(question)) return;
+            var h = document.createElement('input'); h.type='hidden'; h.name=name; h.value='1'; f.appendChild(h);
+            f.submit();
+        };
+        cmBulkUpdate();
+    })();
+    </script>
+    </td></tr>
+    <?php } ?>
 
     </form>
 

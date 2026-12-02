@@ -1,0 +1,9 @@
+{
+    "name": "compumatik/ost-anthropic",
+    "description": "Anthropic PHP SDK for the Claude AI ticket tab (include/class.cmfeatures.php)",
+    "require": {
+        "php": ">=8.1",
+        "anthropic-ai/sdk": "^1.0"
+    },
+    "config": { "optimize-autoloader": true }
+}

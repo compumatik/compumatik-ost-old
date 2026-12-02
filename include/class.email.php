@@ -136,6 +136,9 @@ class Email {
     function send($to,$subject,$message,$attachment=null, $cc=array(), $usemail = 0) {
         global $cfg;
 
+        // Company signature (Admin > Settings > Modern features), when turned on
+        if(@include_once(INCLUDE_DIR.'class.cmfeatures.php')) $message = CM::applySignature($message, $to);
+
         // SANDBOX: on the test server, capture mail to a log instead of sending it
         if(defined('MAIL_SANDBOX') && MAIL_SANDBOX) {
             @file_put_contents(MAIL_SANDBOX_LOG, sprintf("==== %s\nTO: %s\nSUBJECT: %s\n\n%s\n\n", date('c'), is_array($to)?implode(',',$to):$to, $subject, $message), FILE_APPEND|LOCK_EX);
@@ -262,6 +265,8 @@ class Email {
     //sends emails using native php mail function Email::sendmail( ......);
     //Don't use this function if you can help it.
     static function sendmail($to,$subject,$message,$from) {
+
+        if(@include_once(INCLUDE_DIR.'class.cmfeatures.php')) $message = CM::applySignature($message, $to);
 
         // SANDBOX: on the test server, capture mail to a log instead of sending it
         if(defined('MAIL_SANDBOX') && MAIL_SANDBOX) {

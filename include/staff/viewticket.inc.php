@@ -100,6 +100,7 @@ if($ticket->isOverdue())
     $warn.='&nbsp;&nbsp;<span class="Icon overdueTicket">Marked overdue!</span>';
 
 ?>
+<?php if($__modern) include(STAFFINC_DIR.'modern/ticket_bar.inc.php'); ?>
 
 
 
@@ -495,6 +496,7 @@ if($ticket->isOverdue())
 
 
 
+    <?php if($__modern) { include(STAFFINC_DIR.'modern/client_card.inc.php'); } else { /* Classic client panel */ ?>
     <tr>
 
 
@@ -674,6 +676,7 @@ if($ticket->isOverdue())
 
 
     </tr>
+    <?php } /* end Classic client panel */ ?>
 
     
 
@@ -4076,7 +4079,7 @@ function timingb() {
 
             <?}?>
 
-
+            <?php if($__modern) include(STAFFINC_DIR.'modern/ai_tab.inc.php'); ?>
 
         </div>
 

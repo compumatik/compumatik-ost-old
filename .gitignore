@@ -9,3 +9,7 @@ attachments/
 *.sql.gz
 # schema/data migrations for cutover ARE tracked
 !db/migrations/*.sql
+
+# Anthropic SDK (composer install in include/anthropic)
+include/anthropic/vendor/
+include/anthropic/composer.lock

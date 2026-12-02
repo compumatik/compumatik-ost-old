@@ -26,6 +26,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/modern.css?v=20261202f" media="screen">
+<link rel="stylesheet" href="css/cm-features.css?v=20261202a" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->
@@ -278,7 +279,22 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
             <? } ?>
             </nav>
             <div class="ost-user">
-                <?php if(!defined('ADMINPAGE')) { ?>
+                <?php if(!defined('ADMINPAGE')) {
+                    require_once(INCLUDE_DIR.'class.cmfeatures.php');
+                    foreach(CM::myRunningTimers($thisuser->getId()) as $__t) { ?>
+                <a class="cm-top-timer" href="tickets.php?id=<?=(int)$__t['ticket_id']?>" title="Timer running on #<?=Format::htmlchars($__t['ticketID'].' '.$__t['subject'])?>">&#9201; #<?=Format::htmlchars($__t['ticketID'])?> &middot; <?=CM::span($__t['secs'])?></a>
+                <?php }
+                    $__ment = CM::unseenMentions($thisuser->getId());
+                    if($__ment) { ?>
+                <details class="cm-bell">
+                    <summary aria-label="<?=count($__ment)?> mentions">&#128276;<span class="cm-bell-n"><?=count($__ment)?></span></summary>
+                    <div class="cm-bell-list">
+                        <?php foreach($__ment as $__m) { ?>
+                        <a href="tickets.php?id=<?=(int)$__m['ticket_id']?>#notes"><b><?=Format::htmlchars(CM::staffName($__m['from_staff']))?></b> mentioned you on #<?=Format::htmlchars($__m['ticketID'])?><small><?=Format::htmlchars(mb_substr($__m['excerpt'],0,120))?></small></a>
+                        <?php } ?>
+                    </div>
+                </details>
+                <?php } ?>
                 <?php if($thisuser->canCreateTickets()) { ?><a class="ost-btn ost-btn-primary" href="tickets.php?a=open">+ New ticket</a><?php } ?>
                 <a class="ost-switch" href="theme.php?set=classic&amp;back=<?=urlencode($__self)?>" title="Switch back to the Classic look">Classic look</a>
                 <button type="button" class="ost-switch dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">

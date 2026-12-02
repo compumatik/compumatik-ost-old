@@ -967,6 +967,11 @@ if($_POST && !$errors):
             if(!$errors && $ticket->postNote($_POST['title'],$_POST['note'])){
 
                 $msg='Internal note posted';
+                if(defined('UI_MODERN') && UI_MODERN) { // @mentions (Modern look)
+                    require_once(INCLUDE_DIR.'class.cmfeatures.php');
+                    if(($__m = CM::handleMentions($ticket, $thisuser, $_POST['title'], $_POST['note'])))
+                        $msg.=' - notified: '.implode(', ', array_map(function($x){ return $x['firstname']; }, $__m));
+                }
 
                 if(isset($_POST['ticket_status']) && $_POST['ticket_status']){
 
@@ -1848,6 +1853,17 @@ if($stats['overdue'] && !$thisuser->isHimself()) {
 
 
 $nav->addSubMenu(array('desc'=>'Closed Tickets','title'=>'Closed Tickets', 'href'=>'tickets.php?status=closed', 'iconclass'=>'closedTickets'));
+
+/* Modern look only: snoozed tickets, onsite board, manager dashboard */
+if(defined('UI_MODERN') && UI_MODERN) {
+    require_once(INCLUDE_DIR.'class.cmfeatures.php');
+    $__snz = db_count('SELECT COUNT(*) FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id WHERE ticket.status="open"'.CM::sqlOnlySnoozed()
+        .($thisuser->isHimself() ? ' AND ticket.staff_id='.(int)$thisuser->getId() : ''));
+    $nav->addSubMenu(array('desc'=>'Snoozed ('.(int)$__snz.')','title'=>'Snoozed tickets (hidden from the lists until their time)', 'href'=>'tickets.php?status=snoozed', 'iconclass'=>'Ticket'));
+    $nav->addSubMenu(array('desc'=>'Onsite board','title'=>'Onsite visits schedule', 'href'=>'onsite.php', 'iconclass'=>'Ticket'));
+    if($thisuser->isAdmin() || $thisuser->isManager())
+        $nav->addSubMenu(array('desc'=>'Manager dashboard','title'=>'Manager dashboard', 'href'=>'manager.php', 'iconclass'=>'Ticket'));
+}
 
 
 

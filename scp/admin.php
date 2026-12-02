@@ -68,6 +68,10 @@ if($_POST && $_REQUEST['t'] && !$errors):
     $errors=array(); //do it anyways.
 
     switch(strtolower($_REQUEST['t'])):
+        case 'modern': // Modern-look feature settings
+            require_once(INCLUDE_DIR.'class.cmfeatures.php');
+            require(STAFFINC_DIR.'modern/settings.save.php');
+            break;
 		case 'statuses':
 			foreach($_POST as $cle=>$value){
 				$pieces = explode('_', $cle);
@@ -920,6 +924,7 @@ switch($thistab){
     case 'syslog':
     case 'api':
 	case 'statuses':
+    case 'modern':
         $nav->setTabActive('settings');
         $nav->addSubMenu(array('desc'=>'Preferences','href'=>'admin.php?t=pref','iconclass'=>'preferences'));
         $nav->addSubMenu(array('desc'=>'Attachments','href'=>'admin.php?t=attach','iconclass'=>'attachment'));
@@ -927,6 +932,7 @@ switch($thistab){
         $nav->addSubMenu(array('desc'=>'🔑 API Keys','href'=>'api_key_generator.php','iconclass'=>'api','title'=>'Générateur de clés API'));
         $nav->addSubMenu(array('desc'=>'System Logs','href'=>'admin.php?t=syslog','iconclass'=>'syslogs'));
         $nav->addSubMenu(array('desc'=>'Statuses','href'=>'admin.php?t=statuses','iconclass'=>'closedTickets'));
+        if(defined('UI_MODERN') && UI_MODERN) $nav->addSubMenu(array('desc'=>'Modern features','href'=>'admin.php?t=modern','iconclass'=>'preferences'));
         switch($thistab):
         case 'settings':     
         case 'pref':        
@@ -943,6 +949,9 @@ switch($thistab){
             break;          
         case 'statuses':
             $page='statuses.inc.php';
+            break;
+        case 'modern':
+            $page='modern/settings.inc.php';
         endswitch;
         break;   
     case 'dashboard':

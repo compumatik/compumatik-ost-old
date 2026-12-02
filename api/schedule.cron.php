@@ -38,7 +38,10 @@ $headers .= 'From: <support@compumatik.com>' . "\r\n";
 
 
 //Working Status
-db_query('UPDATE '.TICKET_TABLE.' SET working_status=0, updated=NOW() WHERE working_status>0 AND updated<"'.date("Y-m-d H:i:s", strtotime("-7 day")).'"');
+// (Modern features) while auto-close is on, keep the "Pending Closure" status: api/cm_automation.cron.php closes those tickets
+require_once(INCLUDE_DIR.'class.cmfeatures.php');
+$__keep = CM::setting('autoclose_enabled')==='1' ? ' AND working_status<>'.(int)CM::setting('autoclose_status') : '';
+db_query('UPDATE '.TICKET_TABLE.' SET working_status=0, updated=NOW() WHERE working_status>0'.$__keep.' AND updated<"'.date("Y-m-d H:i:s", strtotime("-7 day")).'"');
 
 
 
