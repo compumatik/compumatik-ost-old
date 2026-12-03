@@ -2,7 +2,7 @@
         
         
 <?php if (defined('UI_MODERN') && UI_MODERN) {
-    /* Modern look: today's time as a card with a timeline (8:00 - 18:00). Same data as the Classic grid. */
+    /* Modern look: today's time as a table (customer, ticket, time, hours, 8:00-17:59 grid). Same data as the Classic grid. */
     $today = date("Y-m-d");
     $total = '';
     $entries = array();
@@ -17,13 +17,31 @@
                            'dur' => duration($l['timein'], $l['timeout']), 'span' => date('H:i', $start).'–'.date('H:i', strtotime($l['timeout'])),
                            'left' => round($left, 2), 'width' => round($width, 2));
     } ?>
-        <?php if ($entries) { // nothing logged today: no line ?>
-        <div class="ost-todayline" aria-label="My time today">
-            <span class="ost-todayline-txt">Today <strong><?=Format::htmlchars($total)?></strong> · <?=count($entries)?> <?=count($entries) > 1 ? 'entries' : 'entry'?></span>
-            <span class="ost-todayline-track">
-                <?php foreach ($entries as $e) { ?><a class="ost-tl-bar" href="tickets.php?id=<?=(int)$e['tid']?>" style="left:<?=$e['left']?>%;width:<?=$e['width']?>%" title="<?=Format::htmlchars($e['span'].' · '.$e['client'].' · #'.$e['num'].' · '.$e['dur'])?>"></a><?php } ?>
-            </span>
-            <span class="ost-todayline-scale">8:00–18:00</span>
+        <?php if ($entries) { // nothing logged today: no table ?>
+        <div class="ost-daylog" aria-label="My time today">
+        <table class="ost-daylog-table">
+            <thead><tr>
+                <th class="dl-client">Customer</th><th class="dl-ticket">Ticket</th><th class="dl-span">Time</th><th class="dl-hours">Hours</th>
+                <th class="dl-grid"><span class="dl-hours-head"><?php for ($i = 8; $i <= 17; $i++) echo '<span>'.$i.':00</span>'; ?></span></th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($entries as $e) { ?>
+            <tr>
+                <td class="dl-client"><?=Format::htmlchars($e['client'])?></td>
+                <td class="dl-ticket"><a href="tickets.php?id=<?=(int)$e['tid']?>">#<?=Format::htmlchars($e['num'])?></a></td>
+                <td class="dl-span"><?=Format::htmlchars($e['span'])?></td>
+                <td class="dl-hours"><?=Format::htmlchars($e['dur'])?></td>
+                <td class="dl-grid"><span class="dl-track"><a class="dl-bar" href="tickets.php?id=<?=(int)$e['tid']?>" style="left:<?=$e['left']?>%;width:<?=$e['width']?>%" title="<?=Format::htmlchars($e['span'].' · '.$e['client'].' · #'.$e['num'].' · '.$e['dur'])?>"></a></span></td>
+            </tr>
+            <?php } ?>
+            </tbody>
+            <tfoot><tr>
+                <td class="dl-client"><?=count($entries)?> <?=count($entries) > 1 ? 'entries' : 'entry'?></td>
+                <td class="dl-ticket" colspan="2"><?=Format::htmlchars($today)?></td>
+                <td class="dl-hours"><strong><?=Format::htmlchars($total)?></strong></td>
+                <td></td>
+            </tr></tfoot>
+        </table>
         </div>
         <?php } ?>
 <?php } else { ?>

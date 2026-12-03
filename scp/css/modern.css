@@ -595,3 +595,27 @@ html[data-theme="dark"] .ost-modern [style*="color:#C00"], html[data-theme="dark
 
 /* user (initials) menu always at the far right, also when the tabs wrap (admin area) */
 .ost-user { margin-left: auto; }
+
+/* Modern: today's time log table (customer / ticket / hours / 8:00-17:59 grid), like the Classic grid */
+.ost-daylog { margin: 0 0 12px; background: var(--ost-card); border: 1px solid var(--ost-line); border-radius: 10px; overflow-x: auto; }
+.ost-daylog-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ost-daylog-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ost-muted); padding: 7px 10px; border-bottom: 1px solid var(--ost-line); white-space: nowrap; }
+.ost-daylog-table td { padding: 5px 10px; border-bottom: 1px solid var(--ost-rowline); white-space: nowrap; color: var(--ost-ink); }
+.ost-daylog-table tfoot td { border-bottom: 0; color: var(--ost-muted); }
+.ost-daylog-table tfoot strong { color: var(--ost-blue-dark); }
+.ost-daylog-table .dl-client { width: 1%; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.ost-daylog-table .dl-ticket, .ost-daylog-table .dl-span, .ost-daylog-table .dl-hours { width: 1%; }
+.ost-daylog-table .dl-hours { text-align: right; }
+.ost-daylog-table td.dl-ticket a { color: var(--ost-blue-dark); font-weight: 600; text-decoration: none; }
+.ost-daylog-table td.dl-ticket a:hover { text-decoration: underline; }
+.ost-daylog-table .dl-grid { min-width: 420px; width: 100%; }
+.dl-hours-head { display: flex; }
+.dl-hours-head span { flex: 1 1 0; border-left: 1px solid var(--ost-line); padding-left: 4px; }
+.dl-track { display: block; position: relative; height: 16px; border-radius: 4px; background: repeating-linear-gradient(90deg, transparent 0 calc(2.5% - 1px), #EEF1F5 calc(2.5% - 1px) 2.5%), repeating-linear-gradient(90deg, #F8FAFC 0 calc(10% - 1px), #CBD5E1 calc(10% - 1px) 10%); }
+.dl-track .dl-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: #6BB33C; }
+.dl-track .dl-bar:hover { background: var(--ost-orange); }
+.ost-modern td.ost-toprow .ost-daylog { margin: 0 0 6px; }
+html[data-theme="dark"] .ost-daylog { background: var(--ost-card); }
+html[data-theme="dark"] .ost-daylog-table th { border-bottom-color: var(--ost-line); }
+html[data-theme="dark"] .ost-daylog-table td { border-bottom-color: var(--ost-line); }
+html[data-theme="dark"] .dl-track { background: repeating-linear-gradient(90deg, transparent 0 calc(2.5% - 1px), #243044 calc(2.5% - 1px) 2.5%), repeating-linear-gradient(90deg, #1A2436 0 calc(10% - 1px), #3A475C calc(10% - 1px) 10%); }
