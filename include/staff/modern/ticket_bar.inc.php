@@ -43,6 +43,7 @@ $cm_canEdit = $thisuser->canEditTickets() || ($thisuser->isManager() && $ticket-
             <details class="cm-menu">
                 <summary class="cm-btn" title="Hide this ticket from the lists until later">&#9203; Snooze</summary>
                 <div class="cm-menu-list">
+                    <button type="button" onclick="cmSnooze('15m')">15 minutes</button>
                     <button type="button" onclick="cmSnooze('1h')">1 hour</button>
                     <button type="button" onclick="cmSnooze('4h')">4 hours</button>
                     <button type="button" onclick="cmSnooze('tomorrow')">Tomorrow 8:00</button>

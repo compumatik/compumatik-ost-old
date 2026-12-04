@@ -26,7 +26,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/modern.css?v=20261203a" media="screen">
-<link rel="stylesheet" href="css/cm-features.css?v=20261204a" media="screen">
+<link rel="stylesheet" href="css/cm-features.css?v=20261204b" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->

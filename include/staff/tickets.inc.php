@@ -1282,7 +1282,7 @@ function cmWsFilter(v){
             while($cm_wsr && ($w = db_fetch_array($cm_wsr))) if($w['id']) echo '<option value="'.(int)$w['id'].'">'.CM::h($w['description']).'</option>'; ?>
         </select>
         <select aria-label="Set priority" onchange="if(this.value){cmBulk('priority', this.value); this.value='';}"><option value="">Priority&hellip;</option><option value="1">Low</option><option value="2">Normal</option><option value="3">High</option><option value="4">Emergency</option></select>
-        <select aria-label="Snooze" onchange="if(this.value){cmBulk('snooze', this.value); this.value='';}"><option value="">Snooze&hellip;</option><option value="1h">1 hour</option><option value="4h">4 hours</option><option value="tomorrow">Tomorrow 8:00</option><option value="monday">Next Monday 8:00</option><option value="week">In one week</option></select>
+        <select aria-label="Snooze" onchange="if(this.value){cmBulk('snooze', this.value); this.value='';}"><option value="">Snooze&hellip;</option><option value="15m">15 minutes</option><option value="1h">1 hour</option><option value="4h">4 hours</option><option value="tomorrow">Tomorrow 8:00</option><option value="monday">Next Monday 8:00</option><option value="week">In one week</option></select>
         <span class="cm-bulk-sep"></span>
         <?php if($canClose) { ?><button type="button" class="cm-btn" onclick="cmBulkSubmit('close','Close the selected tickets?')">Close</button><?php } ?>
         <button type="button" class="cm-btn cm-btn-ghost" onclick="reset_all(document.forms['tickets']); cmBulkUpdate();">Clear</button>

@@ -75,6 +75,16 @@ switch ($a) {
         CM::ackSnooze($t->getId(), $me);
         cm_out(array('ok'=>1, 'due'=>CM::dueSnoozes($me)));
 
+    /* ---- To Do page: private box (scope=mine) and shared team box (scope=shared) ---- */
+    case 'todo_get':
+        cm_out(array('todo'=>CM::todoGet(($_POST['scope'] ?? '') === 'shared' ? 0 : $me)));
+
+    case 'todo_save':
+        $owner = ($_POST['scope'] ?? '') === 'shared' ? 0 : $me;
+        list($ok, $row) = CM::todoSave($owner, (string)($_POST['html'] ?? ''), (int)($_POST['version'] ?? 0), $me);
+        if (!empty($row['error'])) cm_out(array('error'=>$row['error']), 400);
+        cm_out(array('ok'=>$ok ? 1 : 0, 'conflict'=>$ok ? 0 : 1, 'todo'=>$row));
+
     /* ---- work timer ---- */
     case 'timer_start':
         $t = cm_ticket($_POST['ticket_id'] ?? 0);

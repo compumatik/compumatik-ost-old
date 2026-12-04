@@ -113,4 +113,15 @@ $__ui = db_cached_row(STAFF_TABLE, 'staff_id', $thisuser->getId());
 define('UI_MODERN', $__ui && ($__ui['ui_theme'] ?? '') === 'modern');
 unset($__ui);
 
+/* Modern look: "To Do" tab right after Directory/Reply (private + shared notes, scp/todo.php) */
+if (UI_MODERN && $nav->ptype == 'staff' && isset($nav->tabs['directory'])) {
+    $__tabs = array();
+    foreach ($nav->tabs as $__k => $__t) {
+        $__tabs[$__k] = $__t;
+        if ($__k == 'directory') $__tabs['todo'] = array('desc'=>'To Do', 'href'=>'todo.php', 'title'=>'My to-do list + the shared team box');
+    }
+    $nav->tabs = $__tabs;
+    unset($__tabs, $__k, $__t);
+}
+
 ?>

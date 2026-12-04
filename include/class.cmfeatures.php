@@ -214,6 +214,7 @@ class CM {
     static function snoozeUntil($choice, $custom = '') {
         $now = time();
         switch ($choice) {
+            case '15m':      $t = $now + 900; break;
             case '1h':       $t = $now + 3600; break;
             case '4h':       $t = $now + 4*3600; break;
             case 'tomorrow': $t = strtotime('tomorrow 08:00', $now); break;
@@ -533,5 +534,84 @@ class CM {
         if (!db_query('UPDATE '.TICKET_TABLE.' SET subject='.self::q($new).', updated=NOW() WHERE ticket_id='.(int)$ticket->getId())) return false;
         $ticket->logActivity('Subject changed', 'Subject changed by '.$staff->getName().'<br>From: '.self::h($old).'<br>To: '.self::h($new), false);
         return true;
+    }
+
+    /* ---------------- To Do (scp/todo.php) ----------------
+       ost_cm_todo: one row per tech (staff_id = the tech, private) + one shared row (staff_id = 0).
+       `version` goes up on every save so two techs can't silently overwrite the shared box. */
+
+    static function todoGet($staffId) {
+        $res = db_query('SELECT staff_id, body, version, updated, updated_by FROM ost_cm_todo WHERE staff_id='.(int)$staffId);
+        $r = ($res && ($r = db_fetch_array($res))) ? $r : null;
+        if (!$r) return array('body'=>'', 'version'=>0, 'updated'=>'', 'by'=>'');
+        return array('body'=>(string)$r['body'], 'version'=>(int)$r['version'],
+                     'updated'=>$r['updated'] ? self::showDb($r['updated']) : '', 'by'=>$r['updated_by'] ? self::staffName($r['updated_by']) : '');
+    }
+
+    /* Save if $version is still the current one; returns array(ok, current row). */
+    static function todoSave($staffId, $html, $version, $by) {
+        $html = self::cleanHtml($html);
+        if (strlen($html) > 1000000) return array(false, array('error'=>'Too long'));
+        $staffId = (int)$staffId; $version = (int)$version;
+        if ($version == 0)
+            db_query('INSERT IGNORE INTO ost_cm_todo (staff_id, body, version, updated, updated_by) VALUES ('.$staffId.','.self::q($html).',1,NOW(),'.(int)$by.')');
+        else
+            db_query('UPDATE ost_cm_todo SET body='.self::q($html).', version=version+1, updated=NOW(), updated_by='.(int)$by
+                .' WHERE staff_id='.$staffId.' AND version='.$version);
+        $ok = db_affected_rows() > 0;
+        return array($ok, self::todoGet($staffId));
+    }
+
+    /* Allow-list HTML cleaner for what the editor sends (the shared box is shown to every tech). */
+    static function cleanHtml($html) {
+        $html = trim((string)$html);
+        if ($html === '') return '';
+        $allowed = array('p','br','b','strong','i','em','u','s','strike','sub','sup','ul','ol','li','a','span','div','font',
+                         'h1','h2','h3','h4','blockquote','pre','code','hr','table','thead','tbody','tr','td','th');
+        $doc = new DOMDocument();
+        libxml_use_internal_errors(true);
+        $doc->loadHTML('<?xml encoding="UTF-8"><div id="cm-root">'.$html.'</div>', LIBXML_NONET);
+        libxml_clear_errors();
+        $root = $doc->getElementById('cm-root');
+        if (!$root) return '';
+        $walk = function($node) use (&$walk, $allowed) {
+            for ($c = $node->firstChild; $c; $c = $next) {
+                $next = $c->nextSibling;
+                if ($c->nodeType == XML_COMMENT_NODE || $c->nodeType == XML_PI_NODE) { $node->removeChild($c); continue; }
+                if ($c->nodeType != XML_ELEMENT_NODE) continue;
+                $tag = strtolower($c->nodeName);
+                if (in_array($tag, array('script','style','iframe','object','embed','form','input','button','textarea','select','svg','math','link','meta','head','title'))) {
+                    $node->removeChild($c); continue;
+                }
+                $walk($c);
+                if (!in_array($tag, $allowed)) {          // unknown tag: keep its content
+                    while ($c->firstChild) $node->insertBefore($c->firstChild, $c);
+                    $node->removeChild($c); continue;
+                }
+                foreach (iterator_to_array($c->attributes) as $at) {
+                    $n = strtolower($at->name); $v = trim($at->value);
+                    $keep = false;
+                    if ($n == 'href' && $tag == 'a') $keep = (bool)preg_match('#^(https?:|mailto:|tel:|/|\#)#i', $v);
+                    elseif ($n == 'style') {
+                        $parts = array();
+                        foreach (explode(';', $v) as $d) {
+                            if (!preg_match('/^\s*(color|background-color|text-align|font-size|font-weight|font-style|text-decoration|padding-left|margin-left)\s*:\s*([#\w\s.,%()-]+)$/i', $d, $m)) continue;
+                            if (preg_match('/url|expression|javascript/i', $m[2])) continue;
+                            $parts[] = strtolower($m[1]).': '.trim($m[2]);
+                        }
+                        if ($parts) { $at->value = implode('; ', $parts); $keep = true; }
+                    }
+                    elseif (in_array($n, array('colspan','rowspan'))) $keep = ctype_digit($v);
+                    elseif ($n == 'color' && $tag == 'font') $keep = (bool)preg_match('/^#?\w+$/', $v);
+                    elseif ($n == 'target' && $tag == 'a') $keep = ($v == '_blank');
+                    if (!$keep) $c->removeAttribute($at->name);
+                }
+                if ($tag == 'a' && $c->hasAttribute('target')) $c->setAttribute('rel', 'noopener noreferrer');
+            }
+        };
+        $walk($root);
+        $out = '';
+        foreach ($root->childNodes as $c) $out .= $doc->saveHTML($c);
+        return $out;
     }
 }

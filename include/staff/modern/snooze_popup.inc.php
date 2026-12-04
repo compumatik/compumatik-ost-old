@@ -49,7 +49,7 @@ $cm_due = CM::dueSnoozes($thisuser->getId());
                  +   '<button type="button" class="cm-btn cm-btn-primary" data-act="ack">OK, got it</button>'
                  +   '<button type="button" class="cm-btn" data-act="open">Open ticket</button>'
                  +   '<select class="cm-btn" data-act="again" aria-label="Snooze again"><option value="">Snooze again&hellip;</option>'
-                 +     '<option value="1h">1 hour</option><option value="4h">4 hours</option><option value="tomorrow">Tomorrow 8:00</option><option value="monday">Next Monday 8:00</option></select>'
+                 +     '<option value="15m">15 minutes</option><option value="1h">1 hour</option><option value="4h">4 hours</option><option value="tomorrow">Tomorrow 8:00</option><option value="monday">Next Monday 8:00</option></select>'
                  + '</div></div>';
         }).join('');
         box.hidden = hiddenByUser;

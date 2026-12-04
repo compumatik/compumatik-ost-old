@@ -252,3 +252,18 @@ a.cm-kpi:hover { border-color: var(--ost-blue); }
 .cm-snoozeup-why { margin: 6px 0 8px; }
 .cm-snoozeup-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-snoozeup-btns select.cm-btn { padding-right: 6px; }
+
+/* ---------- To Do page (scp/todo.php): private box on top, shared team box below ---------- */
+.cm-todo { display: flex; flex-direction: column; gap: 16px; margin: 8px 0 24px; }
+.cm-todo-box { background: var(--ost-card); border: 1px solid var(--ost-line); border-radius: 12px; padding: 12px 14px 14px; }
+.cm-todo-shared { border-color: var(--cm-amber); background: var(--cm-amber-soft); }
+.cm-todo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.cm-todo-head h2 { margin: 0; font: 700 16px Inter, "Segoe UI", sans-serif; color: var(--ost-ink); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cm-todo-shared .cm-todo-head h2 { font-size: 14.5px; }
+.cm-todo-tag { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--ost-blue-soft); color: var(--ost-blue-dark); }
+.cm-todo-tag-team { background: var(--ost-card); color: var(--cm-amber); border: 1px solid var(--cm-amber); }
+.cm-todo-status { font-size: 12px; color: var(--ost-muted); }
+.cm-todo-conflict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border-radius: 8px;
+    background: #FEE2E2; color: #7F1D1D; font-size: 13px; }
+html[data-theme="dark"] .cm-todo-conflict { background: #3B1414; color: #FECACA; }
+.cm-todo .jodit-container { border-radius: 8px; }
