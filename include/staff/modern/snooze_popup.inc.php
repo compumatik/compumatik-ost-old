@@ -83,7 +83,10 @@ $cm_due = CM::dueSnoozes($thisuser->getId());
         var ended = false;
         document.querySelectorAll('.cm-top-snooze[data-until]').forEach(function(a){
             var left = Math.floor((+a.getAttribute('data-until') - Date.now()) / 1000), el = a.querySelector('.cm-cd');
-            if (left <= 0) { a.remove(); ended = true; } else if (el) el.textContent = cd(left);
+            if (left <= 0) { a.remove(); ended = true; return; }
+            // snooze chips: minutes only; seconds + blinking in the last minute
+            if (el) el.textContent = left < 60 ? left + 's' : (left < 3600 ? Math.ceil(left / 60) + 'm' : cd(left));
+            a.classList.toggle('cm-last-min', left < 60);
         });
         if (ended) setTimeout(check, 1500);
         // running work timers in the ticket lists count up

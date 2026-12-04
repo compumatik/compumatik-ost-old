@@ -273,3 +273,7 @@ html[data-theme="dark"] .cm-todo-conflict { background: #3B1414; color: #FECACA;
 /* running work timer in the ticket lists: mine green, another tech's grey-green with their initials */
 .cm-pill-timer { background: var(--cm-green-soft); color: var(--cm-green) !important; font-variant-numeric: tabular-nums; }
 .cm-pill-timer-other { background: transparent; border: 1px solid var(--cm-green); }
+/* snooze chip in its last minute: seconds shown, chip blinks */
+.cm-top-snooze.cm-last-min { animation: cm-blink 1s steps(2, start) infinite; background: var(--cm-violet); color: #fff !important; }
+@keyframes cm-blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .cm-top-snooze.cm-last-min { animation: none; } }
