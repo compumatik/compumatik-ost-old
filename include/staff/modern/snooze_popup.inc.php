@@ -74,6 +74,19 @@ $cm_due = CM::dueSnoozes($thisuser->getId());
         document.querySelectorAll('.cm-top-snooze[data-until]').forEach(function(a){ if (+a.getAttribute('data-until') <= Date.now()) a.remove(); });
         if (!document.hidden) post({a:'snooze_due'}, function(r){ render(r.due); });
     }
+    // live countdown on the top-bar snooze chips; a chip that reaches 0 goes away and the pop-up check runs
+    function cd(s){ function p(n){ return (n < 10 ? '0' : '') + n; }
+        if (s < 60) return s + 's'; if (s < 3600) return Math.floor(s/60) + 'm ' + p(s%60) + 's';
+        if (s < 86400) return Math.floor(s/3600) + 'h ' + p(Math.floor((s%3600)/60)) + 'm';
+        return Math.floor(s/86400) + 'd ' + Math.floor((s%86400)/3600) + 'h'; }
+    setInterval(function(){
+        var ended = false;
+        document.querySelectorAll('.cm-top-snooze[data-until]').forEach(function(a){
+            var left = Math.floor((+a.getAttribute('data-until') - Date.now()) / 1000), el = a.querySelector('.cm-cd');
+            if (left <= 0) { a.remove(); ended = true; } else if (el) el.textContent = cd(left);
+        });
+        if (ended) setTimeout(check, 1500);
+    }, 1000);
     window.cmSnoozeUp = { hide: function(){ hiddenByUser = true; box.hidden = true; }, check: check };
     render(<?=json_encode($cm_due, JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>);
     setInterval(check, 60000);

@@ -26,7 +26,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/modern.css?v=20261204b" media="screen">
-<link rel="stylesheet" href="css/cm-features.css?v=20261204c" media="screen">
+<link rel="stylesheet" href="css/cm-features.css?v=20261204d" media="screen">
 <?php } ?>
 
 <!-- Include the fonts. -->
@@ -288,8 +288,9 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
                     $__snz = CM::mySnoozes($thisuser->getId());
                     foreach(array_slice($__snz, 0, 3) as $__s) {
                         $__u = CM::fromDb($__s['until']);
-                        $__when = date('Y-m-d', $__u) == date('Y-m-d') ? date('H:i', $__u) : (date('Y-m-d', $__u) == date('Y-m-d', strtotime('tomorrow')) ? 'tmrw '.date('H:i', $__u) : date('D H:i', $__u)); ?>
-                <a class="cm-top-snooze" data-until="<?=(int)$__u*1000?>" href="tickets.php?id=<?=(int)$__s['ticket_id']?>" title="Snoozed #<?=Format::htmlchars($__s['ticketID'].' '.$__s['subject'])?> until <?=Format::htmlchars(date('D j M, H:i', $__u))?>">&#9203; #<?=Format::htmlchars($__s['ticketID'])?> &middot; <?=Format::htmlchars($__when)?></a>
+                        $__client = trim((string)$__s['account_name']) !== '' ? strtoupper($__s['account_name']).($__s['name'] ? ' ('.$__s['name'].')' : '') : (string)$__s['name'];
+                        $__tip = $__client."\n#".$__s['ticketID'].' '.$__s['subject']."\nSnoozed until ".date('D j M, H:i', $__u); ?>
+                <a class="cm-top-snooze" data-until="<?=(int)$__u*1000?>" href="tickets.php?id=<?=(int)$__s['ticket_id']?>" title="<?=Format::htmlchars($__tip)?>">&#9203; #<?=Format::htmlchars($__s['ticketID'])?> &middot; <span class="cm-cd"><?=CM::countdown($__u - time())?></span></a>
                 <?php }
                     if(count($__snz) > 3) { ?>
                 <a class="cm-top-snooze" href="tickets.php?status=snoozed" title="All my snoozed tickets">+<?=count($__snz)-3?></a>

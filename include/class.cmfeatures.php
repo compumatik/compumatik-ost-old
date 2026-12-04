@@ -255,11 +255,21 @@ class CM {
     /* My snoozed tickets that are still asleep (top bar chips), soonest first. */
     static function mySnoozes($staffId) {
         $out = array();
-        $res = db_query('SELECT sz.ticket_id, ticket.ticketID, ticket.subject, sz.until FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+        $res = db_query('SELECT sz.ticket_id, ticket.ticketID, ticket.subject, ticket.name, client.account_name, sz.until FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+            .' LEFT JOIN '.CLIENT_TABLE.' client ON client.client_id=ticket.client_id'
             .' WHERE sz.staff_id='.(int)$staffId.' AND ticket.status="open" AND sz.until > NOW()'
             .' AND (ticket.lastmessage IS NULL OR ticket.lastmessage <= sz.created) ORDER BY sz.until');
         while ($res && ($r = db_fetch_array($res))) $out[] = $r;
         return $out;
+    }
+
+    /* "45s", "12m 05s", "2h 05m", "3d 4h" — time left on a snooze chip (same format as the JS countdown) */
+    static function countdown($secs) {
+        $s = max(0, (int)$secs);
+        if ($s < 60)    return $s.'s';
+        if ($s < 3600)  return floor($s/60).'m '.sprintf('%02d', $s%60).'s';
+        if ($s < 86400) return floor($s/3600).'h '.sprintf('%02d', floor(($s%3600)/60)).'m';
+        return floor($s/86400).'d '.floor(($s%86400)/3600).'h';
     }
 
     /* ---------------- response / resolution targets ---------------- */
