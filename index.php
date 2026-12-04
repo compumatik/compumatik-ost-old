@@ -28,41 +28,28 @@ if($thisclient && is_object($thisclient) && $thisclient->isValid()) {
 
 require(CLIENTINC_DIR.'header.inc.php');
 ?>
-<div id="index">
-<h1>Welcome to the support center</h1>
-<p class="big">In order to streamline support requests and better serve you, we utilize a support ticket system. Every support request is assigned a unique ticket number which you can use to track the progress and responses online. For your reference we provide complete archives and history of all your support requests. A valid email address is required.</p>
-<hr />
-<br />
-<div class="lcol">
-  <img src="./images/new_ticket_icon.jpg" width="48" height="48" align="left" style="padding-bottom:150px;">
-  <h3><!--Open A New Ticket-->To Open A New Ticket, Please Email Support</h3>
-  <!--Please provide as much detail as possible so we can best assist you. To update a previously submitted ticket, please use the form to the right.-->To help us assist you effectively, please provide detailed information in your request. Ensure the subject line briefly describes your inquiry. If you need to update a previously submitted ticket, reply to the email we sent you and include the ticket number in the subject line. 
-  <!--<br /><br />
-  <form method="link" action="open.php">
-  <input type="submit" class="button2" value="Open New Ticket">
-  </form>-->
+<section class="cp-hero">
+    <h1>How can we help?</h1>
+    <p>Every request gets a ticket number so you can follow it and read all our answers in one place.</p>
+</section>
+<div class="cp-grid2">
+    <section class="cp-card">
+        <div class="cp-card-icon" aria-hidden="true">&#9993;</div>
+        <h2>Open a new ticket</h2>
+        <p>Email us with as much detail as you can. A short subject that describes the problem helps us a lot.</p>
+        <p><a class="cp-btn cp-btn-primary" href="mailto:support@compumatik.com">Email support@compumatik.com</a></p>
+        <p class="cp-small cp-muted">To add to an existing ticket, reply to our email and keep the ticket number in the subject.</p>
+    </section>
+    <section class="cp-card">
+        <div class="cp-card-icon" aria-hidden="true">&#128274;</div>
+        <h2>See your tickets</h2>
+        <p>Enter your email and we&rsquo;ll send you a 6-digit code to log in. No password needed.</p>
+        <form class="cp-form" action="login.php" method="post">
+            <input type="hidden" name="a" value="send">
+            <label for="cp-home-email">Email address</label>
+            <input type="email" id="cp-home-email" name="lemail" autocomplete="email" inputmode="email" required placeholder="you@company.com">
+            <button type="submit" class="cp-btn cp-btn-primary cp-btn-block">Email me a code</button>
+        </form>
+    </section>
 </div>
-<div class="rcol">
-  <img src="./images/ticket_status_icon.jpg" width="48" height="48" align="left" style="padding-bottom:150px;">
-  <h3>Check Ticket Status</h3>We provide archives and history of all your support requests complete with responses.
-  <br /><br />
-  <form class="status_form" action="login.php" method="post">
-    <fieldset>
-      <label>Email:</label>
-      <input type="text" name="lemail">
-    </fieldset>
-    <fieldset>
-     <label>Ticket#:</label>
-     <input type="text" name="lticket">
-    </fieldset>
-    <fieldset>
-        <label>&nbsp;</label>
-         <input type="submit" class="button2" value="Check Status">
-    </fieldset>
-  </form>
-</div>
-<div class="clear"></div>
-<br />
-</div>
-<br />
 <?require(CLIENTINC_DIR.'footer.inc.php'); ?>

@@ -251,7 +251,7 @@ if ($_SERVER['REMOTE_ADDR'] == "45.129.136.33" || $_SERVER['REMOTE_ADDR'] == "14
 		if(!$contact_email) return false;
 		$client_ids = array();
 		//$query = db_query('SELECT contact_level FROM '.CONTACT_TABLE.' WHERE client_id = "'.$client_id.'" AND contact_email = "'.$contact_email.'" ');
-		$query = db_query('SELECT client_id FROM '.CONTACT_TABLE.' WHERE contact_status = "1" AND contact_level = "1" AND contact_email = "'.$contact_email.'" ');
+		$query = db_query('SELECT client_id FROM '.CONTACT_TABLE.' WHERE contact_status = "1" AND contact_level = "1" AND contact_email = "'.db_real_escape((string)$contact_email).'" '); // was unescaped (SQL injection via client login)
 		if(db_num_rows($query)){
 			while($ligne = mysqli_fetch_array($query)) array_push($client_ids, $ligne['client_id']);
 			return implode(',', $client_ids);

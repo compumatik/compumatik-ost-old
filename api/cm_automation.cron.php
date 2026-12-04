@@ -37,6 +37,9 @@ class CMCronStaff extends Staff {
 
 // presence rows older than a day
 db_query('DELETE FROM ost_cm_presence WHERE last_seen < NOW() - INTERVAL 1 DAY');
+// client login codes older than 2 days
+require_once(INCLUDE_DIR.'class.clientotp.php');
+if (!$dry) ClientOTP::purge();
 
 // snoozes: drop rows of tickets that are closed/gone, and ended snoozes nobody acknowledged in 30 days
 if (!$dry) {

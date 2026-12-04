@@ -594,11 +594,12 @@ class CM {
     }
 
     /* Allow-list HTML cleaner for what the editor sends (the shared box is shown to every tech). */
-    static function cleanHtml($html) {
+    static function cleanHtml($html, $allowImg = false) {
         $html = trim((string)$html);
         if ($html === '') return '';
         $allowed = array('p','br','b','strong','i','em','u','s','strike','sub','sup','ul','ol','li','a','span','div','font',
                          'h1','h2','h3','h4','blockquote','pre','code','hr','table','thead','tbody','tr','td','th');
+        if ($allowImg) $allowed[] = 'img';   // client ticket view: inline pictures from emails (attachment3.php / https)
         $doc = new DOMDocument();
         libxml_use_internal_errors(true);
         $doc->loadHTML('<?xml encoding="UTF-8"><div id="cm-root">'.$html.'</div>', LIBXML_NONET);
@@ -635,6 +636,8 @@ class CM {
                     elseif (in_array($n, array('colspan','rowspan'))) $keep = ctype_digit($v);
                     elseif ($n == 'color' && $tag == 'font') $keep = (bool)preg_match('/^#?\w+$/', $v);
                     elseif ($n == 'target' && $tag == 'a') $keep = ($v == '_blank');
+                    elseif ($tag == 'img' && $n == 'src') $keep = (bool)preg_match('#^(attachment3\.php\?[\w=&;.-]+|https://)#i', $v);
+                    elseif ($tag == 'img' && in_array($n, array('alt','width','height'))) $keep = ($n == 'alt' || ctype_digit($v));
                     if (!$keep) $c->removeAttribute($at->name);
                 }
                 if ($tag == 'a' && $c->hasAttribute('target')) $c->setAttribute('rel', 'noopener noreferrer');

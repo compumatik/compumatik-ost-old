@@ -1,7 +1,9 @@
 <?php
 if(!defined('OSTCLIENTINC') || !is_object($thisclient) || !$thisclient->isValid()) die('Kwaheri');
 
-//Get ready for some deep shit.
+// defaults for the old list code (PHP 8 notices on every page view otherwise)
+foreach (array('status','query','sort','order','limit','p','company') as $__k) { $_GET[$__k] = $_GET[$__k] ?? ''; $_REQUEST[$__k] = $_REQUEST[$__k] ?? ''; }
+$home = $home ?? 0; $order = $order_by = null; $errors = $errors ?? array();
 $qstr='&'; //Query string collector
 $status=null;
 if($_REQUEST['status']) { //Query string status has nothing to do with the real status used below.
@@ -100,109 +102,89 @@ $tickets_res = db_query($query);
 $showing=db_num_rows($tickets_res)?$pageNav->showing():"";
 $results_type=($status)?ucfirst($status).' Tickets':' '.($home && $_GET['company']?'All':'My').' Tickets';
 $negorder=$order=='DESC'?'ASC':'DESC'; //Negate the sorting..
+
+/* ---- Modern list (2026-12-04) ---- */
+$cpBase = (getStaffLevel($thisclient->getEmail()) && $home) ? 'index.php' : 'tickets.php';
+$cpCompany = !empty($_GET['company']) ? '1' : '';
+$cpUrl = function(array $over = array()) use ($cpBase, $cpCompany) {
+    $q = array_filter(array('company'=>$cpCompany, 'status'=>$_REQUEST['status'] ?? '', 'query'=>$_REQUEST['query'] ?? '',
+                            'sort'=>$_REQUEST['sort'] ?? '', 'order'=>$_REQUEST['order'] ?? ''), 'strlen');
+    foreach ($over as $k => $v) { if ($v === null || $v === '') unset($q[$k]); else $q[$k] = $v; }
+    return $cpBase.($q ? '?'.http_build_query($q) : '');
+};
+$cpStatus = strtolower($_REQUEST['status'] ?? '');
+$cpSort = function($key, $label) use ($cpUrl, $negorder) {
+    $on = ($_REQUEST['sort'] ?? '') === $key;
+    $arrow = $on ? (($_REQUEST['order'] ?? 'DESC') === 'ASC' ? ' &uarr;' : ' &darr;') : '';
+    return '<a href="'.Format::htmlchars($cpUrl(array('sort'=>$key, 'order'=>$negorder, 'p'=>null))).'" title="Sort">'.$label.$arrow.'</a>';
+};
+$depts_cp = array();
+$__dr = db_query('SELECT dept_id, dept_name, dept_color FROM '.DEPT_TABLE);
+while ($__dr && ($__d = db_fetch_array($__dr))) $depts_cp[$__d['dept_id']] = $__d;
 ?>
-<div>
-    <?if($errors['err']) {?>
-        <p align="center" id="errormessage"><?=$errors['err']?></p>
-    <?}elseif($msg) {?>
-        <p align="center" id="infomessage"><?=$msg?></p>
-    <?}elseif($warn) {?>
-        <p id="warnmessage"><?=$warn?></p>
-    <?}?>
+<div class="cp-page-head">
+    <h1><?=$cpCompany ? 'Company tickets' : 'My tickets'?></h1>
+    <form class="cp-search" action="<?=$cpBase?>" method="get" role="search">
+        <input type="hidden" name="a" value="search">
+        <?php if($cpCompany) { ?><input type="hidden" name="company" value="1"><?php } ?>
+        <?php if($cpStatus) { ?><input type="hidden" name="status" value="<?=Format::htmlchars($cpStatus)?>"><?php } ?>
+        <label class="cp-sr" for="cp-q">Search tickets</label>
+        <input type="search" id="cp-q" name="query" value="<?=Format::htmlchars($_REQUEST['query'] ?? '')?>" placeholder="Search by number, subject, name&hellip;">
+        <button type="submit" class="cp-btn">Search</button>
+    </form>
 </div>
-<div style="margin: 10px 0 60px 0;">
 
-    <form action="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>" method="get">
-    <input type="hidden" name="a" value="search">
-    <input type="hidden" name="company" value="<?=htmlspecialchars($_GET['company'] ?? '')?>">
-    <table>
-        <tr>
-            <td>Query: </td>
-            <td><input type="text" id="query" name="query" size=30 value="<?=Format::htmlchars($_REQUEST['query'])?>"></td>
-            <td><input type="submit" name="basic_search" class="button" value="Search"></td>
-        </tr>
-    </table>
-    </form><br />
-    
- <table width="100%" border="0" cellspacing=0 cellpadding=0 align="center">
-    <tr>
-        <td width="60%" class="msg"><?=$showing?>&nbsp;&nbsp;<?=$results_type?></td>
-        <td nowrap >
-            <a href="view.php?status=open&company=<?=urlencode($_GET['company'] ?? '')?>"><img src="images/view_open_btn.gif" alt="View Open" border=0></a>            
-            <a href="view.php?status=closed&company=<?=urlencode($_GET['company'] ?? '')?>"><img src="images/view_closed_btn.gif" alt="View Closed" border=0></a>            
-            <a href=""><img src="images/refresh_btn.gif" alt="Refresh" border=0></a>
-        </td>
-    </tr>
- </table>
- <table width="100%" border="0" cellspacing=0 cellpadding=2>
-    <tr><td>
-     <table width="100%" border="0" cellspacing=0 cellpadding=2 class="tgrid" align="center">
-        <tr>
-	        <th width="70" nowrap><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=ID&order=<?=$negorder?><?=$qstr?>&company=<?=urlencode($_GET['company'] ?? '')?>" title="Sort By Ticket ID <?=$negorder?>">Ticket #</a>
-                <? /*olfak ?><a href="view.php?sort=ID&order=<?=$negorder?><?=$qstr?>" title="Sort By Ticket ID <?=$negorder?>">Ticket #</a><? */ ?>
-            </th>
-	        <th width="100"><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=date&order=<?=$negorder?><?=$qstr?>&company=<?=urlencode($_GET['company'] ?? '')?>" title="Sort By Date <?=$negorder?>">Create Date</a>
-                <? /*olfak ?><a href="view.php?sort=date&order=<?=$negorder?><?=$qstr?>" title="Sort By Date <?=$negorder?>">Create Date</a><? */ ?>
-            </th>
-	        <th width="100">Department</th>
-            <th width="60">Status</th>
-            <th width="240">Subject</th>
-            <? /*olfak ?><th width="150"><a href="<?=getStaffLevel($thisclient->getEmail()) && $home ? 'index.php' : 'tickets.php';?>?sort=dept&order=<?=$negorder?><?=$qstr?>" title="Sort By Category <?=$negorder?>">Department</a>
-                <a href="view.php?sort=dept&order=<?=$negorder?><?=$qstr?>" title="Sort By Category <?=$negorder?>" style="display:none;">Department</a></th><? */ ?>
-            <th width="150">Email</th>
-        </tr>
-        <?
-        $class = "row1";
-        $total=0;
+<?php if(!empty($errors['err'])) { ?><p class="cp-alert cp-alert-err" role="alert"><?=$errors['err']?></p>
+<?php } elseif(!empty($msg)) { ?><p class="cp-alert cp-alert-ok" role="status"><?=Format::htmlchars($msg)?></p><?php } ?>
 
-        if($tickets_res && ($num=db_num_rows($tickets_res))):
-            $defaultDept=Dept::getDefaultDeptName();
-            
-            $sql_olfak='SELECT dept_id,dept_name,dept_color FROM '.DEPT_TABLE;
-            $fetch_olfak = db_query($sql_olfak);
-			$depts_olfak = array();
-            while (list($deptId_olfak,$deptName_olfak,$deptColor_olfak) = db_fetch_row($fetch_olfak)){
-                $depts_olfak[$deptId_olfak]['name'] = $deptName_olfak;
-                $depts_olfak[$deptId_olfak]['color'] = $deptColor_olfak;
-            }
-            
-            
-            while ($row = db_fetch_array($tickets_res)) {
-                $dept=$row['ispublic']?$row['dept_name']:$defaultDept; //Don't show hidden/non-public depts.
-                $subject=Format::htmlchars(Format::truncate($row['subject'],40));
-                $ticketID=$row['ticketID'];
-                if($row['isanswered'] && !strcasecmp($row['status'],'open')) {
-                    $subject="<b>$subject</b>";
-                    $ticketID="<b>$ticketID</b>";
-                }
-                ?>
-            <tr class="<?=$class?> " id="<?=$row['ticketID']?>">
-                <td align="center" title="<?=$row['email']?>" nowrap>
-                    <a class="Icon <?=strtolower($row['source'])?>Ticket" title="<?=$row['email']?>" href="view.php?id=<?=$row['ticketID']?>">
-                        <?=$ticketID?></a></td>
-                <td nowrap>&nbsp;<?=Format::db_date($row['created'])?></td>
-                <td nowrap style="<?=$depts_olfak[$row['dept_id']]['color']?'background-color:'.$depts_olfak[$row['dept_id']]['color'].';':''?> border:1x solid #CCC;"><?=Format::truncate($row['dept_name'],30)?></td>
-                <td <?=strtolower($row['status']=='open'?' style="background:#99CC00; color:#FFF;"':' style="background:#FF0000; color:#FFF;"')?>>&nbsp;<?=ucfirst($row['status'])?></td>
-                <td>&nbsp;<a href="view.php?id=<?=$row['ticketID']?>"><?=$subject?></a>
-                    &nbsp;<?=$row['attachments']?"<span class='Icon file'>&nbsp;</span>":''?></td>
-                <? /*olfak ?><td nowrap>&nbsp;<?=Format::truncate($dept,30)?></td><? */ ?>
-                <td>&nbsp;<?=Format::truncate($row['email'],40)?></td>
-            </tr>
-            <?
-            $class = ($class =='row2') ?'row1':'row2';
-            } //end of while.
-        else: //not tickets found!! ?> 
-            <? /*olfak ?><tr class="<?=$class?>"><td colspan=7><b>NO tickets found.</b></td></tr><? */ ?>
-            <tr class="<?=$class?>"><td colspan=6><b>No tickets found.</b></td></tr>
-        <?
-        endif; ?>
-     </table>
-    </td></tr>
-    <tr><td>
-    <?
-    if($num>0 && $pageNav->getNumPages()>1){ //if we actually had any tickets returned?>
-     <tr><td style="text-align:left;padding-left:20px">page:<?=$pageNav->getPageLinks()?>&nbsp;</td></tr>
-    <?}?>
- </table>
+<div class="cp-toolbar">
+    <nav class="cp-chips" aria-label="Filter">
+        <a class="cp-chip<?=$cpStatus==''?' on':''?>" href="<?=Format::htmlchars($cpUrl(array('status'=>null, 'p'=>null)))?>">All</a>
+        <a class="cp-chip<?=$cpStatus=='open'?' on':''?>" href="<?=Format::htmlchars($cpUrl(array('status'=>'open', 'p'=>null)))?>">Open</a>
+        <a class="cp-chip<?=$cpStatus=='closed'?' on':''?>" href="<?=Format::htmlchars($cpUrl(array('status'=>'closed', 'p'=>null)))?>">Closed</a>
+        <?php if(!empty($_REQUEST['query'])) { ?><a class="cp-chip cp-chip-x" href="<?=Format::htmlchars($cpUrl(array('query'=>null, 'p'=>null)))?>" title="Clear the search">&ldquo;<?=Format::htmlchars($_REQUEST['query'])?>&rdquo; &times;</a><?php } ?>
+    </nav>
+    <span class="cp-muted cp-small"><?=$showing?></span>
 </div>
-<?
+
+<div class="cp-card cp-card-flush">
+<table class="cp-table">
+    <thead><tr>
+        <th scope="col"><?=$cpSort('ID', 'Ticket')?></th>
+        <th scope="col">Subject</th>
+        <th scope="col">Status</th>
+        <th scope="col">Department</th>
+        <th scope="col"><?=$cpSort('date', 'Created')?></th>
+        <?php if($cpCompany) { ?><th scope="col">From</th><?php } ?>
+    </tr></thead>
+    <tbody>
+    <?php
+    $num = 0;
+    if($tickets_res && ($num=db_num_rows($tickets_res))) {
+        while ($row = db_fetch_array($tickets_res)) {
+            $open = !strcasecmp($row['status'], 'open');
+            $new  = $row['isanswered'] && $open;
+            $dc   = $depts_cp[$row['dept_id']]['dept_color'] ?? '';
+            ?>
+        <tr<?=$new?' class="cp-new"':''?>>
+            <td data-label="Ticket"><a class="cp-tnum" href="view.php?id=<?=(int)$row['ticketID']?>">#<?=Format::htmlchars($row['ticketID'])?></a></td>
+            <td data-label="Subject" class="cp-subj">
+                <a href="view.php?id=<?=(int)$row['ticketID']?>"><?=Format::htmlchars(Format::truncate($row['subject'], 90))?></a>
+                <?php if($new) { ?><span class="cp-badge cp-badge-new" title="We replied">New reply</span><?php } ?>
+                <?php if($row['attachments']) { ?><span class="cp-clip" title="Has attachments" aria-label="Has attachments">&#128206;</span><?php } ?>
+            </td>
+            <td data-label="Status"><span class="cp-status cp-status-<?=$open?'open':'closed'?>"><?=$open?'Open':'Closed'?></span></td>
+            <td data-label="Department"><span class="cp-dept"<?=$dc?' style="--d:'.Format::htmlchars($dc).'"':''?>><?=Format::htmlchars(Format::truncate($row['dept_name'], 30))?></span></td>
+            <td data-label="Created" class="cp-nowrap"><?=Format::db_date($row['created'])?></td>
+            <?php if($cpCompany) { ?><td data-label="From"><?=Format::htmlchars($row['name'] ?: $row['email'])?></td><?php } ?>
+        </tr>
+        <?php }
+    } else { ?>
+        <tr><td colspan="<?=$cpCompany?6:5?>" class="cp-empty">No tickets found.</td></tr>
+    <?php } ?>
+    </tbody>
+</table>
+</div>
+<?php if($num>0 && $pageNav->getNumPages()>1) { ?>
+<nav class="cp-pages" aria-label="Pages">Page: <?=$pageNav->getPageLinks()?></nav>
+<?php } ?>
