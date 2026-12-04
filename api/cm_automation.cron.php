@@ -6,7 +6,8 @@
       - Auto-close: open tickets whose work status is "Pending Closure"
         (Admin > Settings > Modern features) with no activity for N days
         get the closing message (emailed if chosen) and are closed.
-      - Clean-up of old presence rows.
+      - Clean-up of old presence rows and of finished snoozes
+        (closed tickets, or never acknowledged in 30 days).
     Does nothing for auto-close until it is turned on in the settings.
 
     php -d short_open_tag=1 /var/www/ostold/old/api/cm_automation.cron.php
@@ -36,6 +37,12 @@ class CMCronStaff extends Staff {
 
 // presence rows older than a day
 db_query('DELETE FROM ost_cm_presence WHERE last_seen < NOW() - INTERVAL 1 DAY');
+
+// snoozes: drop rows of tickets that are closed/gone, and ended snoozes nobody acknowledged in 30 days
+if (!$dry) {
+    db_query('DELETE sz FROM ost_cm_snooze sz LEFT JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+        .' WHERE ticket.ticket_id IS NULL OR ticket.status<>"open" OR sz.until < NOW() - INTERVAL 30 DAY');
+}
 
 if (CM::setting('autoclose_enabled') === '1' || $dry) { // --dry-run: show what would close, even while turned off
     $statusId = (int)CM::setting('autoclose_status');

@@ -12,6 +12,7 @@ $cm_me     = (int)$thisuser->getId();
 CM::ping($cm_tid, $cm_me, 'viewing');
 CM::markMentionsSeen($cm_me, $cm_tid);
 $cm_others = CM::others($cm_tid, $cm_me);
+CM::ackSnooze($cm_tid, $cm_me);  // opening the ticket counts as acknowledging a finished snooze (no "Snooze is up" pop-up for it)
 $cm_snooze = $ticket->isOpen() ? CM::getSnooze($cm_tid) : null;
 $cm_timer  = CM::timerGet($cm_me, $cm_tid);
 $cm_row    = db_cached_row(TICKET_TABLE, 'ticket_id', $cm_tid);

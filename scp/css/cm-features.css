@@ -234,3 +234,21 @@ a.cm-kpi:hover { border-color: var(--ost-blue); }
 .cm-preview { border: 1px dashed var(--ost-line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; background: #fff; color: #222; }
 
 @media print { .cm-ticketbar, .cm-presence, .cm-bulkbar, .cm-views, .cm-subject-suggest { display: none !important; } }
+
+/* ---------- "Snooze is up" reminder (bottom right, every Modern page) ---------- */
+.cm-snoozeup { position: fixed; z-index: 900; right: 20px; bottom: 20px; width: 380px; max-width: calc(100vw - 40px); max-height: 70vh; overflow: auto;
+    background: var(--ost-card); color: var(--ost-ink); border: 2px solid var(--cm-violet); border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(15,23,42,.28); font: 400 13.5px Inter, "Segoe UI", sans-serif; animation: cm-snoozeup-in .25s ease-out; }
+@keyframes cm-snoozeup-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cm-snoozeup { animation: none; } }
+.cm-snoozeup-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--cm-violet-soft);
+    color: var(--cm-violet); font-weight: 700; font-size: 15px; border-radius: 10px 10px 0 0; position: sticky; top: 0; }
+.cm-snoozeup-x { background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: inherit; padding: 0 4px; }
+.cm-snoozeup-item { padding: 12px 14px; border-top: 1px solid var(--ost-line); }
+.cm-snoozeup-item:first-child { border-top: 0; }
+.cm-snoozeup-tk { font-weight: 700; color: var(--ost-blue-dark) !important; text-decoration: none; }
+.cm-snoozeup-tk:hover { text-decoration: underline; }
+.cm-snoozeup-client { color: var(--ost-muted); font-size: 12.5px; margin-top: 2px; }
+.cm-snoozeup-why { margin: 6px 0 8px; }
+.cm-snoozeup-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-snoozeup-btns select.cm-btn { padding-right: 6px; }

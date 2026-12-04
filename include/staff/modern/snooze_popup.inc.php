@@ -1,0 +1,78 @@
+<?php
+/*********************************************************************
+    modern/snooze_popup.inc.php   (Modern look, every staff page except Admin)
+
+    "Snooze is up" reminder: when a ticket this tech snoozed is due again
+    (time up, or the customer wrote), a pop-up asks them to acknowledge it.
+    It stays (on every page, checked again every minute) until they press
+    "OK, got it", open the ticket, or snooze it again.
+**********************************************************************/
+if (!defined('UI_MODERN') || !UI_MODERN || defined('ADMINPAGE') || !is_object($thisuser) || !$thisuser->isStaff()) return;
+require_once(INCLUDE_DIR.'class.cmfeatures.php');
+$cm_due = CM::dueSnoozes($thisuser->getId());
+?>
+<div id="cm-snoozeup" class="cm-snoozeup" role="alertdialog" aria-modal="false" aria-labelledby="cm-snoozeup-title" hidden>
+    <div class="cm-snoozeup-head">
+        <span id="cm-snoozeup-title">&#9203; Snooze is up</span>
+        <button type="button" class="cm-snoozeup-x" onclick="cmSnoozeUp.hide()" aria-label="Hide for now (it comes back on the next page)">&times;</button>
+    </div>
+    <div id="cm-snoozeup-list"></div>
+</div>
+<script>
+(function(){
+    var box = document.getElementById('cm-snoozeup'), list = document.getElementById('cm-snoozeup-list'), hiddenByUser = false, shown = '';
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function post(data, ok){
+        var x = new XMLHttpRequest();
+        x.open('POST', 'modern.ajax.php', true);
+        x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        x.onload = function(){
+            var r = null; try { r = JSON.parse(x.responseText); } catch(e) {}
+            if (x.status === 200 && r && !r.error) { if (ok) ok(r); }
+            else alert((r && r.error) || 'Request failed');
+        };
+        x.send(Object.keys(data).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(data[k]); }).join('&'));
+    }
+    function render(due){
+        var key = JSON.stringify(due || []);
+        if (!due || !due.length) { box.hidden = true; list.innerHTML = ''; shown = ''; return; }
+        if (key !== shown) hiddenByUser = false;   // something new: show it again
+        shown = key;
+        list.innerHTML = due.map(function(d){
+            var why = d.customer ? '<b>The customer wrote</b> &mdash; woke up early (was snoozed until '+esc(d.until)+')'
+                                 : 'Snoozed until <b>'+esc(d.until)+'</b> &mdash; time is up';
+            return '<div class="cm-snoozeup-item" data-id="'+d.ticket_id+'">'
+                 + '<a class="cm-snoozeup-tk" href="tickets.php?id='+d.ticket_id+'" data-act="open">#'+esc(d.number)+' &middot; '+esc(d.subject)+'</a>'
+                 + '<div class="cm-snoozeup-client">'+esc(d.client)+'</div>'
+                 + '<div class="cm-snoozeup-why">'+why+'</div>'
+                 + '<div class="cm-snoozeup-btns">'
+                 +   '<button type="button" class="cm-btn cm-btn-primary" data-act="ack">OK, got it</button>'
+                 +   '<button type="button" class="cm-btn" data-act="open">Open ticket</button>'
+                 +   '<select class="cm-btn" data-act="again" aria-label="Snooze again"><option value="">Snooze again&hellip;</option>'
+                 +     '<option value="1h">1 hour</option><option value="4h">4 hours</option><option value="tomorrow">Tomorrow 8:00</option><option value="monday">Next Monday 8:00</option></select>'
+                 + '</div></div>';
+        }).join('');
+        box.hidden = hiddenByUser;
+    }
+    list.addEventListener('click', function(e){
+        var el = e.target.closest('[data-act]'), item = e.target.closest('.cm-snoozeup-item');
+        if (!el || !item || el.tagName === 'SELECT') return;
+        var id = item.getAttribute('data-id');
+        if (el.getAttribute('data-act') === 'ack') { post({a:'snooze_ack', ticket_id:id}, function(r){ render(r.due); }); }
+        if (el.getAttribute('data-act') === 'open') {
+            e.preventDefault();
+            post({a:'snooze_ack', ticket_id:id}, function(){ location.href = 'tickets.php?id='+id; });
+        }
+    });
+    list.addEventListener('change', function(e){
+        if (!e.target.matches('select[data-act="again"]') || !e.target.value) return;
+        var id = e.target.closest('.cm-snoozeup-item').getAttribute('data-id');
+        post({a:'snooze', ticket_id:id, when:e.target.value}, function(){ check(); });
+    });
+    function check(){ if (!document.hidden) post({a:'snooze_due'}, function(r){ render(r.due); }); }
+    window.cmSnoozeUp = { hide: function(){ hiddenByUser = true; box.hidden = true; }, check: check };
+    render(<?=json_encode($cm_due, JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>);
+    setInterval(check, 60000);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+})();
+</script>

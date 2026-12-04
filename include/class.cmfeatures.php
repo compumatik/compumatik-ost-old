@@ -179,9 +179,35 @@ class CM {
         $ids = array_filter(array_map('intval', $ids));
         if (!$ids) return array();
         $out = array();
-        $res = db_query('SELECT ticket_id, until FROM ost_cm_snooze WHERE ticket_id IN ('.implode(',', $ids).') AND until > NOW()');
+        // same rule as sqlNotSnoozed(): a customer message after the snooze ends it early
+        $res = db_query('SELECT sz.ticket_id, sz.until FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+            .' WHERE sz.ticket_id IN ('.implode(',', $ids).') AND sz.until > NOW() AND (ticket.lastmessage IS NULL OR ticket.lastmessage <= sz.created)');
         while ($res && ($r = db_fetch_row($res))) $out[(int)$r[0]] = $r[1];
         return $out;
+    }
+
+    /* Snoozes of this tech that have ended (time up, or the customer wrote) and are not
+       acknowledged yet. The row stays in ost_cm_snooze until the tech clicks OK in the
+       "Snooze is up" pop-up (or presses "Wake up now"); the cron removes leftovers. */
+    static function dueSnoozes($staffId) {
+        $out = array();
+        $res = db_query('SELECT sz.ticket_id, ticket.ticketID, ticket.subject, ticket.name, sz.until, sz.created,'
+            .' IF(ticket.lastmessage IS NOT NULL AND ticket.lastmessage > sz.created AND sz.until > NOW(), 1, 0) AS customer'
+            .' FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+            .' WHERE sz.staff_id='.(int)$staffId.' AND ticket.status="open"'
+            .' AND (sz.until <= NOW() OR (ticket.lastmessage IS NOT NULL AND ticket.lastmessage > sz.created))'
+            .' ORDER BY sz.until LIMIT 20');
+        while ($res && ($r = db_fetch_array($res)))
+            $out[] = array('ticket_id'=>(int)$r['ticket_id'], 'number'=>$r['ticketID'], 'subject'=>$r['subject'], 'client'=>$r['name'],
+                           'until'=>self::showDb($r['until']), 'customer'=>(int)$r['customer']);
+        return $out;
+    }
+
+    /* "OK, got it" in the pop-up: only removes the row if it is really over (not re-snoozed meanwhile). */
+    static function ackSnooze($ticketId, $staffId) {
+        return db_query('DELETE sz FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+            .' WHERE sz.ticket_id='.(int)$ticketId.' AND sz.staff_id='.(int)$staffId
+            .' AND (sz.until <= NOW() OR (ticket.lastmessage IS NOT NULL AND ticket.lastmessage > sz.created) OR ticket.status<>"open")');
     }
 
     /* Turn a snooze choice (local time) into a datetime in DB time (compared with NOW()). */

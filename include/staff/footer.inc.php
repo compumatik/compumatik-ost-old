@@ -68,5 +68,6 @@ COMPUMATIK INC - 6120 Côte St Luc Rd, Montreal, QC H3X 2G9 - T: (514) 990-1416 
 </div>
 <?}?>
 </div>
+<?php include(__DIR__.'/modern/snooze_popup.inc.php'); /* Modern only: "Snooze is up" reminder */ ?>
 </body>
 </html>

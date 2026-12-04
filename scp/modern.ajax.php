@@ -66,6 +66,15 @@ switch ($a) {
         CM::unsnooze($t->getId());
         cm_out(array('ok'=>1));
 
+    /* ---- "Snooze is up" pop-up (every Modern page) ---- */
+    case 'snooze_due':
+        cm_out(array('due'=>CM::dueSnoozes($me)));
+
+    case 'snooze_ack':
+        $t = cm_ticket($_POST['ticket_id'] ?? 0);
+        CM::ackSnooze($t->getId(), $me);
+        cm_out(array('ok'=>1, 'due'=>CM::dueSnoozes($me)));
+
     /* ---- work timer ---- */
     case 'timer_start':
         $t = cm_ticket($_POST['ticket_id'] ?? 0);
