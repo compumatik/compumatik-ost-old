@@ -614,4 +614,57 @@ class CM {
         foreach ($root->childNodes as $c) $out .= $doc->saveHTML($c);
         return $out;
     }
+
+    /* ---------------- Time clock (punch in / out under the DA menu) ---------------- */
+
+    static function punchOpen($staffId) {
+        $res = db_query('SELECT id, punch_in FROM ost_cm_punch WHERE staff_id='.(int)$staffId.' AND punch_out IS NULL ORDER BY punch_in DESC LIMIT 1');
+        return ($res && ($r = db_fetch_array($res))) ? $r : null;
+    }
+
+    /* Clock in if out, clock out if in. Returns the new state. */
+    static function punchToggle($staffId) {
+        $open = self::punchOpen($staffId);
+        if ($open) db_query('UPDATE ost_cm_punch SET punch_out=NOW() WHERE id='.(int)$open['id']);
+        else       db_query('INSERT INTO ost_cm_punch (staff_id, punch_in) VALUES ('.(int)$staffId.', NOW())');
+        return self::punchState($staffId);
+    }
+
+    /* Seconds clocked in between two PHP-local timestamps (open shift counts up to now). */
+    static function punchSecs($staffId, $from, $to) {
+        $now = time(); $to = min($to, $now); $secs = 0;
+        $res = db_query('SELECT id, punch_in, punch_out FROM ost_cm_punch WHERE staff_id='.(int)$staffId
+            .' AND punch_in < '.self::q(self::toDb($to)).' AND (punch_out IS NULL OR punch_out > '.self::q(self::toDb($from)).')');
+        while ($res && ($r = db_fetch_array($res))) {
+            $a = max($from, self::fromDb($r['punch_in']));
+            $b = min($to, $r['punch_out'] ? self::fromDb($r['punch_out']) : $now);
+            if ($b > $a) $secs += $b - $a;
+        }
+        return $secs;
+    }
+
+    /* For the DA widget: in/out, since when, today's total. */
+    static function punchState($staffId) {
+        $open = self::punchOpen($staffId);
+        $today = strtotime('today');
+        $in = $open ? self::fromDb($open['punch_in']) : 0;
+        return array('in' => $open ? 1 : 0,
+                     'since' => $open ? date($in < $today ? 'D H:i' : 'H:i', $in) : '',
+                     'stale' => ($open && time() - $in > 14 * 3600) ? 1 : 0,   // forgot to clock out?
+                     'today' => self::punchSecs($staffId, $today, $today + 86400));
+    }
+
+    /* Manager dashboard: every active tech, in/out now, today, this week (Mon-now). */
+    static function punchBoard() {
+        $today = strtotime('today'); $monday = strtotime('monday this week');
+        $out = array();
+        $res = db_query('SELECT staff_id, firstname, lastname FROM '.STAFF_TABLE.' WHERE isactive=1 ORDER BY firstname, lastname');
+        while ($res && ($r = db_fetch_array($res))) {
+            $st = self::punchState($r['staff_id']);
+            $week = self::punchSecs($r['staff_id'], $monday, time());
+            if (!$st['in'] && !$week) continue;          // didn't use the clock this week
+            $out[] = array('name'=>trim($r['firstname'].' '.$r['lastname']), 'state'=>$st, 'week'=>$week);
+        }
+        return $out;
+    }
 }

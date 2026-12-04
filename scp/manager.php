@@ -148,6 +148,19 @@ $tn = function($tid, $num, $subj) { return '<a href="tickets.php?id='.(int)$tid.
         <a class="cm-kpi" href="tickets.php?ws=<?=$pendingSt?>"><div class="cm-kpi-label">Pending closure</div><div class="cm-kpi-val"><?=(int)$pending?></div><div class="cm-kpi-note">auto-close <?=CM::setting('autoclose_enabled')==='1'?'on':'off'?></div></a>
     </div>
 
+    <h2>Time clock</h2>
+    <div class="cm-card">
+        <?php $clockBoard = CM::punchBoard(); if (!$clockBoard) { ?><p class="cm-empty">Nobody used the time clock this week (button under the initials, top right).</p><?php } else { ?>
+        <table class="cm-table"><thead><tr><th>Tech</th><th>Now</th><th class="num">Today</th><th class="num">This week</th></tr></thead><tbody>
+        <?php foreach ($clockBoard as $c) { $st = $c['state']; ?>
+            <tr><td><?=$h($c['name'])?></td>
+                <td><?php if ($st['in']) { ?><span class="cm-tag <?=$st['stale']?'cm-tag-red':'cm-tag-green'?>">In since <?=$h($st['since'])?><?=$st['stale']?' &mdash; forgot to clock out?':''?></span><?php } else { ?><span class="cm-muted">Out</span><?php } ?></td>
+                <td class="num"><?=$st['today'] >= 60 ? CM::span($st['today']) : '&mdash;'?></td>
+                <td class="num"><?=$c['week'] >= 60 ? CM::span($c['week']) : '&mdash;'?></td></tr>
+        <?php } ?></tbody></table>
+        <?php } ?>
+    </div>
+
     <h2>Open tickets by work status</h2>
     <div class="cm-card">
         <?php $tot = max(1, array_sum(array_column($byStatus, 'n'))); ?>

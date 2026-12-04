@@ -25,7 +25,7 @@ echo '<meta http-equiv="refresh" content="'.AUTO_REFRESH_RATE.'" />';
 <?php if(defined('UI_MODERN') && UI_MODERN) { ?>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/modern.css?v=20261203a" media="screen">
+<link rel="stylesheet" href="css/modern.css?v=20261204a" media="screen">
 <link rel="stylesheet" href="css/cm-features.css?v=20261204b" media="screen">
 <?php } ?>
 
@@ -302,6 +302,8 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
                     <span>Dark Mode</span>
                 </button>
                 <?php } /* not in the admin area */ ?>
+                <?php require_once(INCLUDE_DIR.'class.cmfeatures.php'); $__clk = CM::punchState($thisuser->getId()); ?>
+                <div class="ost-me">
                 <details class="ost-usermenu">
                     <summary aria-label="My account"><?=Format::htmlchars(strtoupper(substr($thisuser->getUsername(),0,2)))?></summary>
                     <div class="ost-usermenu-list">
@@ -313,6 +315,46 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
                         <a href="logout.php">Log Out</a>
                     </div>
                 </details>
+                <div class="cm-clock" id="cm-clock" data-in="<?=(int)$__clk['in']?>" data-today="<?=(int)$__clk['today']?>">
+                    <time class="cm-clock-now" id="cm-clock-now" aria-label="Current time"><?=date('H:i')?></time>
+                    <button type="button" class="cm-clock-btn<?=$__clk['in']?' in':''?><?=$__clk['stale']?' stale':''?>" id="cm-clock-btn"
+                        title="<?=$__clk['in'] ? 'Clocked in since '.Format::htmlchars($__clk['since']).' - click to clock out' : 'Click to clock in'?>"><?=$__clk['in'] ? 'Out' : 'Clock in'?></button>
+                    <span class="cm-clock-day" id="cm-clock-day" title="Time clocked in today"><?=$__clk['today'] >= 60 ? CM::span($__clk['today']) : '0m'?></span>
+                </div>
+                <script>
+                (function(){
+                    var box = document.getElementById('cm-clock'), now = document.getElementById('cm-clock-now'),
+                        btn = document.getElementById('cm-clock-btn'), day = document.getElementById('cm-clock-day');
+                    var isIn = box.getAttribute('data-in') === '1', today = parseInt(box.getAttribute('data-today'), 10) || 0, t0 = Date.now();
+                    function hm(s){ var m = Math.floor(s / 60); return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); }
+                    function tick(){
+                        var d = new Date();
+                        now.textContent = d.toLocaleTimeString('en-CA', {hour:'2-digit', minute:'2-digit', hour12:false});
+                        now.title = d.toLocaleDateString('en-CA', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+                        day.textContent = hm(today + (isIn ? Math.floor((Date.now() - t0) / 1000) : 0));
+                    }
+                    function show(c){
+                        isIn = !!c.in; today = c.today || 0; t0 = Date.now();
+                        btn.textContent = isIn ? 'Out' : 'Clock in';
+                        btn.className = 'cm-clock-btn' + (isIn ? ' in' : '') + (c.stale ? ' stale' : '');
+                        btn.title = isIn ? 'Clocked in since ' + c.since + ' - click to clock out' : 'Click to clock in';
+                        tick();
+                    }
+                    btn.addEventListener('click', function(){
+                        if (isIn && !confirm('Clock out now?')) return;
+                        btn.disabled = true;
+                        var x = new XMLHttpRequest();
+                        x.open('POST', 'modern.ajax.php', true);
+                        x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                        x.onload = function(){ btn.disabled = false; var r = null; try { r = JSON.parse(x.responseText); } catch(e) {}
+                            if (r && r.clock) show(r.clock); else alert((r && r.error) || 'Time clock: request failed'); };
+                        x.onerror = function(){ btn.disabled = false; alert('Time clock: no connection'); };
+                        x.send('a=punch');
+                    });
+                    tick(); setInterval(tick, 15000);
+                })();
+                </script>
+                </div>
             </div>
         </div>
         <?php if(($subnav=$nav->getSubMenu()) && is_array($subnav)){ ?>

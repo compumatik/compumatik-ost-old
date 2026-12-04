@@ -85,6 +85,13 @@ switch ($a) {
         if (!empty($row['error'])) cm_out(array('error'=>$row['error']), 400);
         cm_out(array('ok'=>$ok ? 1 : 0, 'conflict'=>$ok ? 0 : 1, 'todo'=>$row));
 
+    /* ---- time clock under the DA menu ---- */
+    case 'punch':
+        cm_out(array('ok'=>1, 'clock'=>CM::punchToggle($me)));
+
+    case 'punch_state':
+        cm_out(array('clock'=>CM::punchState($me)));
+
     /* ---- work timer ---- */
     case 'timer_start':
         $t = cm_ticket($_POST['ticket_id'] ?? 0);
