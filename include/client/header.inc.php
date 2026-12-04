@@ -17,7 +17,7 @@ $__page = basename($_SERVER['SCRIPT_NAME']);
     <script>try{if(localStorage.getItem('osticket-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-    <link rel="stylesheet" href="./styles/client-modern.css?v=20261204a">
+    <link rel="stylesheet" href="./styles/client-modern.css?v=20261204b">
 </head>
 <body class="cp">
 <a class="cp-skip" href="#cp-main">Skip to content</a>

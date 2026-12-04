@@ -701,4 +701,67 @@ class CM {
         }
         return $out;
     }
+
+    /* ---------------- client portal thread text ---------------- */
+
+    /* Message/response HTML for the client ticket view: cleaned, empty lines at the start/end
+       removed (also inside wrapper divs), 3+ line breaks squeezed, and the quoted earlier
+       conversation ("On ... wrote:", "De :", "-----Original Message-----") folded away. */
+    static function threadHtml($html) {
+        $html = (string)$html;
+        if (strip_tags($html) === $html) {      // plain text (web messages, some replies)
+            $t = trim(html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            return nl2br(htmlspecialchars($t, ENT_QUOTES, 'UTF-8'));
+        }
+        $out = self::trimHtml(self::cleanHtml($html, true));
+        // each marker separately (one big alternation hits PCRE's backtrack limit on long Outlook mails); earliest wins
+        $markers = array(
+            '~<blockquote~i',
+            '~-{2,}\s*(?:Original Message|Message d.origine|Forwarded message|Message transf)~i',
+            '~Begin forwarded message|D[ée]but du message (?:r[ée]exp[ée]di[ée]|transf[ée]r[ée])~iu',
+            '~(?:<br\s*/?>|<div[^>]*>|<p[^>]*>|<hr[^>]*>|\n)\s*(?:<[^>]{1,300}>\s*){0,6}(?:From|De|Envoy[ée]|Sent)(?:\s|&nbsp;|\x{00A0}){0,3}:~iu',
+            '~(?:<br\s*/?>|<div[^>]*>|<p[^>]*>|\n)\s*(?:<[^>]{1,300}>\s*){0,6}(?:On|Le)\s[^<\n]{6,200}(?:<[^>]{1,300}>[^<\n]{0,200}){0,4}(?:wrote|a\s+[ée]crit)(?:\s|&nbsp;|\x{00A0}){0,3}:~iu',
+        );
+        $pos = null;
+        foreach ($markers as $re) if (preg_match($re, $out, $m, PREG_OFFSET_CAPTURE) && ($pos === null || $m[0][1] < $pos)) $pos = $m[0][1];
+        if ($pos !== null) {
+            $before = trim(html_entity_decode(strip_tags(substr($out, 0, $pos)), ENT_QUOTES | ENT_HTML5, 'UTF-8'), " \t\n\r\0\x0B\xC2\xA0");
+            if (mb_strlen($before) >= 2) {
+                $head = self::trimHtml(self::cleanHtml(substr($out, 0, $pos), true));
+                $tail = self::cleanHtml(substr($out, $pos), true);
+                if (trim(strip_tags($tail)) !== '')
+                    $out = $head.'<details class="cp-quote"><summary>Show earlier messages</summary>'.$tail.'</details>';
+            }
+        }
+        return $out;
+    }
+
+    /* Remove empty leading/trailing nodes (whitespace, <br>, empty blocks), at any depth. */
+    static function trimHtml($html) {
+        if (trim((string)$html) === '') return '';
+        $doc = new DOMDocument();
+        libxml_use_internal_errors(true);
+        $doc->loadHTML('<?xml encoding="UTF-8"><div id="cm-root">'.$html.'</div>', LIBXML_NONET);
+        libxml_clear_errors();
+        $root = $doc->getElementById('cm-root');
+        if (!$root) return $html;
+        $isEmpty = function($n) {
+            if ($n->nodeType == XML_TEXT_NODE) return trim(str_replace("\xC2\xA0", ' ', $n->nodeValue)) === '';
+            if ($n->nodeType != XML_ELEMENT_NODE) return true;
+            if (in_array(strtolower($n->nodeName), array('img','table','hr'))) return false;
+            if ($n->getElementsByTagName('img')->length) return false;
+            return trim(str_replace("\xC2\xA0", ' ', $n->textContent)) === '';
+        };
+        $trim = function($node, $first) use (&$trim, $isEmpty) {
+            while (($c = $first ? $node->firstChild : $node->lastChild)) {
+                if ($isEmpty($c)) { $node->removeChild($c); continue; }
+                if ($c->nodeType == XML_ELEMENT_NODE) $trim($c, $first);
+                break;
+            }
+        };
+        $trim($root, true); $trim($root, false);
+        $out = '';
+        foreach ($root->childNodes as $c) $out .= $doc->saveHTML($c);
+        return (string)preg_replace('~(?:<br\s*/?>\s*){3,}~i', '<br><br>', $out);
+    }
 }

@@ -15,11 +15,14 @@ $total_duration='';
 $l=db_query('SELECT id, timein, timeout, invoice_number_log FROM '.TIME_LOG_TABLE.' WHERE ticket_id="'.(int)$ticket->getId().'" ');
 while($l && ($ligne = mysqli_fetch_array($l))) if($ligne['invoice_number_log']) $total_duration = duration($ligne['timein'], $ligne['timeout'], $total_duration);
 
-// thread text: HTML (emails, editor) is cleaned; plain text (web messages) keeps its line breaks
-$cpClean = function($html) {
-    if (strip_tags((string)$html) === (string)$html) return nl2br(Format::htmlchars(trim((string)$html)));
-    return CM::cleanHtml($html, true);
+// thread text: see CM::threadHtml (cleaned, trimmed, quoted history folded)
+$cpClean = function($html) { return CM::threadHtml($html); };
+$cpInitials = function($name) {
+    $w = preg_split('/\s+/', trim(preg_replace('/[^\p{L}\s]/u', ' ', (string)$name)));
+    $i = mb_strtoupper(mb_substr($w[0] ?? '', 0, 1).mb_substr($w[count($w) - 1] ?? '', 0, 1));
+    return $i !== '' ? (count($w) > 1 ? $i : mb_substr($i, 0, 1)) : '?';
 };
+$cpClientName = trim((string)$ticket->getName()) ?: $ticket->getEmail();
 ?>
 <p class="cp-back"><a href="tickets.php<?=!empty($_GET['company'])?'?company=1':''?>">&larr; All my tickets</a></p>
 
@@ -64,11 +67,18 @@ while ($msgres && ($msg_row = db_fetch_array($msgres))):
     }
     foreach($images as $cle=>$val) $msg_row['message'] = str_replace('cid:'.$cle, $val, $msg_row['message']);
     ?>
+    <?php if (trim(strip_tags($msg_row['message'])) === 'Ticket created by staff' && !$msg_row['attachments']) { ?>
+    <li class="cp-sys">Ticket opened by Compumatik &middot; <?=Format::db_daydatetime($msg_row['created'])?></li>
+    <?php } else { ?>
     <li class="cp-msg cp-msg-client">
-        <div class="cp-msg-head"><span class="cp-msg-who">You</span><time><?=Format::db_daydatetime($msg_row['created'])?></time></div>
-        <?php if($msg_row['attachments']>0) { ?><div class="cp-msg-files"><?=$ticket->getAttachmentStr($msg_row['msg_id'],'M')?></div><?php } ?>
-        <div class="cp-msg-body"><?=$cpClean($msg_row['message'])?></div>
+        <span class="cp-av" aria-hidden="true"><?=Format::htmlchars($cpInitials($cpClientName))?></span>
+        <div class="cp-msg-main">
+            <div class="cp-msg-head"><span class="cp-msg-who"><?=Format::htmlchars($cpClientName)?></span><time><?=Format::db_daydatetime($msg_row['created'])?></time></div>
+            <?php if($msg_row['attachments']>0) { ?><div class="cp-msg-files"><?=$ticket->getAttachmentStr($msg_row['msg_id'],'M')?></div><?php } ?>
+            <div class="cp-msg-body"><?=$cpClean($msg_row['message'])?></div>
+        </div>
     </li>
+    <?php } ?>
     <?php
     $sql='SELECT resp.*,log.timelogged,log.timein,log.timeout,log.creation,count(attach_id) as attachments, log.reason, log.assistance, log.invoice_number_log FROM '.TICKET_RESPONSE_TABLE.' resp '.
         ' LEFT JOIN '.TICKET_ATTACHMENT_TABLE." attach ON  resp.ticket_id=attach.ticket_id AND resp.response_id=attach.ref_id AND ref_type='R' ".
@@ -86,10 +96,13 @@ while ($msgres && ($msg_row = db_fetch_array($msgres))):
             $work = trim(($t2['reason_name'] ?? '').' - '.($t1['reason_name'] ?? ''), ' -');
         } ?>
     <li class="cp-msg cp-msg-staff">
-        <div class="cp-msg-head"><span class="cp-msg-who"><?=$name?> <span class="cp-muted">&middot; Compumatik</span></span><time><?=Format::db_daydatetime($resp_row['created'])?></time></div>
-        <?php if($resp_row['invoice_number_log']) { ?><div class="cp-msg-work"><?=Format::htmlchars($work)?><?=$work?' &middot; ':''?><b><?=Format::htmlchars(duration($resp_row['timein'], $resp_row['timeout']))?></b></div><?php } ?>
-        <?php if($resp_row['attachments']>0) { ?><div class="cp-msg-files"><?=$ticket->getAttachmentStr($respID,'R')?></div><?php } ?>
-        <div class="cp-msg-body"><?=getConfidentiality($resp_row['log_id'])?'<p class="cp-confidential">*** Confidential content ***</p>':$cpClean($resp_row['response'])?></div>
+        <span class="cp-av cp-av-staff" aria-hidden="true"><?=Format::htmlchars($cpInitials(strip_tags($name)))?></span>
+        <div class="cp-msg-main">
+            <div class="cp-msg-head"><span class="cp-msg-who"><?=$name?> <span class="cp-tag-co">Compumatik</span></span><time><?=Format::db_daydatetime($resp_row['created'])?></time></div>
+            <?php if($resp_row['invoice_number_log']) { ?><div class="cp-msg-work"><?=Format::htmlchars($work)?><?=$work?' &middot; ':''?><b><?=Format::htmlchars(duration($resp_row['timein'], $resp_row['timeout']))?></b></div><?php } ?>
+            <?php if($resp_row['attachments']>0) { ?><div class="cp-msg-files"><?=$ticket->getAttachmentStr($respID,'R')?></div><?php } ?>
+            <div class="cp-msg-body"><?=getConfidentiality($resp_row['log_id'])?'<p class="cp-confidential">*** Confidential content ***</p>':$cpClean($resp_row['response'])?></div>
+        </div>
     </li>
     <?php }
 endwhile; ?>
