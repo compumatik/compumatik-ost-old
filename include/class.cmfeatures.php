@@ -252,6 +252,16 @@ class CM {
         return $out;
     }
 
+    /* My snoozed tickets that are still asleep (top bar chips), soonest first. */
+    static function mySnoozes($staffId) {
+        $out = array();
+        $res = db_query('SELECT sz.ticket_id, ticket.ticketID, ticket.subject, sz.until FROM ost_cm_snooze sz JOIN '.TICKET_TABLE.' ticket ON ticket.ticket_id=sz.ticket_id'
+            .' WHERE sz.staff_id='.(int)$staffId.' AND ticket.status="open" AND sz.until > NOW()'
+            .' AND (ticket.lastmessage IS NULL OR ticket.lastmessage <= sz.created) ORDER BY sz.until');
+        while ($res && ($r = db_fetch_array($res))) $out[] = $r;
+        return $out;
+    }
+
     /* ---------------- response / resolution targets ---------------- */
 
     /* Returns null, or array(kind=>'reply'|'resolve', due=>unix, left=>seconds (negative = late), paused=>bool) */

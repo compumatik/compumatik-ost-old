@@ -69,7 +69,11 @@ $cm_due = CM::dueSnoozes($thisuser->getId());
         var id = e.target.closest('.cm-snoozeup-item').getAttribute('data-id');
         post({a:'snooze', ticket_id:id, when:e.target.value}, function(){ check(); });
     });
-    function check(){ if (!document.hidden) post({a:'snooze_due'}, function(r){ render(r.due); }); }
+    function check(){
+        // top-bar chips of snoozes that just ran out go away (the pop-up takes over)
+        document.querySelectorAll('.cm-top-snooze[data-until]').forEach(function(a){ if (+a.getAttribute('data-until') <= Date.now()) a.remove(); });
+        if (!document.hidden) post({a:'snooze_due'}, function(r){ render(r.due); });
+    }
     window.cmSnoozeUp = { hide: function(){ hiddenByUser = true; box.hidden = true; }, check: check };
     render(<?=json_encode($cm_due, JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>);
     setInterval(check, 60000);
