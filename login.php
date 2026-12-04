@@ -23,6 +23,11 @@ $otp = $_SESSION['_client_otp'] ?? array();
 if (!empty($_GET['change'])) { $otp = array(); unset($_SESSION['_client_otp']); }
 
 $a = $_POST['a'] ?? '';
+// already logged in (e.g. the code form was sent twice): go to the tickets
+if (!empty($_SESSION['_client']['userID']) && !empty($_SESSION['_client']['key']) && in_array($a, array('verify', ''), true) && empty($_GET['change'])) {
+    $__c = new ClientSession($_SESSION['_client']['userID'], $_SESSION['_client']['key']);
+    if ($__c->getId() && $__c->isValid()) { header('Location: tickets.php'); exit; }
+}
 if (!$a && !empty($_POST['lemail'])) $a = 'send';   // old forms / bookmarks posting lemail
 
 if ($a == 'send' || $a == 'resend') {

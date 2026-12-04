@@ -33,11 +33,13 @@ $__email = $step == 'code' ? $otp['email'] : ($loginEmail ?? ($_GET['e'] ?? ''))
             <p class="cp-small cp-muted">Nothing arrived? Check your spam folder, or write to <a href="mailto:support@compumatik.com">support@compumatik.com</a>.</p>
             <script>
             (function(){   // paste "123 456" or type: submit by itself at 6 digits
-                var i = document.getElementById('cp-code');
+                var i = document.getElementById('cp-code'), f = document.getElementById('cp-code-form'), sent = false;
+                function go(){ if (sent) return false; sent = true; f.querySelector('button').disabled = true; f.querySelector('button').textContent = 'Logging in\u2026'; return true; }
+                f.addEventListener('submit', function(e){ if (!go()) e.preventDefault(); });   // only once (Enter + auto-submit)
                 i.addEventListener('input', function(){
                     var d = i.value.replace(/\D/g, '').slice(0, 6);
                     if (i.value !== d) i.value = d;
-                    if (d.length === 6) document.getElementById('cp-code-form').submit();
+                    if (d.length === 6 && go()) f.submit();
                 });
             })();
             </script>
