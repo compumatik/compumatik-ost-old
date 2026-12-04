@@ -86,6 +86,10 @@ $cm_due = CM::dueSnoozes($thisuser->getId());
             if (left <= 0) { a.remove(); ended = true; } else if (el) el.textContent = cd(left);
         });
         if (ended) setTimeout(check, 1500);
+        // running work timers in the ticket lists count up
+        document.querySelectorAll('.cm-pill-timer[data-start] .cm-up').forEach(function(el){
+            el.textContent = cd(Math.floor((Date.now() - +el.parentNode.getAttribute('data-start')) / 1000));
+        });
     }, 1000);
     window.cmSnoozeUp = { hide: function(){ hiddenByUser = true; box.hidden = true; }, check: check };
     render(<?=json_encode($cm_due, JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>);

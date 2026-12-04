@@ -1053,6 +1053,7 @@ function cmWsFilter(v){
             if($cm_modern) {
                 $cm_pres = CM::presenceForTickets(array_column($ticket_rows, 'ticket_id'));
                 $cm_snz  = CM::snoozeMap(array_column($ticket_rows, 'ticket_id'));
+                $cm_tmr  = CM::timerMap(array_column($ticket_rows, 'ticket_id'));
             }
             foreach ($ticket_rows as $row) {
 
@@ -1116,6 +1117,12 @@ function cmWsFilter(v){
                     <?php if($cm_modern) {
                         echo '<span class="cm-rowchips">';
                         if(!empty($cm_pres[(int)$row['ticket_id']])) echo '<span class="cm-pres-dot" title="Open now: '.CM::h(implode(', ', $cm_pres[(int)$row['ticket_id']])).'">&#128065; '.CM::h(implode(', ', $cm_pres[(int)$row['ticket_id']])).'</span>';
+                        foreach(($cm_tmr[(int)$row['ticket_id']] ?? array()) as $__tm) {   // running work timers (live count)
+                            $__mine = $__tm[0] == $thisuser->getId();
+                            $__ini  = strtoupper(implode('', array_map(function($w){ return mb_substr($w, 0, 1); }, array_slice(preg_split('/\s+/', trim($__tm[1])), 0, 2))));
+                            echo '<span class="cm-pill cm-pill-timer cm-pill-sm'.($__mine ? '' : ' cm-pill-timer-other').'" data-start="'.((time() - $__tm[2]) * 1000).'" title="Timer running: '.CM::h($__tm[1] ?: 'a tech').'">&#9201; '
+                                .($__mine ? '' : CM::h($__ini).' ').'<span class="cm-up">'.CM::countdown($__tm[2]).'</span></span>';
+                        }
                         if(!empty($cm_snz[(int)$row['ticket_id']])) echo '<span class="cm-pill cm-pill-snoozed cm-pill-sm" title="Snoozed">&#9203; '.CM::h(CM::showDb($cm_snz[(int)$row['ticket_id']])).'</span>';
                         echo CM::slaChip($row);
                         echo '</span>';

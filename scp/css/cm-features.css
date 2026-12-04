@@ -270,3 +270,6 @@ html[data-theme="dark"] .cm-todo-conflict { background: #3B1414; color: #FECACA;
 /* my snoozed tickets in the top bar (next to running timers) */
 .cm-top-snooze { font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--cm-violet-soft); color: var(--cm-violet) !important; font-size: 12.5px; font-weight: 700; text-decoration: none !important; white-space: nowrap; }
 .cm-top-snooze:hover { outline: 1px solid var(--cm-violet); }
+/* running work timer in the ticket lists: mine green, another tech's grey-green with their initials */
+.cm-pill-timer { background: var(--cm-green-soft); color: var(--cm-green) !important; font-variant-numeric: tabular-nums; }
+.cm-pill-timer-other { background: transparent; border: 1px solid var(--cm-green); }

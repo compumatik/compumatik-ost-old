@@ -239,6 +239,17 @@ class CM {
         return $r ? array('started'=>$r[1], 'secs'=>(int)$r[2]) : null;
     }
 
+    /* Running work timers on these tickets (any tech): ticket_id => [ [staff_id, name, secs], ... ] */
+    static function timerMap(array $ids) {
+        $ids = array_filter(array_map('intval', $ids));
+        if (!$ids) return array();
+        $out = array();
+        $res = db_query('SELECT ticket_id, staff_id, TIMESTAMPDIFF(SECOND, started, NOW()) AS secs FROM ost_cm_timer WHERE ticket_id IN ('.implode(',', $ids).') ORDER BY started');
+        while ($res && ($r = db_fetch_array($res)))
+            $out[(int)$r['ticket_id']][] = array((int)$r['staff_id'], self::staffName($r['staff_id']), max(0, (int)$r['secs']));
+        return $out;
+    }
+
     static function timerStop($staffId, $ticketId) {
         $t = self::timerGet($staffId, $ticketId);
         db_query('DELETE FROM ost_cm_timer WHERE staff_id='.(int)$staffId.' AND ticket_id='.(int)$ticketId);
