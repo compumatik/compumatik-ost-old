@@ -327,13 +327,21 @@ if(defined('UI_MODERN') && UI_MODERN) { ?>
                 </details>
             </div>
         </div>
-        <?php $subnav=$nav->getSubMenu(); ?>
+        <?php $subnav=$nav->getSubMenu();
+        /* chip = list the tech is in: same filter (status, a, ws, view...) ignoring page/sort/order */
+        if (!function_exists('cm_chip_matches')) {
+            function cm_chip_matches($href, $cur) {
+                $f = function($u) { parse_str((string)parse_url($u, PHP_URL_QUERY), $q); unset($q['p'], $q['sort'], $q['order'], $q['msg'], $q['id']); ksort($q); return $q; };
+                return basename(parse_url($href, PHP_URL_PATH)) == basename(parse_url($cur, PHP_URL_PATH)) && $f($href) == $f($cur);
+            }
+        } ?>
         <nav class="ost-subnav" aria-label="Section">
             <?php if(is_array($subnav)) foreach($subnav as $item) {
                 // "Open (42)" -> label + count bubble
                 $__d = $item['desc']; $__c = '';
                 if (preg_match('/^(.*?)\s*\((\d+)\)\s*$/', strip_tags($__d), $__m)) { $__d = $__m[1]; $__c = $__m[2]; }
                 $__on = (basename($item['href']) === $__self);
+                if (defined('CM_LAST_LIST') && basename($_SERVER['SCRIPT_NAME']) == 'tickets.php') $__on = cm_chip_matches($item['href'], CM_LAST_LIST);
             ?>
             <a class="ost-chip<?=$__on?' on':''?><?=stripos($__d,'overdue')!==false?' warn':''?>" href="<?=$item['href']?>" title="<?=$item['title'] ?? ''?>"><?=$__d?><?php if($__c!==''){ ?> <span class="n"><?=$__c?></span><?php } ?></a>
             <?php } ?>

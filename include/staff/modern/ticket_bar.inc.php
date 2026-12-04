@@ -32,6 +32,14 @@ $cm_canEdit = $thisuser->canEditTickets() || ($thisuser->isManager() && $ticket-
 <div id="cm-presence" class="cm-presence" role="alert" aria-live="assertive"<?=$cm_others ? '' : ' hidden'?>></div>
 
 <div class="cm-ticketbar">
+    <?php
+    // "Back to <list>": the list the tech opened this ticket from (Open, My Tickets, a search...)
+    $cm_back = defined('CM_LAST_LIST') ? CM_LAST_LIST : 'tickets.php'; $cm_back_name = 'tickets';
+    if (function_exists('cm_chip_matches') && is_array($__sm = $nav->getSubMenu()))
+        foreach ($__sm as $__it) if (cm_chip_matches($__it['href'], $cm_back)) { $cm_back_name = trim(preg_replace('/\s*\(\d+\)\s*$/', '', strip_tags($__it['desc']))); break; }
+    if (strpos($cm_back, 'a=search') !== false) $cm_back_name = 'search results';
+    ?>
+    <a class="cm-btn cm-btn-ghost cm-back" href="<?=CM::h($cm_back)?>">&larr; Back to <?=CM::h($cm_back_name)?></a>
     <?php if ($cm_row && $ticket->isOpen()) echo CM::slaChip($cm_row, true); ?>
 
     <?php if ($ticket->isOpen()) { ?>

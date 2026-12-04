@@ -1891,6 +1891,23 @@ if($thisuser->canCreateTickets()) {
 
 $inc=$page?$page:'tickets.inc.php';
 
+/* Modern look: remember the list the tech is working in (Open, My Tickets, a search, page/sort...)
+   so the ticket view keeps that chip highlighted and "back to the list" returns to it. */
+if (defined('UI_MODERN') && UI_MODERN && !$_POST) {
+    $__q = $_GET; $__msg = $__q['msg'] ?? null; unset($__q['msg']);
+    if ($inc == 'tickets.inc.php') {
+        $__last = $_SESSION['cm_last_list'] ?? '';
+        // a redirect to the plain list after an action (delete, bulk, snooze...) goes back to where the tech was
+        if ($__msg !== null && !$__q && $__last && $__last != 'tickets.php') {
+            header('Location: '.$__last.(strpos($__last, '?') === false ? '?' : '&').'msg='.urlencode($__msg));
+            exit;
+        }
+        $_SESSION['cm_last_list'] = 'tickets.php'.($__q ? '?'.http_build_query($__q) : '');
+    }
+    define('CM_LAST_LIST', $_SESSION['cm_last_list'] ?? 'tickets.php');
+    unset($__q, $__msg, $__last);
+}
+
 
 
 //If we're on tickets page...set refresh rate if the user has it configured. No refresh on search and POST to avoid repost.
